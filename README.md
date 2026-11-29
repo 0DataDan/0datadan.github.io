@@ -2,7 +2,7 @@
 
 Personal portfolio site built with HTML, CSS, JavaScript, and Three.js.
 
-**Live site:** https://0datadan.github.io/
+**Live site:** https://danielperez.app/
 
 ## What's on the site
 
@@ -14,7 +14,7 @@ Personal portfolio site built with HTML, CSS, JavaScript, and Three.js.
 ## Running locally
 
 ```bash
-git clone [https://github.com/0DataDan/0datadan.github.io.git](https://github.com/0DataDan/0datadan.github.io.git)
+git clone https://github.com/0DataDan/0datadan.github.io.git
 cd 0datadan.github.io
 python3 -m http.server 8000
 Then open http://localhost:8000 in your browser.
