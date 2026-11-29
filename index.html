@@ -1112,93 +1112,198 @@
     }
   </style>
 
-  <style id="sticky-stack-upgrade">
-    html, body, main {
-      overflow-x: clip !important;
+  <style id="terminal-tabs-style">
+  .project-deck-stage {
+    position: relative !important;
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  .terminal-tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.25rem 0;
+    margin-bottom: 0.85rem;
+    background: transparent;
+    border: none;
+  }
+
+  .terminal-tab-list {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+  .terminal-tab-list::-webkit-scrollbar { display: none; }
+
+  .terminal-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.65rem;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.18s ease;
+  }
+  .terminal-tab-btn:hover {
+    color: #e2e8f0;
+  }
+  .terminal-tab-btn.is-active {
+    color: #f8fafc;
+    font-weight: 600;
+  }
+  .terminal-tab-btn .tab-idx {
+    color: #475569;
+    font-weight: 700;
+    transition: color 0.18s ease;
+  }
+  .terminal-tab-btn:hover .tab-idx,
+  .terminal-tab-btn.is-active .tab-idx {
+    color: #2dd4bf;
+  }
+
+  .terminal-mode-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0;
+    background: transparent;
+    border: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+  .terminal-mode-btn {
+    padding: 0.4rem 0.65rem;
+    color: #64748b;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.18s ease;
+  }
+  .terminal-mode-btn:hover {
+    color: #e2e8f0;
+  }
+  .terminal-mode-btn.is-active {
+    color: #2dd4bf;
+    font-weight: 600;
+  }
+
+  /* Neutralize sticky stacking and 3D flip transforms inside the project stage */
+  .project-deck-stage .deck-slide {
+    position: relative !important;
+    top: auto !important;
+    display: none !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    pointer-events: auto !important;
+    z-index: 1 !important;
+  }
+  .project-deck-stage .deck-slide.is-tab-active {
+    display: block !important;
+    animation: tabPanelIn 0.22s ease-out;
+  }
+  @keyframes tabPanelIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .project-deck-stage .deck-slide .glass-content,
+  .project-deck-stage .hud-card:hover .glass-content {
+    transform: none !important;
+    height: auto !important;
+  }
+  .project-deck-stage .card-flipper,
+  .project-deck-stage .hud-card.is-flipped .card-flipper {
+    transform: none !important;
+    transform-style: flat !important;
+    height: auto !important;
+  }
+  .project-deck-stage .card-front,
+  .project-deck-stage .card-back {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    backface-visibility: visible !important;
+    -webkit-backface-visibility: visible !important;
+    height: auto !important;
+  }
+  .project-deck-stage .hud-card .card-front { display: flex !important; flex-direction: column; }
+  .project-deck-stage .hud-card .card-back { display: none !important; }
+  .project-deck-stage .hud-card.is-flipped .card-front { display: none !important; }
+  .project-deck-stage .hud-card.is-flipped .card-back { display: flex !important; flex-direction: column; }
+
+  .project-deck-stage .project-folder-tab {
+    display: none !important;
+  }
+
+  /* Locked footer row: zero layout thrash from typewriter */
+  .project-card-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(30, 41, 59, 0.8);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+  }
+  @media (min-width: 640px) {
+    .project-card-footer {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
     }
-    .project-deck-stage {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 3rem !important;
-      min-height: auto !important;
-      position: relative !important;
-      overflow: visible !important;
-      padding-top: 0 !important;
-      padding-bottom: 3rem !important;
-    }
-    .project-deck-stage .deck-slide {
-      position: sticky !important;
-      top: var(--sticky-top, 72px) !important;
-      z-index: var(--stack-z, 10) !important;
-      right: auto !important;
-      bottom: auto !important;
-      left: auto !important;
-      opacity: 1 !important;
-      visibility: visible !important;
-      pointer-events: none !important;
-      width: 100% !important;
-    }
-    .project-deck-stage .deck-slide .glass-content {
-      pointer-events: auto !important;
-    }
-    /* Frosted glass readability on bottom text while preserving card transparency */
-    .project-deck-stage .card-front > .relative.z-10.flex.flex-col {
-      background: rgba(7, 13, 25, 0.80);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      contain: layout paint;
-      will-change: transform;
-      }
-    .project-deck-stage .card-back {
-      background: rgba(7, 13, 25, 0.92);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      contain: layout paint;
-      will-change: transform;
-      }
-    .project-deck-stage .deck-slide .glass-content {
-      transform-origin: center top;
-      will-change: transform, filter;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                  filter 0.28s ease,
-                  box-shadow 0.22s ease;
-    }
-    .project-deck-stage .deck-slide.is-stacked-behind {
-      cursor: pointer !important;
-    }
-    .project-deck-stage .deck-slide.is-stacked-behind .card-back .code-viewport-split {
-      opacity: 0 !important;
-      transition: opacity 0.2s ease !important;
-    }
-    .project-deck-stage .card-back {
-      overflow: hidden;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-      }
-      .animate-ping, .animate-pulse, .blinking-cursor,
-      .project-deck-stage .deck-slide.stack-turn-over .glass-content {
-        animation: none !important;
-      }
-      .hud-scanline {
-        display: none !important;
-      }
-    }
-    .project-deck-stage .deck-slide.is-stacked-behind:hover .glass-content {
-      filter: brightness(0.95) !important;
-      box-shadow: 0 -4px 20px rgba(45, 212, 191, 0.25);
-    }
-    /* Vertical swing-over when a stacked card is selected to the front */
-    @keyframes stackTurnOver {
-      0%   { transform: perspective(1200px) translateY(var(--from-y, -44px)) rotateX(8deg) scale(0.96); }
-      55%  { transform: perspective(1200px) translateY(calc(var(--to-y, 0px) + 10px)) rotateX(-2.5deg) scale(1.005); }
-      100% { transform: perspective(1200px) translateY(var(--to-y, 0px)) rotateX(0deg) scale(1); }
-    }
-    .project-deck-stage .deck-slide.stack-turn-over .glass-content {
-      animation: stackTurnOver 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-  </style>
+  }
+  .project-typewriter-slot {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-width: 0;
+    flex: 1 1 0%;
+    height: 1.25rem;
+    line-height: 1.25rem;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 11px;
+    color: #2dd4bf;
+  }
+  .project-typewriter-slot .typewriter-fx {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .project-footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    flex-shrink: 0;
+  }
+</style>
 
   <style id="mobile-sanity-upgrade">
     /* Hide custom magnetic cursor on touch devices */
@@ -1489,6 +1594,23 @@
 
                 <!-- Single-View Deck Stage -->
                 <div class="project-deck-stage">
+                <div class="terminal-tab-bar" role="region" aria-label="Project Switcher">
+                    <div class="terminal-tab-list" role="tablist" aria-label="Featured Projects">
+                        <button type="button" role="tab" aria-selected="true" data-tab-target="0" class="terminal-tab-btn interactive is-active">
+                            <span class="tab-idx">01 //</span><span>NOVA</span>
+                        </button>
+                        <button type="button" role="tab" aria-selected="false" data-tab-target="1" class="terminal-tab-btn interactive">
+                            <span class="tab-idx">02 //</span><span>URBAN HEAT</span>
+                        </button>
+                        <button type="button" role="tab" aria-selected="false" data-tab-target="2" class="terminal-tab-btn interactive">
+                            <span class="tab-idx">03 //</span><span>MORPH</span>
+                        </button>
+                    </div>
+                    <div class="terminal-mode-toggle" aria-label="Card View Mode">
+                        <button type="button" data-view-mode="preview" class="terminal-mode-btn interactive is-active">Preview</button>
+                        <button type="button" data-view-mode="code" class="terminal-mode-btn interactive">&lt;/&gt; Code</button>
+                    </div>
+                </div>
 
 <article data-slide-index="0" data-tilt="0.22" data-card-id="nova" class="deck-slide hud-card flippable-card group rounded-2xl">
                         <div class="glass-content">
@@ -1508,7 +1630,7 @@
                                     <div class="hud-corner hud-bl"></div>
                                     <div class="hud-corner hud-br"></div>
 
-                                    <div class="relative z-10 w-full bg-black border-b border-slate-800/80 aspect-[32/9] grid grid-cols-2 gap-1 p-1 overflow-hidden">
+                                    <div class="relative z-10 w-full bg-black border-b border-slate-800/80 aspect-video sm:aspect-[21/9] grid grid-cols-2 gap-1 p-1 overflow-hidden">
                                         <div class="hud-scanline"></div>
 
                                         <div class="hud-telemetry-bar absolute bottom-3 left-4 right-4 z-20 flex items-center justify-between pointer-events-none font-mono text-[11px] text-teal-300 bg-slate-950/92 border border-teal-500/30 px-3 py-1 rounded">
@@ -1519,11 +1641,11 @@
                                             <span class="text-slate-400 hidden sm:inline">2-HAND ZOOM · PINCH ORBIT · POINT TARGET</span>
                                         </div>
 
-                                        <video muted loop playsinline preload="metadata" class="w-full h-full object-contain bg-black rounded-lg pointer-events-none">
+                                        <video autoplay muted loop playsinline preload="metadata" poster="assets/nova-zoom-poster.jpg" class="w-full h-full object-contain bg-black rounded-lg pointer-events-none">
                                                 <track kind="captions" srclang="en" label="No audio (visual demo)" src="data:text/vtt;charset=utf-8,WEBVTT%0A">
                                             <source src="assets/nova-spatial-zoom.mp4" type="video/mp4">
                                         </video>
-                                        <video muted loop playsinline preload="metadata" class="w-full h-full object-contain bg-black rounded-lg pointer-events-none">
+                                        <video autoplay muted loop playsinline preload="metadata" poster="assets/nova-orbit-poster.jpg" class="w-full h-full object-contain bg-black rounded-lg pointer-events-none">
                                                 <track kind="captions" srclang="en" label="No audio (visual demo)" src="data:text/vtt;charset=utf-8,WEBVTT%0A">
                                             <source src="assets/nova-spatial-orbit.mp4" type="video/mp4">
                                         </video>
@@ -1542,14 +1664,14 @@
                                             Profiled (M1, DPR 2, 300 frames): 16.70 ms median (p95 16.80 ms) &middot; 44 draw calls &middot; 176k tris &middot; 31.5k pts.
                                         </p>
 
-                                        <div class="flex flex-wrap items-center justify-between gap-4 text-xs font-mono mt-auto pt-4 border-t border-slate-800/80">
-                                            <div class="flex items-center gap-1.5 font-mono text-[11px] text-teal-400">
+                                        <div class="project-card-footer">
+                                            <div class="project-typewriter-slot">
                                                 <span class="text-slate-400 select-none">&gt;</span>
                                                 <span class="typewriter-fx text-teal-300" data-phrases='["Spatial Hand-Tracking & Gesture Controls", "2-Hand Zoom · Pinch Orbit · Point Target", "Three.js WebGL · Static JSON on Vercel"]'></span>
                                                 <span class="w-1 h-3 bg-teal-400 animate-pulse inline-block"></span>
                                             </div>
 
-                                            <div class="flex flex-wrap items-center gap-4 sm:gap-6 ml-auto">
+                                            <div class="project-footer-actions">
 <a href="https://nova-observatory.vercel.app/" target="_blank" rel="noopener noreferrer" class="interactive mag-link text-slate-300 hover:text-teal-400 cta-live-pill">
                                                     Live App <span>↗</span>
                                                 </a>
@@ -1712,14 +1834,14 @@
                                             Maps urban heat islands and vegetation cover from Landsat 8/9 Collection 2 imagery using Rasterio and Folium. Applies USGS radiometric calibration to thermal infrared bands (100m native, resampled to 30m) to derive Land Surface Temperature (LST) and compare canopy cooling across city zones.
                                         </p>
 
-                                        <div class="mt-auto pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
-                                            <div class="flex items-center gap-1.5 font-mono text-[11px] text-teal-400">
+                                        <div class="project-card-footer">
+                                            <div class="project-typewriter-slot">
                                                 <span class="text-slate-400 select-none">&gt;</span>
                                                 <span class="typewriter-fx text-teal-300" data-phrases='["Satellite Thermal Mapping App", "Surface Temperature & Green Space"]'></span>
                                                 <span class="w-1 h-3 bg-teal-400 animate-pulse inline-block"></span>
                                             </div>
 
-                                            <div class="flex flex-wrap items-center gap-4 sm:gap-6 ml-auto">
+                                            <div class="project-footer-actions">
 <a href="https://urban-heat-explorer-wup4fayw6cabmthbvsfawx.streamlit.app/" target="_blank" rel="noopener noreferrer" class="interactive mag-link text-slate-300 hover:text-teal-400 cta-live-pill">
                                                     Live Demo <span>↗</span>
                                                 </a>
@@ -1822,7 +1944,7 @@
                                                 <span><strong class="text-emerald-400">Folium</strong> GIS Layers</span>
                                             </div>
 
-                                            <div class="flex items-center gap-6 ml-auto">
+                                            <div class="project-footer-actions">
                                                 <a href="https://github.com/0DataDan/urban-heat-explorer" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-400 hover:text-purple-400">
                                                     GitHub Repo <span>&rarr;</span>
                                                 </a>
@@ -1864,11 +1986,11 @@
                                             <span class="text-slate-400 hidden sm:inline">10,000 INSTANCED DEM VOXELS</span>
                                         </div>
 
-                                        <video muted loop playsinline preload="metadata" class="w-full h-full object-cover rounded-lg pointer-events-none">
+                                        <video autoplay muted loop playsinline preload="metadata" poster="assets/morph-demo-poster.jpg" class="w-full h-full object-cover rounded-lg pointer-events-none">
                                                 <track kind="captions" srclang="en" label="No audio (visual demo)" src="data:text/vtt;charset=utf-8,WEBVTT%0A">
                                             <source src="morph-demo.mp4" type="video/mp4">
                                         </video>
-                                        <video muted loop playsinline preload="metadata" class="w-full h-full object-cover rounded-lg pointer-events-none">
+                                        <video autoplay muted loop playsinline preload="metadata" poster="assets/morph-demo2-poster.jpg" class="w-full h-full object-cover rounded-lg pointer-events-none">
                                                 <track kind="captions" srclang="en" label="No audio (visual demo)" src="data:text/vtt;charset=utf-8,WEBVTT%0A">
                                             <source src="morph-demo2.mp4" type="video/mp4">
                                         </video>
@@ -1886,8 +2008,8 @@
                                             Benchmarked (100&times;100 grid, 4 terrains): 0.03&ndash;1.13 ms median solve &middot; 2.8&times;&ndash;3.7&times; faster than linear-scan A* &middot; 25%&ndash;95% fewer expansions than Dijkstra.
                                         </p>
 
-                                        <div class="mt-auto pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
-                                            <div class="flex items-center gap-1.5 font-mono text-[11px] text-teal-400">
+                                        <div class="project-card-footer">
+                                            <div class="project-typewriter-slot">
                                                 <span class="text-slate-400 select-none">&gt;</span>
                                                 <span class="typewriter-fx text-teal-300" data-phrases='["3D WebGL Spatial Mesh Router", "O(log N) Min-Heap A* &amp; 10k InstancedMesh"]'></span>
                                                 <span class="w-1 h-3 bg-teal-400 animate-pulse inline-block"></span>
@@ -2722,18 +2844,23 @@
 
     const cardState = new Map();
 
+    window.setCardCodeView = function(card, showCode) {
+      if (!card) return;
+      const nextState = typeof showCode === 'boolean' ? showCode : !card.classList.contains('is-flipped');
+      card.classList.toggle('is-flipped', nextState);
+      const cardId = card.getAttribute('data-card-id');
+      if (nextState) {
+        startContinuousCodeStream(cardId, `code-stream-${cardId}`, 9);
+      } else if (activeCodeStreams[cardId]) {
+        clearTimeout(activeCodeStreams[cardId]);
+      }
+    };
+
     hudCards.forEach(card => {
       if (card.classList.contains('flippable-card')) {
         card.addEventListener('click', (e) => {
           if (e.target.closest('a') || e.target.closest('button')) return;
-          card.classList.toggle('is-flipped');
-
-          const cardId = card.getAttribute('data-card-id');
-          if (card.classList.contains('is-flipped')) {
-            startContinuousCodeStream(cardId, `code-stream-${cardId}`, 9);
-          } else if (activeCodeStreams[cardId]) {
-            clearTimeout(activeCodeStreams[cardId]);
-          }
+          window.setCardCodeView(card);
         });
       }
 
@@ -4196,245 +4323,106 @@
 </script>
 <!-- === STOP: 04 // GLOBAL COMMAND PALETTE CONTROLLER === -->
 
-<script id="sticky-stack-controller">
-  (function () {
-    const stage = document.querySelector(".project-deck-stage");
-    const slides = Array.from(document.querySelectorAll(".project-deck-stage .deck-slide"));
-    if (!stage || !slides.length) return;
+<script id="terminal-tabs-controller">
+(function () {
+  const stage = document.querySelector('.project-deck-stage');
+  if (!stage) return;
 
-    const lastIdx = slides.length - 1;
-    let BASE_TOP = 72;
-    let TAB_STEP = 44;
-    let stickyTops = [];
-    let activeIdx = 0;
-    let selectedStackIdx = null;
-    let ticking = false;
-    let detentArmed = true;
-    let absorbUntil = 0;
+  const slides = Array.from(stage.querySelectorAll('.deck-slide'));
+  const tabBtns = Array.from(stage.querySelectorAll('.terminal-tab-btn'));
+  const modeBtns = Array.from(stage.querySelectorAll('.terminal-mode-btn'));
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let activeIdx = 0;
 
-    function syncResponsiveStackMetrics() {
-      const isMobile = window.innerWidth <= 640;
-      BASE_TOP = isMobile ? 44 : 72;
-      TAB_STEP = isMobile ? 36 : 44;
-      stickyTops = slides.map((_, i) => BASE_TOP + i * TAB_STEP);
+  function syncModeButtons() {
+    const activeSlide = slides[activeIdx];
+    const isCode = !!(activeSlide && activeSlide.classList.contains('is-flipped'));
+    modeBtns.forEach((btn) => {
+      const wantCode = btn.dataset.viewMode === 'code';
+      btn.classList.toggle('is-active', wantCode === isCode);
+      btn.setAttribute('aria-pressed', wantCode === isCode ? 'true' : 'false');
+    });
+  }
 
-      slides.forEach((slide, i) => {
-        slide.style.setProperty("--sticky-top", `${stickyTops[i]}px`);
-        if (selectedStackIdx === null) {
-          slide.style.setProperty("--stack-z", String(10 + i * 10));
-        }
-        slide.style.marginBottom = `${(lastIdx - i) * TAB_STEP}px`;
-      });
-    }
-    syncResponsiveStackMetrics();
-
-    function getSlideDockY(idx) {
-      const stageTop = stage.getBoundingClientRect().top + window.scrollY;
-      const gap = parseFloat(getComputedStyle(stage).rowGap) || 48;
-      let offset = 0;
-      for (let i = 0; i < idx; i++) {
-        const mb = parseFloat(getComputedStyle(slides[i]).marginBottom) || 0;
-        offset += slides[i].offsetHeight + mb + gap;
-      }
-      return Math.max(0, stageTop + offset - stickyTops[idx]);
-    }
-
-    function isDeckDocked() {
-      const lastRect = slides[lastIdx].getBoundingClientRect();
-      return lastRect.top <= stickyTops[lastIdx] + 24;
-    }
-
-    function applyInPlaceSelection(targetIdx, animate = true) {
-      const prevIdx = selectedStackIdx !== null ? selectedStackIdx : lastIdx;
-      selectedStackIdx = ((targetIdx % slides.length) + slides.length) % slides.length;
-      activeIdx = selectedStackIdx;
-
-      const behind = [];
-      for (let i = 0; i < slides.length; i++) {
-        if (i !== selectedStackIdx) behind.push(i);
-      }
-
-      slides.forEach((slide, i) => {
-        const inner = slide.querySelector(".glass-content");
-        if (!inner) return;
-
-        if (i === selectedStackIdx) {
-          const deltaY = (lastIdx - i) * TAB_STEP;
-          slide.style.setProperty("--stack-z", String(10 + slides.length * 10 + 10));
-          slide.classList.remove("is-stacked-behind");
-          inner.style.filter = "brightness(1)";
-
-          if (animate && prevIdx !== selectedStackIdx) {
-            inner.style.setProperty("--from-y", `${deltaY - 48}px`);
-            inner.style.setProperty("--to-y", `${deltaY}px`);
-            slide.classList.remove("stack-turn-over");
-            void slide.offsetWidth;
-            slide.classList.add("stack-turn-over");
-            setTimeout(() => {
-              slide.classList.remove("stack-turn-over");
-              if (selectedStackIdx === i) {
-                inner.style.transform = `translateY(${deltaY}px) scale(1)`;
-              }
-            }, 490);
-          } else {
-            inner.style.transform = `translateY(${deltaY}px) scale(1)`;
-          }
+  function syncVideos() {
+    slides.forEach((slide, idx) => {
+      const isCurrent = idx === activeIdx && !slide.classList.contains('is-flipped');
+      slide.querySelectorAll('video').forEach((v) => {
+        if (isCurrent && !reducedMotion && !document.hidden) {
+          v.play().catch(() => {});
         } else {
-          const slot = behind.indexOf(i);
-          const deltaY = (slot - i) * TAB_STEP;
-          const depthFromFront = lastIdx - slot;
-          const scale = 1 - depthFromFront * 0.032;
-          const brightness = 1 - depthFromFront * 0.22;
-
-          slide.classList.remove("is-flipped", "stack-turn-over");
-          slide.classList.add("is-stacked-behind");
-          slide.style.setProperty("--stack-z", String(10 + slot * 10));
-          inner.style.transform = `translateY(${deltaY}px) scale(${scale.toFixed(4)})`;
-          inner.style.filter = `brightness(${brightness.toFixed(3)})`;
+          v.pause();
         }
       });
-    }
+    });
+  }
 
-    let programmaticDockUntil = 0;
-
-    function updateStackDepth() {
-      ticking = false;
-
-      const lastRect = slides[lastIdx].getBoundingClientRect();
-      if (performance.now() >= programmaticDockUntil && lastRect.top > stickyTops[lastIdx] + 45) {
-        detentArmed = true;
-        if (selectedStackIdx !== null) {
-          selectedStackIdx = null;
-          slides.forEach((slide, i) => {
-            slide.classList.remove("stack-turn-over");
-            slide.style.setProperty("--stack-z", String(10 + i * 10));
-          });
-        }
-      }
-
-      if (selectedStackIdx !== null) return;
-
-      let currentTopIdx = 0;
-
-      slides.forEach((slide, i) => {
-        const inner = slide.querySelector(".glass-content");
-        const rect = slide.getBoundingClientRect();
-
-        if (rect.top <= stickyTops[i] + 48) {
-          currentTopIdx = i;
-        }
-
-        const nextSlide = slides[i + 1];
-        if (!nextSlide) {
-          slide.classList.remove("is-stacked-behind");
-          if (inner) {
-            inner.style.transform = "translateY(0px) scale(1)";
-            inner.style.filter = "brightness(1)";
-          }
-          return;
-        }
-
-        const nextRect = nextSlide.getBoundingClientRect();
-        const cardHeight = Math.max(rect.height, 1);
-        const distance = nextRect.top - stickyTops[i + 1];
-        const progress = Math.min(Math.max(1 - distance / (cardHeight * 0.85), 0), 1);
-
-        slide.classList.toggle("is-stacked-behind", progress > 0.22);
-
-        if (inner) {
-          const scale = 1 - progress * 0.045;
-          const brightness = 1 - progress * 0.32;
-          inner.style.transform = `translateY(0px) scale(${scale.toFixed(4)})`;
-          inner.style.filter = `brightness(${brightness.toFixed(3)})`;
-        }
-      });
-
-      activeIdx = currentTopIdx;
-    }
-
-    window.addEventListener("wheel", (e) => {
-      const now = performance.now();
-      if (now < absorbUntil) {
-        if (e.deltaY > 0) e.preventDefault();
-        return;
-      }
-
-      if (!detentArmed || e.deltaY <= 0) return;
-
-      const dockY = getSlideDockY(lastIdx);
-      const currentY = window.scrollY;
-      const nextY = currentY + e.deltaY;
-
-      if (currentY < dockY && nextY >= dockY - 12) {
-        e.preventDefault();
-        detentArmed = false;
-        absorbUntil = now + 550;
-        window.scrollTo({ top: dockY, behavior: "smooth" });
-      }
-    }, { passive: false });
+  function activateTab(idx) {
+    if (!slides.length) return;
+    activeIdx = ((idx % slides.length) + slides.length) % slides.length;
 
     slides.forEach((slide, i) => {
-      slide.addEventListener("click", (e) => {
-        if (slide.classList.contains("is-stacked-behind")) {
-          e.preventDefault();
-          e.stopPropagation();
-          if (isDeckDocked()) {
-            applyInPlaceSelection(i, true);
-          } else {
-            detentArmed = false;
-            programmaticDockUntil = performance.now() + 750;
-            window.scrollTo({ top: getSlideDockY(lastIdx), behavior: "smooth" });
-            applyInPlaceSelection(i, true);
-          }
-        } else if (e.target.closest(".project-folder-tab")) {
-          e.stopPropagation();
-        }
-      }, true);
-    });
-
-    window.switchProjectSlide = function (idx) {
-      applyInPlaceSelection(idx, true);
-    };
-
-    window.stepProjectSlide = function (dir) {
-      const base = selectedStackIdx !== null ? selectedStackIdx : activeIdx;
-      applyInPlaceSelection(base + dir, true);
-    };
-
-    window.addEventListener("keydown", (e) => {
-      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
-      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-
-      const stageRect = stage.getBoundingClientRect();
-      const inView = stageRect.top < window.innerHeight * 0.7 && stageRect.bottom > window.innerHeight * 0.25;
-      if (!inView) return;
-
-      e.preventDefault();
-      if (!isDeckDocked()) {
-        detentArmed = false;
-        window.scrollTo({ top: getSlideDockY(lastIdx), behavior: "smooth" });
-      }
-      window.stepProjectSlide(e.key === "ArrowDown" ? 1 : -1);
-    });
-
-    window.addEventListener("scroll", () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(updateStackDepth);
-      }
-    }, { passive: true });
-
-    window.addEventListener("resize", () => {
-      syncResponsiveStackMetrics();
-      if (selectedStackIdx !== null) {
-        applyInPlaceSelection(selectedStackIdx, false);
+      const isActive = i === activeIdx;
+      slide.classList.toggle('is-tab-active', isActive);
+      if (typeof window.setCardCodeView === 'function') {
+        window.setCardCodeView(slide, false);
       } else {
-        requestAnimationFrame(updateStackDepth);
+        slide.classList.remove('is-flipped');
       }
-    }, { passive: true });
+      slide.classList.remove('is-stacked-behind', 'stack-turn-over');
+      slide.style.transform = '';
+      slide.style.opacity = '';
+    });
 
-    requestAnimationFrame(updateStackDepth);
-  })();
+    tabBtns.forEach((btn, i) => {
+      const isActive = i === activeIdx;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+
+    syncModeButtons();
+    syncVideos();
+  }
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      activateTab(Number(btn.dataset.tabTarget || 0));
+    });
+  });
+
+  modeBtns.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const activeSlide = slides[activeIdx];
+      if (!activeSlide) return;
+      const showCode = btn.dataset.viewMode === 'code';
+      if (typeof window.setCardCodeView === 'function') {
+        window.setCardCodeView(activeSlide, showCode);
+      } else {
+        activeSlide.classList.toggle('is-flipped', showCode);
+      }
+      syncModeButtons();
+      syncVideos();
+    });
+  });
+
+  const flipObserver = new MutationObserver(() => {
+    syncModeButtons();
+    syncVideos();
+  });
+  slides.forEach((slide) => {
+    flipObserver.observe(slide, { attributes: true, attributeFilter: ['class'] });
+  });
+
+  window.switchProjectSlide = function (idx) {
+    activateTab(idx);
+  };
+
+  activateTab(0);
+})();
 </script>
 
   <script id="nova-video-perf-observer">
