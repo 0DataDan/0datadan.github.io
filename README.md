@@ -17,4 +17,6 @@ Personal portfolio site built with HTML, CSS, JavaScript, and Three.js.
 git clone https://github.com/0DataDan/0datadan.github.io.git
 cd 0datadan.github.io
 python3 -m http.server 8000
+```
+
 Then open http://localhost:8000 in your browser.
