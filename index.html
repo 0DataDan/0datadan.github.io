@@ -1605,6 +1605,9 @@
                         <button type="button" role="tab" aria-selected="false" data-tab-target="2" class="terminal-tab-btn interactive">
                             <span class="tab-idx">03 //</span><span>MORPH</span>
                         </button>
+                        <button type="button" role="tab" aria-selected="false" data-tab-target="3" class="terminal-tab-btn interactive">
+                            <span class="tab-idx">04 //</span><span>PULSAR</span>
+                        </button>
                     </div>
                     <div class="terminal-mode-toggle" aria-label="Card View Mode">
                         <button type="button" data-view-mode="preview" class="terminal-mode-btn interactive is-active">Preview</button>
@@ -2129,6 +2132,183 @@
                                                     benchmark.html <span>↗</span>
                                                 </a>
                                                 <a href="https://github.com/0DataDan/morph" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-300 hover:text-teal-400">
+                                                    GitHub Repo <span>&rarr;</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </article>
+
+<article data-slide-index="3" data-tilt="0.22" data-card-id="pulsar" class="deck-slide hud-card flippable-card group rounded-2xl">
+                        <div class="glass-content">
+                            <div class="card-flipper">
+
+                                <!-- FRONT OF PULSAR CARD -->
+                                <div class="card-front">
+                                    <div data-folder-tab="pulsar" class="project-folder-tab flex items-center justify-between px-5 h-[44px] border-b border-slate-800/90 bg-slate-950/95 font-mono text-[11px] tracking-wider select-none">
+                                        <span class="flex items-center gap-2.5">
+                                            <span class="text-teal-400 font-bold">04 //</span>
+                                            <span class="text-slate-100 font-semibold">PULSAR RHYTHM ENGINE</span>
+                                        </span>
+                                        <span class="text-slate-400 text-[11px] hidden sm:inline">WEBCAM CV · WEB AUDIO</span>
+                                    </div>
+                                    <div class="hud-corner hud-tl"></div>
+                                    <div class="hud-corner hud-tr"></div>
+                                    <div class="hud-corner hud-bl"></div>
+                                    <div class="hud-corner hud-br"></div>
+
+                                    <div class="relative z-10 w-full bg-black border-b border-slate-800/80 aspect-video sm:aspect-[21/9] p-1 overflow-hidden">
+                                        <div class="hud-scanline"></div>
+
+                                        <div class="hud-telemetry-bar absolute top-3 left-4 right-4 z-20 flex items-center justify-between pointer-events-none font-mono text-[11px] text-teal-300 bg-slate-950/92 border border-teal-500/30 px-3 py-1 rounded">
+                                            <span class="flex items-center gap-1.5">
+                                                <span class="w-1.5 h-1.5 rounded-sm bg-teal-400 animate-pulse"></span>
+                                                THREE.JS r170 · MEDIAPIPE CV
+                                            </span>
+                                            <span class="text-slate-400 hidden sm:inline">ON-DEVICE HAND TRACKING</span>
+                                        </div>
+
+                                        <video autoplay muted loop playsinline preload="metadata" poster="assets/pulsar-demo-poster.jpg" class="w-full h-full object-contain rounded-lg pointer-events-none">
+                                                <track kind="captions" srclang="en" label="No audio (visual demo)" src="data:text/vtt;charset=utf-8,WEBVTT%0A">
+                                            <source src="pulsar-demo.mp4" type="video/mp4">
+                                        </video>
+                                    </div>
+
+                                    <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow">
+                                        <div class="flex items-baseline justify-between gap-4 mb-3">
+                                            <h2 class="text-2xl font-bold text-white tracking-tight">PULSAR Rhythm Engine</h2>
+                                        </div>
+
+                                        <p class="text-sm text-slate-400 leading-relaxed mb-3 max-w-3xl">
+                                            Browser-native, hand-tracked 3D rhythm engine built with MediaPipe computer vision, Three.js shaders, and Web Audio DSP. Tilt a bimanual plasma tether to slice Pulse Gates and clap on beat drops to shatter Gravity Cores.
+                                        </p>
+                                        <p class="text-[11px] font-mono text-slate-400 leading-relaxed mb-6 max-w-3xl">
+                                            100% on-device MediaPipe HandLandmarker &middot; One-Euro adaptive filtering &middot; 9 phase-locked tracks &middot; Full mouse/trackpad fallback.
+                                        </p>
+
+                                        <div class="project-card-footer">
+                                            <div class="project-typewriter-slot">
+                                                <span class="text-slate-400 select-none">&gt;</span>
+                                                <span class="typewriter-fx text-teal-300" data-phrases='["Hand-Tracked 3D Rhythm Engine", "On-Device MediaPipe CV &amp; Web Audio DSP"]'></span>
+                                                <span class="w-1 h-3 bg-teal-400 animate-pulse inline-block"></span>
+                                            </div>
+
+                                            <div class="flex items-center gap-6 ml-auto">
+                                                <a href="https://danielperez.app/pulsar/" target="_blank" rel="noopener noreferrer" class="interactive mag-link text-slate-300 hover:text-teal-400 cta-live-pill">
+                                                    Live App <span>↗</span>
+                                                </a>
+                                                <a href="https://github.com/0DataDan/pulsar" target="_blank" rel="noopener noreferrer" class="interactive mag-link text-slate-400 hover:text-teal-400">
+                                                    GitHub Repo <span>&rarr;</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- BACK OF PULSAR CARD -->
+                                <div class="card-back">
+                                    <div class="hud-corner hud-tl"></div>
+                                    <div class="hud-corner hud-tr"></div>
+                                    <div class="hud-corner hud-bl"></div>
+                                    <div class="hud-corner hud-br"></div>
+
+                                    <div id="viewport-pulsar" class="code-viewport-split relative z-10 w-full bg-slate-950 border-b border-slate-800/80 aspect-video sm:aspect-[21/9] font-mono text-[11px] sm:text-xs leading-relaxed overflow-hidden">
+                                        
+                                        <div class="code-stream-pane p-5 sm:p-7 flex flex-col justify-start transition-all duration-500">
+                                            <div id="code-stream-pulsar" class="space-y-1.5 text-left w-full"></div>
+                                        </div>
+
+                                        <div onclick="event.stopPropagation();" class="telemetry-sidebar hidden sm:flex flex-col justify-between border-l border-slate-800/70 bg-slate-900/25 p-4 text-left transition-all duration-500">
+                                            <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-slate-800/60 pb-2">
+                                                <span>PULSAR.TELEMETRY</span>
+                                                <span class="text-teal-400">● LIVE</span>
+                                            </div>
+
+                                            <div class="space-y-2 my-auto">
+                                                <button type="button" onclick="event.stopPropagation(); toggleArchDrawer('pulsar', null, 0);" class="interactive w-full text-left transition flex items-center justify-between group bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
+                                                    <span class="text-[11px] text-slate-300 group-hover:text-teal-300">SYS.DIAG_01</span>
+                                                    <span class="text-[11px] text-teal-400">CV Tether</span>
+                                                </button>
+                                                <button type="button" onclick="event.stopPropagation(); toggleArchDrawer('pulsar', null, 1);" class="interactive w-full text-left transition flex items-center justify-between group bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
+                                                    <span class="text-[11px] text-slate-300 group-hover:text-teal-300">SYS.DIAG_02</span>
+                                                    <span class="text-[11px] text-purple-400">Clap DSP</span>
+                                                </button>
+                                                <button type="button" onclick="event.stopPropagation(); toggleArchDrawer('pulsar', null, 2);" class="interactive w-full text-left transition flex items-center justify-between group bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
+                                                    <span class="text-[11px] text-slate-300 group-hover:text-teal-300">SYS.DIAG_03</span>
+                                                    <span class="text-[11px] text-rose-400">Web Audio</span>
+                                                </button>
+                                            </div>
+
+                                            <div class="text-[11px] text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800/60">
+                                                <span>Select node</span>
+                                                <span class="text-teal-400">&larr;</span>
+                                            </div>
+                                        </div>
+
+                                        <div id="arch-drawer-pulsar" onclick="event.stopPropagation(); toggleArchDrawer('pulsar');" class="arch-drawer-slide absolute inset-0 w-full bg-slate-950/98 p-4 sm:p-5 flex flex-col justify-center z-20 font-sans shadow-2xl">
+                                            <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2" onclick="event.stopPropagation();">
+                                                <div class="flex items-center gap-2">
+                                                    <span id="arch-badge-pulsar" class="text-teal-400 font-mono text-[11px] uppercase tracking-widest px-2 py-0.5 bg-teal-500/10 border border-teal-500/20 rounded">SYS.DIAG_01</span>
+                                                    <h3 id="arch-title-pulsar" class="text-white text-xs sm:text-sm font-semibold tracking-tight">Bimanual One-Euro CV Filtering</h3>
+                                                </div>
+                                                <div class="flex items-center gap-1.5">
+                                                    <button type="button" onclick="selectArchNode('pulsar', 0)" data-diag-tab="0" class="diag-tab-btn diag-tab-active interactive">01 CV</button>
+                                                    <button type="button" onclick="selectArchNode('pulsar', 1)" data-diag-tab="1" class="diag-tab-btn interactive">02 Clap</button>
+                                                    <button type="button" onclick="selectArchNode('pulsar', 2)" data-diag-tab="2" class="diag-tab-btn interactive">03 Audio</button>
+                                                    <button type="button" onclick="toggleArchDrawer('pulsar');" aria-label="Close Architecture Drawer" class="interactive ml-1 text-xs font-mono text-slate-400 hover:text-teal-300 transition bg-transparent border-0 p-0 hover:text-teal-400">
+                                                        [ &times; ]
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div id="flow-grid-pulsar" class="flowchart-grid text-center" onclick="event.stopPropagation();"></div>
+
+                                            <div class="flow-inspector-bar" onclick="event.stopPropagation();">
+                                                <span id="flow-snippet-pulsar" class="text-teal-300 truncate"></span>
+                                                <span class="text-slate-400 text-[11px] shrink-0 hidden sm:inline">switch tabs above · click backdrop to close</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow justify-between">
+                                        <div>
+                                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                                <div class="flex items-baseline gap-3">
+                                                    <h2 class="text-2xl font-bold text-white tracking-tight">PULSAR Rhythm Engine</h2>
+                                                    <span class="text-xs font-mono text-teal-400/80">/ under the hood</span>
+                                                </div>
+                                                <div class="flex items-center gap-3">
+                                                    <button id="arch-btn-pulsar" type="button" onclick="event.stopPropagation(); toggleArchDrawer('pulsar', this)" class="interactive text-[11px] font-mono text-teal-300 transition-all bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
+                                                        [ + Arch ]
+                                                    </button>
+                                                    <span class="text-xs font-mono text-purple-400">0 Video Stored</span>
+                                                </div>
+                                            </div>
+                                            <p class="text-sm text-slate-400 leading-relaxed mb-6 max-w-3xl">
+                                                Zero-backend ES6 engine combining on-device MediaPipe HandLandmarker, velocity-based clap &amp; occlusion recovery, dual-band FFT beat-chart generation, and procedural Three.js bloom/particle shaders.
+                                            </p>
+                                        </div>
+
+                                        <div class="flex flex-wrap items-center justify-between gap-4 text-xs font-mono mt-auto pt-4 border-t border-slate-800/80">
+                                            <div class="flex items-center gap-3 text-[11px] text-slate-400">
+                                                <span><strong class="text-purple-400">100% Local</strong> WASM/WebGL CV</span>
+                                            </div>
+
+                                            <div class="flex flex-wrap items-center gap-4 ml-auto">
+                                                <a href="https://github.com/0DataDan/pulsar/blob/main/src/handTracker.js" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-400 hover:text-teal-400">
+                                                    handTracker.js <span>↗</span>
+                                                </a>
+                                                <a href="https://github.com/0DataDan/pulsar/blob/main/src/chartRunner.js" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-400 hover:text-teal-400">
+                                                    chartRunner.js <span>↗</span>
+                                                </a>
+                                                <a href="https://github.com/0DataDan/pulsar/blob/main/src/audioEngine.js" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-400 hover:text-teal-400">
+                                                    audioEngine.js <span>↗</span>
+                                                </a>
+                                                <a href="https://github.com/0DataDan/pulsar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-300 hover:text-teal-400">
                                                     GitHub Repo <span>&rarr;</span>
                                                 </a>
                                             </div>
@@ -2691,7 +2871,86 @@
         { num: "08", tokens: [{ t: "  controls.target.lerp(worldTarget, alpha);", c: "text-white" }] },
         { num: "09", tokens: [{ t: "}", c: "text-white" }] }
       ],
-      morph: [
+      pulsar: [
+        { num: "01", tokens: [{ t: "const ", c: "text-purple-400 font-semibold" }, { t: "curSpan = ", c: "text-white" }, { t: "Math.hypot", c: "text-teal-300" }, { t: "(R.x - L.x, R.y - L.y);", c: "text-white" }] },
+        { num: "02", tokens: [{ t: "// Velocity + 2-to-1 hand-merge clap detection", c: "text-slate-400" }] },
+        { num: "03", tokens: [{ t: "const ", c: "text-purple-400 font-semibold" }, { t: "closingSpeed = (prevSpan - curSpan) / detectDt;", c: "text-white" }] },
+        { num: "04", tokens: [{ t: "if ", c: "text-purple-400 font-semibold" }, { t: "(curSpan < ", c: "text-white" }, { t: "1.65 ", c: "text-amber-300" }, { t: "|| (curSpan < ", c: "text-white" }, { t: "2.55 ", c: "text-amber-300" }, { t: "&& closingSpeed > ", c: "text-white" }, { t: "2.5", c: "text-amber-300" }, { t: ")) {", c: "text-white" }] },
+        { num: "05", tokens: [{ t: "  this.clapUntil = ", c: "text-white" }, { t: "Math.max", c: "text-teal-300" }, { t: "(this.clapUntil, now + ", c: "text-white" }, { t: "280", c: "text-amber-300" }, { t: ");", c: "text-white" }] },
+        { num: "06", tokens: [{ t: "  // Hold occluded palm alive through impact", c: "text-slate-400" }] },
+        { num: "07", tokens: [{ t: "  hands.left.lastSeen = hands.right.lastSeen = now;", c: "text-white" }] },
+        { num: "08", tokens: [{ t: "  particles.", c: "text-white" }, { t: "spawnCrushExplosion", c: "text-amber-300" }, { t: "(0, 0, HIT_Z, theme);", c: "text-white" }] },
+        { num: "09", tokens: [{ t: "} ", c: "text-white" }, { t: "// [OK] 100% on-device MediaPipe · 0 frames stored", c: "text-amber-400" }] }
+      ],
+      pulsar: [
+      {
+        badge: "SYS.DIAG_01",
+        title: "Bimanual One-Euro CV Filtering",
+        snippet: "const filtered = oneEuroFilter(palmCenter, dt); // jitter-free tilt + zero-lag snap",
+        stages: [
+          {
+            head: "1. Problem // Raw Webcam Jitter",
+            body: "Unfiltered 30fps hand landmarks jitter on still holds, while heavy low-pass smoothing adds sluggish lag on fast slices.",
+            metrics: [["Input", "2-Hand Landmarks", "text-amber-400"], ["Privacy", "100% On-Device", "text-teal-300"]]
+          },
+          {
+            head: "2. Root Cause // Fixed-Alpha Tradeoff",
+            body: "A static smoothing factor cannot simultaneously stabilize slow holds and track rapid wrist tilts.",
+            metrics: [["Failure Mode", "Jitter vs. Latency", "text-rose-400"], ["Fallback", "Mouse Compass", "text-amber-300"]]
+          },
+          {
+            head: "3. Solution // Adaptive One-Euro Filter",
+            body: "Velocity-adaptive cutoff keeps the plasma tether rock-steady on holds while snapping instantly during fast gate slices.",
+            metrics: [["Dropout Grace", "450 ms Hold", "text-amber-400"], ["Tracking", "MediaPipe WASM", "text-purple-400"]]
+          }
+        ]
+      },
+      {
+        badge: "SYS.DIAG_02",
+        title: "Clap-to-Crush & Occlusion Recovery",
+        snippet: "if (curSpan < 1.65 || (curSpan < 2.55 && closingSpeed > 2.5)) triggerCrush();",
+        stages: [
+          {
+            head: "1. Problem // 1-Frame Hand Overlap",
+            body: "During a fast clap, one palm occludes the other from the webcam, causing MediaPipe to drop from 2 hands to 1.",
+            metrics: [["Event", "2-to-1 Merge", "text-amber-400"], ["Window", "220–260 ms", "text-purple-400"]]
+          },
+          {
+            head: "2. Root Cause // Lost Second Landmark",
+            body: "Distance-only checks miss fast claps when the second hand disappears before palm centers cross the threshold.",
+            metrics: [["Symptom", "Missed Drops", "text-rose-400"], ["Side Effect", "Tether Drop", "text-amber-300"]]
+          },
+          {
+            head: "3. Solution // Velocity + Merge Grace",
+            body: "Combines inward closing speed with a 320ms 2-to-1 central merge detector and extends the occluded hand's grace timer.",
+            metrics: [["Trigger", "Span + Velocity", "text-amber-400"], ["Recovery", "Zero Tether Drop", "text-teal-300"]]
+          }
+        ]
+      },
+      {
+        badge: "SYS.DIAG_03",
+        title: "Phase-Locked Web Audio & FFT Charts",
+        snippet: "this.musicGain.gain.linearRampToValueAtTime(0.0001, now + 3.0); // smooth outro",
+        stages: [
+          {
+            head: "1. Problem // Audio-Visual Drift",
+            body: "Timer-driven rhythm loops drift away from audio playback after pauses, tab switches, or frame drops.",
+            metrics: [["Tracks", "9 Curated Tracks", "text-amber-400"], ["Modes", "STD / OVERCLOCK", "text-purple-400"]]
+          },
+          {
+            head: "2. Root Cause // Uncoupled Clocks",
+            body: "Using performance.now() instead of the hardware AudioContext clock desyncs note hits from the beat grid.",
+            metrics: [["Risk", "Off-Beat Hits", "text-rose-400"], ["Pause Bug", "Clock Drift", "text-amber-300"]]
+          },
+          {
+            head: "3. Solution // AudioContext Master Clock",
+            body: "Drives all gate spawns and hit windows from AudioContext.currentTime with zero-drift suspend/resume pause and 3s outro fades.",
+            metrics: [["Clock", "Hardware Audio", "text-amber-400"], ["Analysis", "Dual-Band FFT", "text-teal-300"]]
+          }
+        ]
+      }
+    ],
+    morph: [
         { num: "01", tokens: [{ t: "import ", c: "text-purple-400 font-semibold" }, { t: "{ MinHeap } ", c: "text-white" }, { t: "from ", c: "text-purple-400 font-semibold" }, { t: "'./src/minHeap.js'", c: "text-amber-300" }, { t: ";", c: "text-slate-400" }] },
         { num: "02", tokens: [{ t: "// Pre-allocated typed arrays for O(log N) A* pathfinding", c: "text-slate-400" }] },
         { num: "03", tokens: [{ t: "const ", c: "text-purple-400 font-semibold" }, { t: "gScore = ", c: "text-white" }, { t: "new ", c: "text-purple-400" }, { t: "Float32Array", c: "text-amber-300" }, { t: "(TOTAL_CELLS);", c: "text-white" }] },
@@ -3858,7 +4117,7 @@
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      ['nova', 'morph', 'heat'].forEach(key => {
+      ['nova', 'morph', 'pulsar', 'heat'].forEach(key => {
         const vp = document.getElementById(`viewport-${key}`);
         if (vp && vp.classList.contains('arch-expanded')) {
           window.toggleArchDrawer(key);
@@ -4154,6 +4413,10 @@
       { id: 'morph', cmd: 'open morph', desc: 'Launch MORPH Spatial Mesh Live App ↗', action: () => {
           if (window.switchProjectSlide) window.switchProjectSlide(1);
           window.open('https://danielperez.app/morph/', '_blank');
+      }},
+      { id: 'pulsar', cmd: 'open pulsar', desc: 'Launch PULSAR Rhythm Engine Live App ↗', action: () => {
+          if (window.switchProjectSlide) window.switchProjectSlide(3);
+          window.open('https://danielperez.app/pulsar/', '_blank');
       }},
       { id: 'heat', cmd: 'open heat', desc: 'Launch Urban Heat Explorer Live Demo ↗', action: () => {
           if (window.switchProjectSlide) window.switchProjectSlide(2);
@@ -4527,8 +4790,9 @@
         { id: "nova", label: "01 NOVA", el: findByText("01 //") },
         { id: "heat", label: "02 HEAT", el: findByText("02 //") },
         { id: "morph", label: "03 MORPH", el: findByText("03 //") },
-        { id: "skills", label: "04 SKILLS", el: findByText("Core Stack") || findByText("Skills") },
-        { id: "contact", label: "05 CONTACT", el: document.getElementById("contact-dedicated-section") || document.getElementById("contact-terminal") }
+        { id: "pulsar", label: "04 PULSAR", el: findByText("04 //") },
+        { id: "skills", label: "05 SKILLS", el: findByText("Core Stack") || findByText("Skills") },
+        { id: "contact", label: "06 CONTACT", el: document.getElementById("contact-dedicated-section") || document.getElementById("contact-terminal") }
       ].filter((t) => t.el);
 
       const buttons = targets.map((t) => {
