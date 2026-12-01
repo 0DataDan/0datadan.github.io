@@ -2882,75 +2882,7 @@
         { num: "08", tokens: [{ t: "  particles.", c: "text-white" }, { t: "spawnCrushExplosion", c: "text-amber-300" }, { t: "(0, 0, HIT_Z, theme);", c: "text-white" }] },
         { num: "09", tokens: [{ t: "} ", c: "text-white" }, { t: "// [OK] 100% on-device MediaPipe · 0 frames stored", c: "text-amber-400" }] }
       ],
-      pulsar: [
-      {
-        badge: "SYS.DIAG_01",
-        title: "Bimanual One-Euro CV Filtering",
-        snippet: "const filtered = oneEuroFilter(palmCenter, dt); // jitter-free tilt + zero-lag snap",
-        stages: [
-          {
-            head: "1. Problem // Raw Webcam Jitter",
-            body: "Unfiltered 30fps hand landmarks jitter on still holds, while heavy low-pass smoothing adds sluggish lag on fast slices.",
-            metrics: [["Input", "2-Hand Landmarks", "text-amber-400"], ["Privacy", "100% On-Device", "text-teal-300"]]
-          },
-          {
-            head: "2. Root Cause // Fixed-Alpha Tradeoff",
-            body: "A static smoothing factor cannot simultaneously stabilize slow holds and track rapid wrist tilts.",
-            metrics: [["Failure Mode", "Jitter vs. Latency", "text-rose-400"], ["Fallback", "Mouse Compass", "text-amber-300"]]
-          },
-          {
-            head: "3. Solution // Adaptive One-Euro Filter",
-            body: "Velocity-adaptive cutoff keeps the plasma tether rock-steady on holds while snapping instantly during fast gate slices.",
-            metrics: [["Dropout Grace", "450 ms Hold", "text-amber-400"], ["Tracking", "MediaPipe WASM", "text-purple-400"]]
-          }
-        ]
-      },
-      {
-        badge: "SYS.DIAG_02",
-        title: "Clap-to-Crush & Occlusion Recovery",
-        snippet: "if (curSpan < 1.65 || (curSpan < 2.55 && closingSpeed > 2.5)) triggerCrush();",
-        stages: [
-          {
-            head: "1. Problem // 1-Frame Hand Overlap",
-            body: "During a fast clap, one palm occludes the other from the webcam, causing MediaPipe to drop from 2 hands to 1.",
-            metrics: [["Event", "2-to-1 Merge", "text-amber-400"], ["Window", "220–260 ms", "text-purple-400"]]
-          },
-          {
-            head: "2. Root Cause // Lost Second Landmark",
-            body: "Distance-only checks miss fast claps when the second hand disappears before palm centers cross the threshold.",
-            metrics: [["Symptom", "Missed Drops", "text-rose-400"], ["Side Effect", "Tether Drop", "text-amber-300"]]
-          },
-          {
-            head: "3. Solution // Velocity + Merge Grace",
-            body: "Combines inward closing speed with a 320ms 2-to-1 central merge detector and extends the occluded hand's grace timer.",
-            metrics: [["Trigger", "Span + Velocity", "text-amber-400"], ["Recovery", "Zero Tether Drop", "text-teal-300"]]
-          }
-        ]
-      },
-      {
-        badge: "SYS.DIAG_03",
-        title: "Phase-Locked Web Audio & FFT Charts",
-        snippet: "this.musicGain.gain.linearRampToValueAtTime(0.0001, now + 3.0); // smooth outro",
-        stages: [
-          {
-            head: "1. Problem // Audio-Visual Drift",
-            body: "Timer-driven rhythm loops drift away from audio playback after pauses, tab switches, or frame drops.",
-            metrics: [["Tracks", "9 Curated Tracks", "text-amber-400"], ["Modes", "STD / OVERCLOCK", "text-purple-400"]]
-          },
-          {
-            head: "2. Root Cause // Uncoupled Clocks",
-            body: "Using performance.now() instead of the hardware AudioContext clock desyncs note hits from the beat grid.",
-            metrics: [["Risk", "Off-Beat Hits", "text-rose-400"], ["Pause Bug", "Clock Drift", "text-amber-300"]]
-          },
-          {
-            head: "3. Solution // AudioContext Master Clock",
-            body: "Drives all gate spawns and hit windows from AudioContext.currentTime with zero-drift suspend/resume pause and 3s outro fades.",
-            metrics: [["Clock", "Hardware Audio", "text-amber-400"], ["Analysis", "Dual-Band FFT", "text-teal-300"]]
-          }
-        ]
-      }
-    ],
-    morph: [
+      morph: [
         { num: "01", tokens: [{ t: "import ", c: "text-purple-400 font-semibold" }, { t: "{ MinHeap } ", c: "text-white" }, { t: "from ", c: "text-purple-400 font-semibold" }, { t: "'./src/minHeap.js'", c: "text-amber-300" }, { t: ";", c: "text-slate-400" }] },
         { num: "02", tokens: [{ t: "// Pre-allocated typed arrays for O(log N) A* pathfinding", c: "text-slate-400" }] },
         { num: "03", tokens: [{ t: "const ", c: "text-purple-400 font-semibold" }, { t: "gScore = ", c: "text-white" }, { t: "new ", c: "text-purple-400" }, { t: "Float32Array", c: "text-amber-300" }, { t: "(TOTAL_CELLS);", c: "text-white" }] },
@@ -3917,6 +3849,74 @@
             head: "3. Solution // Pointerdown Hold",
             body: "Routed steps through window.nextTourStep() and bound pointerdown listeners on HUD panels to extend dwell time.",
             metrics: [["INTERACT_HOLD", "10,000 ms", "text-purple-400"], ["Step Sync", "window.nextTourStep", "text-emerald-400"], ["Guard", "#spatial-callout", "text-teal-300"]]
+          }
+        ]
+      }
+    ],
+    pulsar: [
+      {
+        badge: "SYS.DIAG_01",
+        title: "Bimanual One-Euro CV Filtering",
+        snippet: "const filtered = oneEuroFilter(palmCenter, dt); // jitter-free tilt + zero-lag snap",
+        stages: [
+          {
+            head: "1. Problem // Raw Webcam Jitter",
+            body: "Unfiltered 30fps hand landmarks jitter on still holds, while heavy low-pass smoothing adds sluggish lag on fast slices.",
+            metrics: [["Input", "2-Hand Landmarks", "text-amber-400"], ["Privacy", "100% On-Device", "text-teal-300"]]
+          },
+          {
+            head: "2. Root Cause // Fixed-Alpha Tradeoff",
+            body: "A static smoothing factor cannot simultaneously stabilize slow holds and track rapid wrist tilts.",
+            metrics: [["Failure Mode", "Jitter vs. Latency", "text-rose-400"], ["Fallback", "Mouse Compass", "text-amber-300"]]
+          },
+          {
+            head: "3. Solution // Adaptive One-Euro Filter",
+            body: "Velocity-adaptive cutoff keeps the plasma tether rock-steady on holds while snapping instantly during fast gate slices.",
+            metrics: [["Dropout Grace", "450 ms Hold", "text-amber-400"], ["Tracking", "MediaPipe WASM", "text-purple-400"]]
+          }
+        ]
+      },
+      {
+        badge: "SYS.DIAG_02",
+        title: "Clap-to-Crush & Occlusion Recovery",
+        snippet: "if (curSpan < 1.65 || (curSpan < 2.55 && closingSpeed > 2.5)) triggerCrush();",
+        stages: [
+          {
+            head: "1. Problem // 1-Frame Hand Overlap",
+            body: "During a fast clap, one palm occludes the other from the webcam, causing MediaPipe to drop from 2 hands to 1.",
+            metrics: [["Event", "2-to-1 Merge", "text-amber-400"], ["Window", "220–260 ms", "text-purple-400"]]
+          },
+          {
+            head: "2. Root Cause // Lost Second Landmark",
+            body: "Distance-only checks miss fast claps when the second hand disappears before palm centers cross the threshold.",
+            metrics: [["Symptom", "Missed Drops", "text-rose-400"], ["Side Effect", "Tether Drop", "text-amber-300"]]
+          },
+          {
+            head: "3. Solution // Velocity + Merge Grace",
+            body: "Combines inward closing speed with a 320ms 2-to-1 central merge detector and extends the occluded hand's grace timer.",
+            metrics: [["Trigger", "Span + Velocity", "text-amber-400"], ["Recovery", "Zero Tether Drop", "text-teal-300"]]
+          }
+        ]
+      },
+      {
+        badge: "SYS.DIAG_03",
+        title: "Phase-Locked Web Audio & FFT Charts",
+        snippet: "this.musicGain.gain.linearRampToValueAtTime(0.0001, now + 3.0); // smooth outro",
+        stages: [
+          {
+            head: "1. Problem // Audio-Visual Drift",
+            body: "Timer-driven rhythm loops drift away from audio playback after pauses, tab switches, or frame drops.",
+            metrics: [["Tracks", "9 Curated Tracks", "text-amber-400"], ["Modes", "STD / OVERCLOCK", "text-purple-400"]]
+          },
+          {
+            head: "2. Root Cause // Uncoupled Clocks",
+            body: "Using performance.now() instead of the hardware AudioContext clock desyncs note hits from the beat grid.",
+            metrics: [["Risk", "Off-Beat Hits", "text-rose-400"], ["Pause Bug", "Clock Drift", "text-amber-300"]]
+          },
+          {
+            head: "3. Solution // AudioContext Master Clock",
+            body: "Drives all gate spawns and hit windows from AudioContext.currentTime with zero-drift suspend/resume pause and 3s outro fades.",
+            metrics: [["Clock", "Hardware Audio", "text-amber-400"], ["Analysis", "Dual-Band FFT", "text-teal-300"]]
           }
         ]
       }
