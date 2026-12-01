@@ -4785,15 +4785,24 @@
         return null;
       }
 
+      const deckStage = document.querySelector(".project-deck-stage");
       const targets = [
         { id: "hero", label: "00 HERO", el: document.getElementById("hero-proof-bar")?.closest("section, header, div") || document.body, isTop: true },
-        { id: "nova", label: "01 NOVA", el: findByText("01 //") },
-        { id: "heat", label: "02 HEAT", el: findByText("02 //") },
-        { id: "morph", label: "03 MORPH", el: findByText("03 //") },
-        { id: "pulsar", label: "04 PULSAR", el: findByText("04 //") },
+        { id: "nova", label: "01 NOVA", el: deckStage || findByText("01 //"), slideIdx: 0 },
+        { id: "heat", label: "02 HEAT", el: deckStage || findByText("02 //"), slideIdx: 1 },
+        { id: "morph", label: "03 MORPH", el: deckStage || findByText("03 //"), slideIdx: 2 },
+        { id: "pulsar", label: "04 PULSAR", el: deckStage || findByText("04 //"), slideIdx: 3 },
         { id: "skills", label: "05 SKILLS", el: findByText("Core Stack") || findByText("Skills") },
         { id: "contact", label: "06 CONTACT", el: document.getElementById("contact-dedicated-section") || document.getElementById("contact-terminal") }
       ].filter((t) => t.el);
+
+      function getActiveProjectSlideIdx() {
+        const activeTab = document.querySelector(".terminal-tab-btn.is-active");
+        if (activeTab) return Number(activeTab.dataset.tabTarget || 0);
+        const slides = Array.from(document.querySelectorAll(".deck-slide"));
+        const idx = slides.findIndex((s) => s.classList.contains("is-tab-active"));
+        return idx >= 0 ? idx : 0;
+      }
 
       const buttons = targets.map((t) => {
         const btn = document.createElement("button");
@@ -4803,6 +4812,12 @@
         btn.addEventListener("click", () => {
           if (t.isTop) {
             window.scrollTo({ top: 0, behavior: "smooth" });
+          } else if (typeof t.slideIdx === "number") {
+            if (typeof window.switchProjectSlide === "function") {
+              window.switchProjectSlide(t.slideIdx);
+            }
+            t.el.scrollIntoView({ behavior: "smooth", block: "center" });
+            requestAnimationFrame(updateActive);
           } else {
             t.el.scrollIntoView({ behavior: "smooth", block: "start" });
           }
@@ -4820,12 +4835,31 @@
           activeIdx = buttons.length - 1;
         } else {
           const triggerY = window.innerHeight * 0.50;
+          const activeSlide = getActiveProjectSlideIdx();
           for (let i = 0; i < buttons.length; i++) {
-            const rect = buttons[i].el.getBoundingClientRect();
-            if (rect.top <= triggerY) activeIdx = i;
+            const b = buttons[i];
+            if (typeof b.slideIdx === "number") {
+              if (b.slideIdx === activeSlide && b.el.getBoundingClientRect().top <= triggerY) {
+                activeIdx = i;
+              }
+            } else if (b.el.getBoundingClientRect().top <= triggerY) {
+              activeIdx = i;
+            }
           }
         }
         buttons.forEach((b, i) => b.btn.classList.toggle("active", i === activeIdx));
+      }
+
+      // Sync side rail immediately whenever project tabs change
+      document.querySelectorAll(".terminal-tab-btn").forEach((tab) => {
+        tab.addEventListener("click", () => requestAnimationFrame(updateActive));
+      });
+      if (typeof window.switchProjectSlide === "function") {
+        const origSwitch = window.switchProjectSlide;
+        window.switchProjectSlide = function (idx) {
+          origSwitch(idx);
+          requestAnimationFrame(updateActive);
+        };
       }
 
       window.addEventListener("scroll", () => {
