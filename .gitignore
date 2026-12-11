@@ -17,3 +17,5 @@ data/processed/
 # macOS system artifacts
 .DS_Store
 *.mov
+.env.*
+apply-portfolio-patch.sh

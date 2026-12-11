@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="Daniel Perez — AI data evaluation and interactive 3D/geospatial web development. Featuring NOVA Observatory, Urban Heat Explorer, and MORPH.">
     <link rel="canonical" href="https://danielperez.app/">
     <!-- Open Graph / Social Share -->
@@ -19,10 +20,11 @@
     <meta name="twitter:image" content="https://danielperez.app/og-preview.jpg">
     <title>Daniel Perez | Portfolio</title>
     
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <!-- Dynamic Blinking Terminal Favicon -->
     <script>
       (function initTerminalFavicon() {
-        const favicon = document.createElement('link');
+        const favicon = document.querySelector('link[rel="icon"]') || document.createElement('link');
         favicon.rel = 'icon';
         favicon.type = 'image/svg+xml';
         document.head.appendChild(favicon);
