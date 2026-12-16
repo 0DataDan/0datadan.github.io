@@ -1628,7 +1628,7 @@
                                             <span class="text-teal-400 font-bold">01 //</span>
                                             <span class="text-slate-100 font-semibold">NOVA OBSERVATORY</span>
                                         </span>
-                                        <span class="text-slate-400 text-[11px] hidden sm:inline">3D WEBGL · HAND-TRACKING · FASTAPI</span>
+                                        <span class="text-slate-400 text-[11px] hidden sm:inline">THREE.JS · VITE · MEDIAPIPE WASM · GLSL</span>
                                     </div>
                                     <div class="hud-corner hud-tl"></div>
                                     <div class="hud-corner hud-tr"></div>
@@ -1641,7 +1641,7 @@
                                         <div class="hud-telemetry-bar absolute top-3 left-4 right-4 z-20 flex items-center justify-between pointer-events-none font-mono text-[11px] text-teal-300 bg-slate-950/92 border border-teal-500/30 px-3 py-1 rounded">
                                             <span class="flex items-center gap-1.5">
                                                 <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-ping"></span>
-                                                THREE.JS + FASTAPI · SPATIAL HAND-TRACKING
+                                                THREE.JS · VITE · TAILWIND CSS · MEDIAPIPE WASM · GLSL · VERCEL
                                             </span>
                                             <span class="text-slate-400 hidden sm:inline">2-HAND ZOOM · PINCH ORBIT · POINT TARGET</span>
                                         </div>
@@ -1663,7 +1663,7 @@
                                         </div>
 
                                         <p class="text-sm text-slate-300 leading-relaxed mb-3 max-w-3xl">
-                                            Interactive 3D solar system and star map built with Three.js. Started with a FastAPI backend, then migrated to static <code class="text-teal-300/90">catalog.json</code> on Vercel for zero-cost hosting—upgraded in v2 with webcam hand-tracking for two-hand zoom, pinch-to-orbit, and point-to-target selection.
+                                            100% static, zero-backend 3D cosmic observatory spanning four continuous scale tiers—featuring on-device MediaPipe WASM hand tracking, custom GLSL shaders, true-scale comparisons, arrival-synced narrated tours, and shareable deep links.
                                         </p>
                                         <p class="text-[11px] font-mono text-slate-400 leading-relaxed mb-6 max-w-3xl">
                                             Profiled (M1, DPR 2, 300 frames): 16.70 ms median (p95 16.80 ms) &middot; 44 draw calls &middot; 176k tris &middot; 31.5k pts.
@@ -1672,7 +1672,7 @@
                                         <div class="project-card-footer">
                                             <div class="project-typewriter-slot">
                                                 <span class="text-slate-400 select-none">&gt;</span>
-                                                <span class="typewriter-fx text-teal-300" data-phrases='["Spatial Hand-Tracking & Gesture Controls", "2-Hand Zoom · Pinch Orbit · Point Target", "Three.js WebGL · Static JSON on Vercel"]'></span>
+                                                <span class="typewriter-fx text-teal-300" data-phrases='["Spatial Hand-Tracking & Gesture Controls", "2-Hand Zoom · Pinch Orbit · Point Target", "Three.js · Vite · Tailwind CSS · MediaPipe WASM · GLSL · Vercel"]'></span>
                                                 <span class="w-1 h-3 bg-teal-400 animate-pulse inline-block"></span>
                                             </div>
 
@@ -1764,11 +1764,11 @@
                                                     <button id="arch-btn-nova" type="button" onclick="event.stopPropagation(); toggleArchDrawer('nova', this)" class="interactive text-[11px] font-mono text-teal-300 transition-all bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
                                                         [ + Arch ]
                                                     </button>
-                                                    <span class="text-xs font-mono text-slate-400">Three.js · Static JSON</span>
+                                                    <span class="text-xs font-mono text-slate-400">Three.js · Vite · Tailwind CSS · MediaPipe WASM · GLSL · Vercel</span>
                                                 </div>
                                             </div>
                                             <p class="text-sm text-slate-300 leading-relaxed mb-6 max-w-3xl">
-                                                Started with a FastAPI backend serving star and planet catalogs, then moved to static JSON on Vercel to host it for free. Resolves world-space coordinates via <code class="text-teal-300/90">getWorldPosition()</code> so camera tours track nested orbiting bodies accurately.
+                                                100% static, zero-backend Vite + Three.js observatory on Vercel. Resolves world-space coordinates via <code class="text-teal-300/90">getWorldPosition()</code> so camera tours track nested orbiting bodies accurately.
                                             </p>
                                         </div>
 
@@ -2863,7 +2863,7 @@
     // Grounded, Easy-to-Read Code Lines for Backside Viewports
     const rollingCodeLines = {
       nova: [
-        { num: "01", tokens: [{ t: "// Static catalog migrated from FastAPI for free Vercel hosting", c: "text-slate-400" }] },
+        { num: "01", tokens: [{ t: "// 100% static zero-backend Vite + Three.js observatory on Vercel", c: "text-slate-400" }] },
         { num: "02", tokens: [{ t: "const ", c: "text-purple-400 font-semibold" }, { t: "catalog = ", c: "text-white" }, { t: "await ", c: "text-purple-400" }, { t: "fetch", c: "text-teal-300" }, { t: "('./catalog.json').then(r => r.json());", c: "text-emerald-400" }] },
         { num: "03", tokens: [{ t: "const ", c: "text-purple-400 font-semibold" }, { t: "worldTarget = ", c: "text-white" }, { t: "new ", c: "text-purple-400" }, { t: "THREE.Vector3();", c: "text-amber-300" }] },
         { num: "04", tokens: [{ t: "function ", c: "text-purple-400 font-semibold" }, { t: "focusOrbitalBody", c: "text-teal-300" }, { t: "(mesh, dt) {", c: "text-white" }] },
