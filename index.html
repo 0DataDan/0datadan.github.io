@@ -2368,7 +2368,7 @@
                                         </div>
 
                                         <p class="text-sm text-slate-300 leading-relaxed mb-3 max-w-3xl">
-                                            Citation-grounded NASA ARSET remote-sensing RAG engine and 30-case LLM evaluation harness—combining deduplicated ChromaDB vectors with Okapi BM25 via Reciprocal Rank Fusion, near-domain adversarial abstention tests, automated citation verification, and LLM-as-a-Judge faithfulness scoring.
+                                            A Q&amp;A study tool and test suite over my NASA ARSET remote-sensing notes. It checks answers against the source PDFs, refuses questions the notes can't back up, and compares search settings on 30 test cases.
                                         </p>
                                         <p class="text-[11px] font-mono text-slate-400 leading-relaxed mb-6 max-w-3xl">
                                             Benchmarked (30 Golden Cases: 18 In-Domain · 6 Near-Domain · 6 OOD): 0.944 MRR &middot; 100% Citation Validity &middot; 5.00/5.00 Faithfulness &middot; 16.6 ms Local Retrieval.
@@ -2473,7 +2473,7 @@
                                                 </div>
                                             </div>
                                             <p class="text-sm text-slate-300 leading-relaxed mb-6 max-w-3xl">
-                                                Deduplicated 306-chunk ChromaDB store fused with Okapi BM25 via <code class="text-teal-300/90">reciprocal_rank_fusion()</code>. Benchmarks <code class="text-teal-300/90">Dense (k=4)</code> vs <code class="text-teal-300/90">Hybrid RRF (k=8)</code> across 30 verified queries, documenting the <code class="text-teal-300/90">2.01s → 3.88s</code> quality-vs-latency trade-off.
+                                                Combines vector search and keyword matching over 306 deduplicated PDF chunks, verifies page citations, and tracks the speed trade-off (2.0s at 4 chunks vs. 3.9s at 8 chunks) across 30 test cases.
                                             </p>
                                         </div>
 
@@ -3055,16 +3055,6 @@
         { num: "09", tokens: [{ t: "}", c: "text-white" }] }
       ],
       vera: [
-        { num: "01", tokens: [{ t: "def ", c: "text-purple-400 font-semibold" }, { t: "reciprocal_rank_fusion", c: "text-teal-300" }, { t: "(dense, bm25, k=", c: "text-white" }, { t: "60", c: "text-amber-300" }, { t: ", top_n=", c: "text-white" }, { t: "8", c: "text-amber-300" }, { t: "):", c: "text-white" }] },
-        { num: "02", tokens: [{ t: "  # Fuse ChromaDB semantic ranks with Okapi BM25 lexical ranks", c: "text-slate-400" }] },
-        { num: "03", tokens: [{ t: "  fused = {}", c: "text-white" }] },
-        { num: "04", tokens: [{ t: "  for ", c: "text-purple-400 font-semibold" }, { t: "rank, item ", c: "text-white" }, { t: "in ", c: "text-purple-400 font-semibold" }, { t: "enumerate(dense, 1): fused[item['id']] += ", c: "text-white" }, { t: "1/(k+rank)", c: "text-amber-300" }] },
-        { num: "05", tokens: [{ t: "  for ", c: "text-purple-400 font-semibold" }, { t: "rank, item ", c: "text-white" }, { t: "in ", c: "text-purple-400 font-semibold" }, { t: "enumerate(bm25, 1):  fused[item['id']] += ", c: "text-white" }, { t: "1/(k+rank)", c: "text-amber-300" }] },
-        { num: "06", tokens: [{ t: "  # Deterministic citation check against retrieved metadata", c: "text-slate-400" }] },
-        { num: "07", tokens: [{ t: "  valid_pairs = {(m['source'], str(m['page'])) for m in metas}", c: "text-white" }] },
-        { num: "08", tokens: [{ t: "  return ", c: "text-purple-400 font-semibold" }, { t: "ranked[:top_n] ", c: "text-white" }, { t: "# 0.944 MRR · 100% Citation Validity", c: "text-emerald-400" }] }
-      ],
-      vera: [
       {
         badge: "SYS.DIAG_01",
         title: "Hybrid BM25 + Dense Reciprocal Rank Fusion",
@@ -3128,6 +3118,74 @@
             head: "3. Hygiene // 15-RPM Checkpoints",
             body: "Added token-paced throttling, server retryDelay parsing on 429/503 responses, and per-query JSON checkpoints.",
             metrics: [["Rate Limit", "<= 14 RPM", "text-purple-400"], ["GitHub CI", "Active", "text-emerald-400"]]
+          }
+        ]
+      }
+    ],
+    vera: [
+      {
+        badge: "SYS.DIAG_01",
+        title: "Hybrid Search (Meaning + Keywords)",
+        snippet: "Combining vector similarity with keyword matching catches exact sensor names like ABI and TROPOMI.",
+        stages: [
+          {
+            head: "1. What Broke // Missed Acronyms",
+            body: "Vector-only search sometimes ranked general climate chunks ahead of exact instrument names from the slides.",
+            metrics: [["Baseline MRR", "0.926", "text-amber-300"], ["IN-08 Notes", "4/5 Partial", "text-purple-400"]]
+          },
+          {
+            head: "2. Fix // Rank Fusion",
+            body: "Merged ChromaDB vector matches with BM25 keyword ranks so both concepts and exact terms surface.",
+            metrics: [["Hybrid MRR", "0.944", "text-emerald-400"], ["Local Lookup", "16.6 ms", "text-teal-300"]]
+          },
+          {
+            head: "3. Check // 0-API Ablation",
+            body: "Tested Dense, BM25, and Hybrid locally across 18 questions before spending API calls on generation.",
+            metrics: [["Recall@3 / @8", "100%", "text-emerald-400"], ["Citations OK", "100%", "text-teal-300"]]
+          }
+        ]
+      },
+      {
+        badge: "SYS.DIAG_02",
+        title: "Index Cleanup & Abstention Tests",
+        snippet: "Found duplicate PDF chunks in SQLite and added off-topic questions to catch confident guesses.",
+        stages: [
+          {
+            head: "1. Bug // Duplicate Chunks",
+            body: "ChromaDB had two copies of Course Notes 3 under different path names (72 chunks for 6 pages).",
+            metrics: [["Chunks", "346 -> 306", "text-amber-300"], ["Cause", "Path Drift", "text-purple-400"]]
+          },
+          {
+            head: "2. Fix // Clean Rebuild",
+            body: "Normalized filenames on ingest and reset the collection cleanly on rebuilds.",
+            metrics: [["PDFs", "3 Verified", "text-emerald-400"], ["CI Tests", "Passing", "text-teal-300"]]
+          },
+          {
+            head: "3. Test // Out-of-Scope Traps",
+            body: "Asked about Mars rovers, JWST, and recipes not in the notes to verify it refuses instead of guessing.",
+            metrics: [["Near-Domain", "6/6 Refused", "text-emerald-400"], ["Off-Topic", "6/6 Refused", "text-teal-300"]]
+          }
+        ]
+      },
+      {
+        badge: "SYS.DIAG_03",
+        title: "Eval Suite & Speed Trade-Off",
+        snippet: "More retrieved chunks improved multi-slide answers, but nearly doubled response time.",
+        stages: [
+          {
+            head: "1. Grading // Citations + Judge",
+            body: "Checked every [file p.X] tag against retrieved chunks and scored answers for faithfulness and accuracy.",
+            metrics: [["Faithfulness", "5.0 / 5.0", "text-emerald-400"], ["Correctness", "5.0 / 5.0", "text-teal-300"]]
+          },
+          {
+            head: "2. Trade-Off // Latency",
+            body: "Going from 4 to 8 chunks fixed a multi-PDF question, but median generation rose from 2.0s to 3.9s.",
+            metrics: [["k=4 Median", "2.0 s", "text-teal-300"], ["k=8 Median", "3.9 s", "text-amber-300"]]
+          },
+          {
+            head: "3. Reliability // Rate Limits",
+            body: "Added pacing, retry delays, and checkpoints so 60+ eval calls survive free-tier 429s.",
+            metrics: [["Pace", "<= 14 RPM", "text-purple-400"], ["Resumable", "Yes", "text-emerald-400"]]
           }
         ]
       }
@@ -4378,7 +4436,7 @@
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      ['nova', 'morph', 'pulsar', 'heat'].forEach(key => {
+      ['nova', 'morph', 'pulsar', 'heat', 'vera'].forEach(key => {
         const vp = document.getElementById(`viewport-${key}`);
         if (vp && vp.classList.contains('arch-expanded')) {
           window.toggleArchDrawer(key);
