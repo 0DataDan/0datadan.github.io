@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="description" content="Daniel Perez — AI data evaluation and interactive 3D/geospatial web development. Featuring NOVA Observatory, Urban Heat Explorer, and MORPH.">
+    <meta name="description" content="Daniel Perez — AI data evaluation and interactive 3D/geospatial web development. Featuring NOVA, THERMA, MORPH, PULSAR, and VERA.">
     <link rel="canonical" href="https://danielperez.app/">
     <!-- Open Graph / Social Share -->
     <meta property="og:type" content="website">
@@ -1557,7 +1557,7 @@
                     <div class="text-[11px] uppercase tracking-wider text-slate-400 mt-0.5">Profiled 3D Frame Time</div>
                 </div>
                 <div class="sm:px-4">
-                    <div class="text-sm sm:text-base font-bold text-teal-400 tracking-tight">3 LIVE</div>
+                    <div class="text-sm sm:text-base font-bold text-teal-400 tracking-tight">4 LIVE</div>
                     <div class="text-[11px] uppercase tracking-wider text-slate-400 mt-0.5">Deployed Web Apps</div>
                 </div>
                 <div class="sm:pl-4">
@@ -1612,6 +1612,9 @@
                         </button>
                         <button type="button" role="tab" aria-selected="false" data-tab-target="3" class="terminal-tab-btn interactive">
                             <span class="tab-idx">04 //</span><span>PULSAR</span>
+                        </button>
+                        <button type="button" role="tab" aria-selected="false" data-tab-target="4" class="terminal-tab-btn interactive">
+                            <span class="tab-idx">05 //</span><span>VERA</span>
                         </button>
                     </div>
                     <div class="terminal-mode-toggle" aria-label="Card View Mode">
@@ -2325,6 +2328,181 @@
                         </div>
                     </article>
 
+                    <!-- SLIDE 5: VERA (NASA ARSET RAG & EVAL HARNESS) -->
+                    <article data-slide-index="4" data-tilt="0.22" data-card-id="vera" class="deck-slide hud-card flippable-card group rounded-2xl">
+                        <div class="glass-content">
+                            <div class="card-flipper">
+
+                                <!-- FRONT OF VERA CARD -->
+                                <div class="card-front">
+                                    <div data-folder-tab="vera" class="project-folder-tab flex items-center justify-between px-5 h-[44px] border-b border-slate-800/90 bg-slate-950/95 font-mono text-[11px] tracking-wider select-none">
+                                        <span class="flex items-center gap-2.5">
+                                            <span class="text-teal-400 font-bold">05 //</span>
+                                            <span class="text-slate-100 font-semibold">VERA RAG &amp; EVAL HARNESS</span>
+                                        </span>
+                                        <span class="text-slate-400 text-[11px] hidden sm:inline">PYTHON · CHROMADB · BM25 + DENSE RRF · GEMINI</span>
+                                    </div>
+                                    <div class="hud-corner hud-tl"></div>
+                                    <div class="hud-corner hud-tr"></div>
+                                    <div class="hud-corner hud-bl"></div>
+                                    <div class="hud-corner hud-br"></div>
+
+                                    <div class="relative z-10 w-full bg-black border-b border-slate-800/80 aspect-video sm:aspect-[21/9] overflow-hidden">
+                                        <div class="hud-scanline"></div>
+
+                                        <div class="hud-telemetry-bar absolute top-3 left-4 right-4 z-20 flex items-center justify-between pointer-events-none font-mono text-[11px] text-teal-300 bg-slate-950/92 border border-teal-500/30 px-3 py-1 rounded">
+                                            <span class="flex items-center gap-1.5">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-ping"></span>
+                                                HYBRID BM25 + DENSE RRF · 30-CASE LLM EVAL HARNESS
+                                            </span>
+                                            <span class="text-slate-300 hidden sm:inline">0.944 MRR · 100% CITATION VALIDITY</span>
+                                        </div>
+
+                                        <img loading="lazy" decoding="async" src="nasa-rag-demo.gif" alt="VERA NASA ARSET Grounded RAG & Evaluation Harness" class="w-full h-full object-cover object-top pointer-events-none" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'text-slate-400 font-mono text-xs p-6 text-center\'>nasa-rag-demo.gif</div>';">
+                                    </div>
+
+                                    <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow">
+                                        <div class="flex items-baseline justify-between gap-4 mb-3">
+                                            <h2 class="text-2xl font-bold text-white tracking-tight">VERA</h2>
+                                            <span class="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-teal-500/10 border border-teal-400/35 text-teal-300 whitespace-nowrap">v2 · Eval Harness</span>
+                                        </div>
+
+                                        <p class="text-sm text-slate-300 leading-relaxed mb-3 max-w-3xl">
+                                            Citation-grounded NASA ARSET remote-sensing RAG engine and 30-case LLM evaluation harness—combining deduplicated ChromaDB vectors with Okapi BM25 via Reciprocal Rank Fusion, near-domain adversarial abstention tests, automated citation verification, and LLM-as-a-Judge faithfulness scoring.
+                                        </p>
+                                        <p class="text-[11px] font-mono text-slate-400 leading-relaxed mb-6 max-w-3xl">
+                                            Benchmarked (30 Golden Cases: 18 In-Domain · 6 Near-Domain · 6 OOD): 0.944 MRR &middot; 100% Citation Validity &middot; 5.00/5.00 Faithfulness &middot; 16.6 ms Local Retrieval.
+                                        </p>
+
+                                        <div class="project-card-footer">
+                                            <div class="project-typewriter-slot">
+                                                <span class="text-slate-400 select-none">&gt;</span>
+                                                <span class="typewriter-fx text-teal-300" data-phrases='["Hybrid BM25 + Dense Reciprocal Rank Fusion", "30-Case Golden Eval · Near-Domain Abstention", "Python · ChromaDB · PyMuPDF · Gemini · Streamlit · CI"]'></span>
+                                                <span class="w-1 h-3 bg-teal-400 animate-pulse inline-block"></span>
+                                            </div>
+
+                                            <div class="project-footer-actions">
+                                                <a href="https://github.com/0DataDan/nasa-rag-engine#quantitative-evaluation-30-golden-test-cases" target="_blank" rel="noopener noreferrer" class="interactive mag-link text-slate-300 hover:text-teal-400 cta-live-pill">
+                                                    Eval Report <span>↗</span>
+                                                </a>
+                                                <button type="button" onclick="event.stopPropagation(); this.closest('.flippable-card').dispatchEvent(new MouseEvent('click', { bubbles: false }));" class="interactive mag-link text-slate-400 hover:text-teal-400 transition-colors">
+                                                    &lt;/&gt; Inspect Code
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- BACK OF VERA CARD -->
+                                <div class="card-back">
+                                    <div class="hud-corner hud-tl"></div>
+                                    <div class="hud-corner hud-tr"></div>
+                                    <div class="hud-corner hud-bl"></div>
+                                    <div class="hud-corner hud-br"></div>
+
+                                    <div id="viewport-vera" class="code-viewport-split relative z-10 w-full bg-slate-950 border-b border-slate-800/80 aspect-video sm:aspect-[21/9] font-mono text-[11px] sm:text-xs leading-relaxed overflow-hidden">
+
+                                        <div class="code-stream-pane p-5 sm:p-7 flex flex-col justify-start transition-all duration-500">
+                                            <div id="code-stream-vera" class="space-y-1.5 text-left w-full"></div>
+                                        </div>
+
+                                        <div onclick="event.stopPropagation();" class="telemetry-sidebar hidden sm:flex flex-col justify-between border-l border-slate-800/70 bg-slate-900/25 p-4 text-left transition-all duration-500">
+                                            <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-slate-800/60 pb-2">
+                                                <span>EVAL.TELEMETRY</span>
+                                                <span class="text-teal-400">● 30/30</span>
+                                            </div>
+
+                                            <div class="space-y-2 my-auto">
+                                                <button type="button" onclick="event.stopPropagation(); toggleArchDrawer('vera', null, 0);" class="interactive w-full text-left transition flex items-center justify-between group bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
+                                                    <span class="text-[11px] text-slate-300 group-hover:text-teal-300">SYS.DIAG_01</span>
+                                                    <span class="text-[11px] text-emerald-400">Hybrid RRF</span>
+                                                </button>
+                                                <button type="button" onclick="event.stopPropagation(); toggleArchDrawer('vera', null, 1);" class="interactive w-full text-left transition flex items-center justify-between group bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
+                                                    <span class="text-[11px] text-slate-300 group-hover:text-teal-300">SYS.DIAG_02</span>
+                                                    <span class="text-[11px] text-teal-400">Dedup Index</span>
+                                                </button>
+                                                <button type="button" onclick="event.stopPropagation(); toggleArchDrawer('vera', null, 2);" class="interactive w-full text-left transition flex items-center justify-between group bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
+                                                    <span class="text-[11px] text-slate-300 group-hover:text-teal-300">SYS.DIAG_03</span>
+                                                    <span class="text-[11px] text-purple-400">Latency vs K</span>
+                                                </button>
+                                            </div>
+
+                                            <div class="text-[11px] text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800/60">
+                                                <span>Select node</span>
+                                                <span class="text-teal-400">&larr;</span>
+                                            </div>
+                                        </div>
+
+                                        <div id="arch-drawer-vera" onclick="event.stopPropagation(); toggleArchDrawer('vera');" class="arch-drawer-slide absolute inset-0 w-full bg-slate-950/98 p-4 sm:p-5 flex flex-col justify-center z-20 font-sans shadow-2xl">
+                                            <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2" onclick="event.stopPropagation();">
+                                                <div class="flex items-center gap-2">
+                                                    <span id="arch-badge-vera" class="text-teal-400 font-mono text-[11px] uppercase tracking-widest px-2 py-0.5 bg-teal-500/10 border border-teal-500/20 rounded">SYS.DIAG_01</span>
+                                                    <h3 id="arch-title-vera" class="text-white text-xs sm:text-sm font-semibold tracking-tight">Hybrid BM25 + Dense Reciprocal Rank Fusion</h3>
+                                                </div>
+                                                <div class="flex items-center gap-1.5">
+                                                    <button type="button" onclick="selectArchNode('vera', 0)" data-diag-tab="0" class="diag-tab-btn diag-tab-active interactive">01 RRF</button>
+                                                    <button type="button" onclick="selectArchNode('vera', 1)" data-diag-tab="1" class="diag-tab-btn interactive">02 Dedup</button>
+                                                    <button type="button" onclick="selectArchNode('vera', 2)" data-diag-tab="2" class="diag-tab-btn interactive">03 Eval</button>
+                                                    <button type="button" onclick="toggleArchDrawer('vera');" aria-label="Close Architecture Drawer" class="interactive ml-1 text-xs font-mono text-slate-400 hover:text-teal-300 transition bg-transparent border-0 p-0 hover:text-teal-400">
+                                                        [ &times; ]
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div id="flow-grid-vera" class="flowchart-grid text-center" onclick="event.stopPropagation();"></div>
+
+                                            <div class="flow-inspector-bar" onclick="event.stopPropagation();">
+                                                <span id="flow-snippet-vera" class="text-teal-300 truncate"></span>
+                                                <span class="text-slate-400 text-[11px] shrink-0 hidden sm:inline">switch tabs above · click backdrop to close</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow justify-between">
+                                        <div>
+                                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                                <div class="flex items-baseline gap-3">
+                                                    <h2 class="text-2xl font-bold text-white tracking-tight">VERA</h2>
+                                                    <span class="text-xs font-mono text-teal-400/80">/ under the hood</span>
+                                                </div>
+                                                <div class="flex items-center gap-3">
+                                                    <button id="arch-btn-vera" type="button" onclick="event.stopPropagation(); toggleArchDrawer('vera', this)" class="interactive text-[11px] font-mono text-teal-300 transition-all bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
+                                                        [ + Arch ]
+                                                    </button>
+                                                    <span class="text-xs font-mono text-slate-400">Python · ChromaDB · BM25 · Gemini · CI</span>
+                                                </div>
+                                            </div>
+                                            <p class="text-sm text-slate-300 leading-relaxed mb-6 max-w-3xl">
+                                                Deduplicated 306-chunk ChromaDB store fused with Okapi BM25 via <code class="text-teal-300/90">reciprocal_rank_fusion()</code>. Benchmarks <code class="text-teal-300/90">Dense (k=4)</code> vs <code class="text-teal-300/90">Hybrid RRF (k=8)</code> across 30 verified queries, documenting the <code class="text-teal-300/90">2.01s → 3.88s</code> quality-vs-latency trade-off.
+                                            </p>
+                                        </div>
+
+                                        <div class="flex flex-wrap items-center justify-between gap-4 text-xs font-mono mt-auto pt-4 border-t border-slate-800/80">
+                                            <div class="flex items-center gap-3 text-[11px] text-slate-300">
+                                                <span><strong class="text-teal-400">0.944</strong> MRR &middot; 100% Citations</span>
+                                                <span class="text-slate-400">·</span>
+                                                <span><strong class="text-emerald-400">16.6 ms</strong> Local Retrieval</span>
+                                            </div>
+
+                                            <div class="flex flex-wrap items-center gap-4 ml-auto">
+                                                <a href="https://github.com/0DataDan/nasa-rag-engine/blob/main/query_engine.py" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-400 hover:text-teal-400">
+                                                    query_engine.py <span>↗</span>
+                                                </a>
+                                                <a href="https://github.com/0DataDan/nasa-rag-engine/blob/main/eval/run_benchmark.py" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-400 hover:text-teal-400">
+                                                    run_benchmark.py <span>↗</span>
+                                                </a>
+                                                <a href="https://github.com/0DataDan/nasa-rag-engine" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-300 hover:text-teal-400">
+                                                    GitHub Repo <span>&rarr;</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </article>
+
                 </div>
                             
             </section>
@@ -2876,7 +3054,85 @@
         { num: "08", tokens: [{ t: "  controls.target.lerp(worldTarget, alpha);", c: "text-white" }] },
         { num: "09", tokens: [{ t: "}", c: "text-white" }] }
       ],
-      pulsar: [
+      vera: [
+        { num: "01", tokens: [{ t: "def ", c: "text-purple-400 font-semibold" }, { t: "reciprocal_rank_fusion", c: "text-teal-300" }, { t: "(dense, bm25, k=", c: "text-white" }, { t: "60", c: "text-amber-300" }, { t: ", top_n=", c: "text-white" }, { t: "8", c: "text-amber-300" }, { t: "):", c: "text-white" }] },
+        { num: "02", tokens: [{ t: "  # Fuse ChromaDB semantic ranks with Okapi BM25 lexical ranks", c: "text-slate-400" }] },
+        { num: "03", tokens: [{ t: "  fused = {}", c: "text-white" }] },
+        { num: "04", tokens: [{ t: "  for ", c: "text-purple-400 font-semibold" }, { t: "rank, item ", c: "text-white" }, { t: "in ", c: "text-purple-400 font-semibold" }, { t: "enumerate(dense, 1): fused[item['id']] += ", c: "text-white" }, { t: "1/(k+rank)", c: "text-amber-300" }] },
+        { num: "05", tokens: [{ t: "  for ", c: "text-purple-400 font-semibold" }, { t: "rank, item ", c: "text-white" }, { t: "in ", c: "text-purple-400 font-semibold" }, { t: "enumerate(bm25, 1):  fused[item['id']] += ", c: "text-white" }, { t: "1/(k+rank)", c: "text-amber-300" }] },
+        { num: "06", tokens: [{ t: "  # Deterministic citation check against retrieved metadata", c: "text-slate-400" }] },
+        { num: "07", tokens: [{ t: "  valid_pairs = {(m['source'], str(m['page'])) for m in metas}", c: "text-white" }] },
+        { num: "08", tokens: [{ t: "  return ", c: "text-purple-400 font-semibold" }, { t: "ranked[:top_n] ", c: "text-white" }, { t: "# 0.944 MRR · 100% Citation Validity", c: "text-emerald-400" }] }
+      ],
+      vera: [
+      {
+        badge: "SYS.DIAG_01",
+        title: "Hybrid BM25 + Dense Reciprocal Rank Fusion",
+        snippet: "fused[cid] += 1.0 / (60 + rank); // lifts MRR 0.926 -> 0.944 at 16.6ms local retrieval",
+        stages: [
+          {
+            head: "1. Problem // Acronym Drift",
+            body: "Dense-only embeddings ranked broad atmospheric concepts above exact NASA sensor acronyms like ABI, OMPS, and TROPOMI.",
+            metrics: [["Dense MRR", "0.926", "text-amber-300"], ["IN-08 Multi-Doc", "4/5 Partial", "text-purple-400"]]
+          },
+          {
+            head: "2. Solution // Okapi BM25 + RRF",
+            body: "Fused ChromaDB all-MiniLM-L6-v2 semantic rankings with a pure-Python Okapi BM25 lexical index via Reciprocal Rank Fusion (k=60).",
+            metrics: [["Hybrid MRR", "0.944", "text-emerald-400"], ["Local Retrieval", "16.62 ms p50", "text-teal-300"]]
+          },
+          {
+            head: "3. Verification // Zero-API Ablation",
+            body: "Built eval/retrieval_ablation.py to measure Recall@1/3/5/8 and MRR across Dense, BM25, and Hybrid with 0 LLM API calls.",
+            metrics: [["Recall@3 / @8", "100.0%", "text-emerald-400"], ["Citations Valid", "100.0%", "text-teal-300"]]
+          }
+        ]
+      },
+      {
+        badge: "SYS.DIAG_02",
+        title: "Duplicate Chunk Pollution & Index Hygiene",
+        snippet: "canonical_name = os.path.basename(filename); client.delete_collection(COLLECTION_NAME)",
+        stages: [
+          {
+            head: "1. Audit // SQLite Inspection",
+            body: "Inspecting chroma.sqlite3 revealed NASA_ARSET_Course_Notes3.pdf indexed twice under two path strings (72 chunks for 6 pages).",
+            metrics: [["Stale Chunks", "346 -> 306", "text-amber-300"], ["Bug Class", "Ingestion Drift", "text-purple-400"]]
+          },
+          {
+            head: "2. Fix // Canonical Basenames",
+            body: "Normalized metadata source names in ingest.py, reset collections cleanly in build_index.py, and migrated fitz to pymupdf.",
+            metrics: [["Canonical PDFs", "3 Verified", "text-emerald-400"], ["Unit Test Guard", "unittest CI", "text-teal-300"]]
+          },
+          {
+            head: "3. Guardrail // Near-Domain Traps",
+            body: "Added 6 adversarial space/Earth-science traps (MOXIE, JWST, GRACE-FO, NDWI) absent from the 60-page text corpus to test abstention.",
+            metrics: [["Near-Domain", "6/6 Refused", "text-emerald-400"], ["Out-of-Domain", "6/6 Refused", "text-teal-300"]]
+          }
+        ]
+      },
+      {
+        badge: "SYS.DIAG_03",
+        title: "30-Case LLM Judge & Latency Trade-Off",
+        snippet: "paced_api_call(fn, MIN_CALL_INTERVAL_SEC=4.35); // checkpointed 15-RPM benchmark",
+        stages: [
+          {
+            head: "1. Harness // Structured Judge",
+            body: "Grades faithfulness (1-5), correctness (1-5), and deterministic [file p.X] citation validity across 30 golden cases.",
+            metrics: [["Faithfulness", "5.00 / 5.00", "text-emerald-400"], ["Correctness", "4.94 -> 5.00", "text-teal-300"]]
+          },
+          {
+            head: "2. Finding // Context vs Latency",
+            body: "Doubling k=4 to k=8 fixed multi-doc synthesis (IN-08) but nearly doubled LLM generation p50 latency from 2.01s to 3.88s.",
+            metrics: [["k=4 Gen p50", "2.01 s", "text-teal-300"], ["k=8 Gen p50", "3.88 s", "text-amber-300"]]
+          },
+          {
+            head: "3. Hygiene // 15-RPM Checkpoints",
+            body: "Added token-paced throttling, server retryDelay parsing on 429/503 responses, and per-query JSON checkpoints.",
+            metrics: [["Rate Limit", "<= 14 RPM", "text-purple-400"], ["GitHub CI", "Active", "text-emerald-400"]]
+          }
+        ]
+      }
+    ],
+    pulsar: [
         { num: "01", tokens: [{ t: "const ", c: "text-purple-400 font-semibold" }, { t: "curSpan = ", c: "text-white" }, { t: "Math.hypot", c: "text-teal-300" }, { t: "(R.x - L.x, R.y - L.y);", c: "text-white" }] },
         { num: "02", tokens: [{ t: "// Velocity + 2-to-1 hand-merge clap detection", c: "text-slate-400" }] },
         { num: "03", tokens: [{ t: "const ", c: "text-purple-400 font-semibold" }, { t: "closingSpeed = (prevSpan - curSpan) / detectDt;", c: "text-white" }] },
@@ -3515,13 +3771,13 @@
 
     const nodes = [
       { id: 'core', label: 'Daniel Perez', group: 'core', angle: 0, dist: 0, radius: 6.5, align: 'center', labelPos: 'top', metric: 'Core Stack', desc: 'AI evaluation, satellite remote sensing, and 3D web development.', projectSlide: null },
-      { id: 'qa_acc', label: 'LLM QA (4+ Yrs)', group: 'ai', angle: -Math.PI * 0.50, dist: 0.72, radius: 5, align: 'center', labelPos: 'top', metric: '4+ Yrs · Model Evals', desc: 'Over 4 years of multimodal dataset auditing and model output validation.', projectSlide: null },
-      { id: 'nasa', label: 'NASA ARSET', group: 'geo', angle: -Math.PI * 0.80, dist: 0.78, radius: 5, align: 'left', labelPos: 'top', metric: 'Certification', desc: 'Satellite remote sensing fundamentals, thermal bands, and Earth observation.', projectSlide: 2 },
-      { id: 'google_ai', label: 'Google AI', group: 'ai', angle: -Math.PI * 0.20, dist: 0.78, radius: 5, align: 'right', labelPos: 'top', metric: 'Certification', desc: 'Prompt engineering, model evaluation, and AI Studio workflows.', projectSlide: null },
-      { id: 'webgl', label: 'Three.js · WebGL', group: 'webgl', angle: Math.PI * 0.14, dist: 0.74, radius: 5, align: 'center', labelPos: 'bottom', metric: '3D Graphics', desc: 'Interactive 3D starfields, instanced voxel terrains, and smooth camera tours.', projectSlide: 1 },
+      { id: 'qa_acc', label: 'LLM QA (4+ Yrs)', group: 'ai', angle: -Math.PI * 0.50, dist: 0.72, radius: 5, align: 'center', labelPos: 'top', metric: '4+ Yrs · Model Evals', desc: 'Over 4 years of multimodal dataset auditing, LLM-as-a-Judge harnesses, and model output validation.', projectSlide: 4 },
+      { id: 'nasa', label: 'NASA ARSET', group: 'geo', angle: -Math.PI * 0.80, dist: 0.78, radius: 5, align: 'left', labelPos: 'top', metric: 'Certification', desc: 'Satellite remote sensing fundamentals, thermal bands, and Earth observation.', projectSlide: 1 },
+      { id: 'google_ai', label: 'Google AI', group: 'ai', angle: -Math.PI * 0.20, dist: 0.78, radius: 5, align: 'right', labelPos: 'top', metric: 'Certification', desc: 'Prompt engineering, model evaluation, and AI Studio workflows.', projectSlide: 4 },
+      { id: 'webgl', label: 'Three.js · WebGL', group: 'webgl', angle: Math.PI * 0.14, dist: 0.74, radius: 5, align: 'center', labelPos: 'bottom', metric: '3D Graphics', desc: 'Interactive 3D starfields, instanced voxel terrains, and smooth camera tours.', projectSlide: 0 },
       { id: 'fastapi', label: 'FastAPI', group: 'webgl', angle: Math.PI * 0.36, dist: 0.75, radius: 4.8, align: 'center', labelPos: 'bottom', metric: 'Backend API', desc: 'Built initial Python REST API for NOVA before migrating catalog data to static JSON.', projectSlide: 0 },
-      { id: 'chromadb', label: 'ChromaDB', group: 'ai', angle: Math.PI * 0.64, dist: 0.75, radius: 4.8, align: 'center', labelPos: 'bottom', metric: 'Vector Data', desc: 'Document embeddings, semantic search, and interactive Streamlit dashboards.', projectSlide: null },
-      { id: 'rasterio', label: 'Rasterio · Folium', group: 'geo', angle: Math.PI * 0.86, dist: 0.74, radius: 5, align: 'center', labelPos: 'bottom', metric: 'Geospatial', desc: 'Processing Landsat thermal imagery into interactive city heat maps.', projectSlide: 2 }
+      { id: 'chromadb', label: 'ChromaDB', group: 'ai', angle: Math.PI * 0.64, dist: 0.75, radius: 4.8, align: 'center', labelPos: 'bottom', metric: 'Hybrid RRF · 0.944 MRR', desc: 'Deduplicated vector store fused with Okapi BM25 in VERA, evaluated across 30 golden queries.', projectSlide: 4 },
+      { id: 'rasterio', label: 'Rasterio · Folium', group: 'geo', angle: Math.PI * 0.86, dist: 0.74, radius: 5, align: 'center', labelPos: 'bottom', metric: 'Geospatial', desc: 'Processing Landsat thermal imagery into interactive city heat maps.', projectSlide: 1 }
     ];
 
     const edges = [
@@ -3555,7 +3811,7 @@
       if (projBtn) {
         if (node.projectSlide !== null && node.projectSlide !== undefined) {
           projBtn.classList.remove('hidden');
-          const labels = ['View NOVA ↑', 'View MORPH ↑', 'View Urban Heat ↑'];
+          const labels = ['View NOVA ↑', 'View THERMA ↑', 'View MORPH ↑', 'View PULSAR ↑', 'View VERA ↑'];
           projBtn.textContent = labels[node.projectSlide] || 'View Project ↑';
           projBtn.dataset.targetSlide = node.projectSlide;
         } else {
@@ -4424,8 +4680,12 @@
           window.open('https://danielperez.app/pulsar/', '_blank');
       }},
       { id: 'heat', cmd: 'open therma', desc: 'Launch THERMA Landsat Thermal Explorer ↗', action: () => {
-          if (window.switchProjectSlide) window.switchProjectSlide(2);
+          if (window.switchProjectSlide) window.switchProjectSlide(1);
           window.open('https://urban-heat-explorer-wup4fayw6cabmthbvsfawx.streamlit.app/', '_blank');
+      }},
+      { id: 'vera', cmd: 'open vera', desc: 'Open VERA RAG & 30-Case LLM Eval Harness ↗', action: () => {
+          if (window.switchProjectSlide) window.switchProjectSlide(4);
+          window.open('https://github.com/0DataDan/nasa-rag-engine', '_blank');
       }},
       { id: 'skills', cmd: 'cat skills.md', desc: 'Inspect Skills & Credentials Matrix', action: () => {
           document.getElementById('constellation-canvas').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -4797,6 +5057,7 @@
         { id: "heat", label: "02 THERMA", el: deckStage || findByText("02 //"), slideIdx: 1 },
         { id: "morph", label: "03 MORPH", el: deckStage || findByText("03 //"), slideIdx: 2 },
         { id: "pulsar", label: "04 PULSAR", el: deckStage || findByText("04 //"), slideIdx: 3 },
+        { id: "vera", label: "05 VERA", el: deckStage || findByText("05 //"), slideIdx: 4 },
         { id: "skills", label: "05 SKILLS", el: findByText("Core Stack") || findByText("Skills") },
         { id: "contact", label: "06 CONTACT", el: document.getElementById("contact-dedicated-section") || document.getElementById("contact-terminal") }
       ].filter((t) => t.el);
@@ -4948,19 +5209,19 @@
           cta: "Launch ↗"
         },
         rasterio: {
-          project: "Urban Heat Explorer",
+          project: "THERMA Landsat Thermal Explorer",
           detail: "Landsat 8/9 thermal bands (100m native, 30m resampled) & LST calibration",
           url: "https://urban-heat-explorer-wup4fayw6cabmthbvsfawx.streamlit.app/",
           cta: "Launch ↗"
         },
         folium: {
-          project: "Urban Heat Explorer",
+          project: "THERMA Landsat Thermal Explorer",
           detail: "Interactive urban heat island choropleths & spatial map overlays",
           url: "https://urban-heat-explorer-wup4fayw6cabmthbvsfawx.streamlit.app/",
           cta: "Launch ↗"
         },
         streamlit: {
-          project: "Urban Heat Explorer",
+          project: "THERMA Landsat Thermal Explorer",
           detail: "Live geospatial dashboard & thermal anomaly explorer",
           url: "https://urban-heat-explorer-wup4fayw6cabmthbvsfawx.streamlit.app/",
           cta: "Launch ↗"
