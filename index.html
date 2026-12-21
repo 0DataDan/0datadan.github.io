@@ -1527,6 +1527,9 @@
                 </button>
             </div>
             
+            <!-- Target Role Positioning Line -->
+            <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.18em] text-slate-300 mt-1 mb-1.5">Applied AI &amp; Geospatial Software Engineer</p>
+
             <!-- Unboxed, Pure Terminal Typewriter Line -->
             <div class="mt-1 mb-6 flex items-center gap-2 font-mono text-xs sm:text-sm text-teal-400">
                 <span class="text-slate-400 select-none">&gt;</span>
@@ -1550,8 +1553,8 @@
                     <div class="text-[11px] uppercase tracking-wider text-slate-400 mt-0.5">AI &amp; Multimodal Eval</div>
                 </div>
                 <div class="sm:px-4">
-                    <div class="text-sm sm:text-base font-bold text-teal-400 tracking-tight">1,500+</div>
-                    <div class="text-[11px] uppercase tracking-wider text-slate-400 mt-0.5">Monthly Rating Tasks</div>
+                    <div class="text-sm sm:text-base font-bold text-teal-400 tracking-tight">16.7 ms</div>
+                    <div class="text-[11px] uppercase tracking-wider text-slate-400 mt-0.5">Profiled 3D Frame Time</div>
                 </div>
                 <div class="sm:px-4">
                     <div class="text-sm sm:text-base font-bold text-teal-400 tracking-tight">3 LIVE</div>
@@ -1780,7 +1783,7 @@
                                             </div>
 
                                             <div class="flex flex-wrap items-center gap-4 ml-auto">
-                                                <a href="https://github.com/0DataDan/universe-explorer/blob/main/static/js/app.js" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-400 hover:text-teal-400">
+                                                <a href="https://github.com/0DataDan/universe-explorer/blob/main/src/js/app.js" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-400 hover:text-teal-400">
                                                     app.js <span>↗</span>
                                                 </a>
                                                 <a href="https://github.com/0DataDan/universe-explorer#performance--asset-profile" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-400 hover:text-teal-400">
@@ -2380,7 +2383,7 @@
                                             <span class="text-[11px] text-purple-400 w-10 shrink-0">EXP</span>
                                             <span class="font-semibold whitespace-nowrap">LLM &amp; Multimodal QA</span>
                                         </div>
-                                        <span class="text-[11px] text-slate-400 whitespace-nowrap">4+ Yrs · 1,500+ Audits/mo</span>
+                                        <span class="text-[11px] text-slate-400 whitespace-nowrap">4+ Yrs · Model Evals &amp; QA</span>
                                     </div>
 
                                     <div data-node-id="webgl" data-node-group="webgl" onclick="selectGraphNode('webgl')" onmouseenter="previewGraphNode('webgl')" class="ledger-row interactive flex-1 px-2.5 py-2 flex items-center justify-between gap-3 cursor-pointer text-slate-300 hover:text-white hover:bg-slate-900/50 transition-colors">
@@ -3512,7 +3515,7 @@
 
     const nodes = [
       { id: 'core', label: 'Daniel Perez', group: 'core', angle: 0, dist: 0, radius: 6.5, align: 'center', labelPos: 'top', metric: 'Core Stack', desc: 'AI evaluation, satellite remote sensing, and 3D web development.', projectSlide: null },
-      { id: 'qa_acc', label: 'LLM QA (4+ Yrs)', group: 'ai', angle: -Math.PI * 0.50, dist: 0.72, radius: 5, align: 'center', labelPos: 'top', metric: '99% QA · 1,500+/mo', desc: 'Over 4 years of multimodal dataset auditing and model output validation.', projectSlide: null },
+      { id: 'qa_acc', label: 'LLM QA (4+ Yrs)', group: 'ai', angle: -Math.PI * 0.50, dist: 0.72, radius: 5, align: 'center', labelPos: 'top', metric: '4+ Yrs · Model Evals', desc: 'Over 4 years of multimodal dataset auditing and model output validation.', projectSlide: null },
       { id: 'nasa', label: 'NASA ARSET', group: 'geo', angle: -Math.PI * 0.80, dist: 0.78, radius: 5, align: 'left', labelPos: 'top', metric: 'Certification', desc: 'Satellite remote sensing fundamentals, thermal bands, and Earth observation.', projectSlide: 2 },
       { id: 'google_ai', label: 'Google AI', group: 'ai', angle: -Math.PI * 0.20, dist: 0.78, radius: 5, align: 'right', labelPos: 'top', metric: 'Certification', desc: 'Prompt engineering, model evaluation, and AI Studio workflows.', projectSlide: null },
       { id: 'webgl', label: 'Three.js · WebGL', group: 'webgl', angle: Math.PI * 0.14, dist: 0.74, radius: 5, align: 'center', labelPos: 'bottom', metric: '3D Graphics', desc: 'Interactive 3D starfields, instanced voxel terrains, and smooth camera tours.', projectSlide: 1 },
@@ -4928,13 +4931,13 @@
       const PROOF_MAP = {
         threejs: {
           project: "NOVA Observatory",
-          detail: "60fps WebGL solar system & J2000 orbits",
+          detail: "16.70 ms median WebGL observatory across 4 cosmic scale tiers",
           url: "https://nova-observatory.vercel.app/",
           cta: "Launch ↗"
         },
         fastapi: {
           project: "NOVA Observatory",
-          detail: "NASA/JPL/ESA catalog sync & spatial telemetry endpoints",
+          detail: "Initial NOVA REST API — refactored to static JSON for $0 edge hosting",
           url: "https://nova-observatory.vercel.app/",
           cta: "Launch ↗"
         },
@@ -4945,19 +4948,19 @@
           cta: "Launch ↗"
         },
         rasterio: {
-          project: "THERMA Landsat Thermal Explorer",
-          detail: "Landsat-8 thermal band raster ingestion & surface temp extraction",
+          project: "Urban Heat Explorer",
+          detail: "Landsat 8/9 thermal bands (100m native, 30m resampled) & LST calibration",
           url: "https://urban-heat-explorer-wup4fayw6cabmthbvsfawx.streamlit.app/",
           cta: "Launch ↗"
         },
         folium: {
-          project: "THERMA Landsat Thermal Explorer",
+          project: "Urban Heat Explorer",
           detail: "Interactive urban heat island choropleths & spatial map overlays",
           url: "https://urban-heat-explorer-wup4fayw6cabmthbvsfawx.streamlit.app/",
           cta: "Launch ↗"
         },
         streamlit: {
-          project: "THERMA Landsat Thermal Explorer",
+          project: "Urban Heat Explorer",
           detail: "Live geospatial dashboard & thermal anomaly explorer",
           url: "https://urban-heat-explorer-wup4fayw6cabmthbvsfawx.streamlit.app/",
           cta: "Launch ↗"

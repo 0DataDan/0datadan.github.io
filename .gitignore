@@ -19,3 +19,5 @@ data/processed/
 *.mov
 .env.*
 apply-portfolio-patch.sh
+*.bak
+apply-*.sh
