@@ -3055,141 +3055,14 @@
         { num: "09", tokens: [{ t: "}", c: "text-white" }] }
       ],
       vera: [
-      {
-        badge: "SYS.DIAG_01",
-        title: "Hybrid BM25 + Dense Reciprocal Rank Fusion",
-        snippet: "fused[cid] += 1.0 / (60 + rank); // lifts MRR 0.926 -> 0.944 at 16.6ms local retrieval",
-        stages: [
-          {
-            head: "1. Problem // Acronym Drift",
-            body: "Dense-only embeddings ranked broad atmospheric concepts above exact NASA sensor acronyms like ABI, OMPS, and TROPOMI.",
-            metrics: [["Dense MRR", "0.926", "text-amber-300"], ["IN-08 Multi-Doc", "4/5 Partial", "text-purple-400"]]
-          },
-          {
-            head: "2. Solution // Okapi BM25 + RRF",
-            body: "Fused ChromaDB all-MiniLM-L6-v2 semantic rankings with a pure-Python Okapi BM25 lexical index via Reciprocal Rank Fusion (k=60).",
-            metrics: [["Hybrid MRR", "0.944", "text-emerald-400"], ["Local Retrieval", "16.62 ms p50", "text-teal-300"]]
-          },
-          {
-            head: "3. Verification // Zero-API Ablation",
-            body: "Built eval/retrieval_ablation.py to measure Recall@1/3/5/8 and MRR across Dense, BM25, and Hybrid with 0 LLM API calls.",
-            metrics: [["Recall@3 / @8", "100.0%", "text-emerald-400"], ["Citations Valid", "100.0%", "text-teal-300"]]
-          }
-        ]
-      },
-      {
-        badge: "SYS.DIAG_02",
-        title: "Duplicate Chunk Pollution & Index Hygiene",
-        snippet: "canonical_name = os.path.basename(filename); client.delete_collection(COLLECTION_NAME)",
-        stages: [
-          {
-            head: "1. Audit // SQLite Inspection",
-            body: "Inspecting chroma.sqlite3 revealed NASA_ARSET_Course_Notes3.pdf indexed twice under two path strings (72 chunks for 6 pages).",
-            metrics: [["Stale Chunks", "346 -> 306", "text-amber-300"], ["Bug Class", "Ingestion Drift", "text-purple-400"]]
-          },
-          {
-            head: "2. Fix // Canonical Basenames",
-            body: "Normalized metadata source names in ingest.py, reset collections cleanly in build_index.py, and migrated fitz to pymupdf.",
-            metrics: [["Canonical PDFs", "3 Verified", "text-emerald-400"], ["Unit Test Guard", "unittest CI", "text-teal-300"]]
-          },
-          {
-            head: "3. Guardrail // Near-Domain Traps",
-            body: "Added 6 adversarial space/Earth-science traps (MOXIE, JWST, GRACE-FO, NDWI) absent from the 60-page text corpus to test abstention.",
-            metrics: [["Near-Domain", "6/6 Refused", "text-emerald-400"], ["Out-of-Domain", "6/6 Refused", "text-teal-300"]]
-          }
-        ]
-      },
-      {
-        badge: "SYS.DIAG_03",
-        title: "30-Case LLM Judge & Latency Trade-Off",
-        snippet: "paced_api_call(fn, MIN_CALL_INTERVAL_SEC=4.35); // checkpointed 15-RPM benchmark",
-        stages: [
-          {
-            head: "1. Harness // Structured Judge",
-            body: "Grades faithfulness (1-5), correctness (1-5), and deterministic [file p.X] citation validity across 30 golden cases.",
-            metrics: [["Faithfulness", "5.00 / 5.00", "text-emerald-400"], ["Correctness", "4.94 -> 5.00", "text-teal-300"]]
-          },
-          {
-            head: "2. Finding // Context vs Latency",
-            body: "Doubling k=4 to k=8 fixed multi-doc synthesis (IN-08) but nearly doubled LLM generation p50 latency from 2.01s to 3.88s.",
-            metrics: [["k=4 Gen p50", "2.01 s", "text-teal-300"], ["k=8 Gen p50", "3.88 s", "text-amber-300"]]
-          },
-          {
-            head: "3. Hygiene // 15-RPM Checkpoints",
-            body: "Added token-paced throttling, server retryDelay parsing on 429/503 responses, and per-query JSON checkpoints.",
-            metrics: [["Rate Limit", "<= 14 RPM", "text-purple-400"], ["GitHub CI", "Active", "text-emerald-400"]]
-          }
-        ]
-      }
-    ],
-    vera: [
-      {
-        badge: "SYS.DIAG_01",
-        title: "Hybrid Search (Meaning + Keywords)",
-        snippet: "Combining vector similarity with keyword matching catches exact sensor names like ABI and TROPOMI.",
-        stages: [
-          {
-            head: "1. What Broke // Missed Acronyms",
-            body: "Vector-only search sometimes ranked general climate chunks ahead of exact instrument names from the slides.",
-            metrics: [["Baseline MRR", "0.926", "text-amber-300"], ["IN-08 Notes", "4/5 Partial", "text-purple-400"]]
-          },
-          {
-            head: "2. Fix // Rank Fusion",
-            body: "Merged ChromaDB vector matches with BM25 keyword ranks so both concepts and exact terms surface.",
-            metrics: [["Hybrid MRR", "0.944", "text-emerald-400"], ["Local Lookup", "16.6 ms", "text-teal-300"]]
-          },
-          {
-            head: "3. Check // 0-API Ablation",
-            body: "Tested Dense, BM25, and Hybrid locally across 18 questions before spending API calls on generation.",
-            metrics: [["Recall@3 / @8", "100%", "text-emerald-400"], ["Citations OK", "100%", "text-teal-300"]]
-          }
-        ]
-      },
-      {
-        badge: "SYS.DIAG_02",
-        title: "Index Cleanup & Abstention Tests",
-        snippet: "Found duplicate PDF chunks in SQLite and added off-topic questions to catch confident guesses.",
-        stages: [
-          {
-            head: "1. Bug // Duplicate Chunks",
-            body: "ChromaDB had two copies of Course Notes 3 under different path names (72 chunks for 6 pages).",
-            metrics: [["Chunks", "346 -> 306", "text-amber-300"], ["Cause", "Path Drift", "text-purple-400"]]
-          },
-          {
-            head: "2. Fix // Clean Rebuild",
-            body: "Normalized filenames on ingest and reset the collection cleanly on rebuilds.",
-            metrics: [["PDFs", "3 Verified", "text-emerald-400"], ["CI Tests", "Passing", "text-teal-300"]]
-          },
-          {
-            head: "3. Test // Out-of-Scope Traps",
-            body: "Asked about Mars rovers, JWST, and recipes not in the notes to verify it refuses instead of guessing.",
-            metrics: [["Near-Domain", "6/6 Refused", "text-emerald-400"], ["Off-Topic", "6/6 Refused", "text-teal-300"]]
-          }
-        ]
-      },
-      {
-        badge: "SYS.DIAG_03",
-        title: "Eval Suite & Speed Trade-Off",
-        snippet: "More retrieved chunks improved multi-slide answers, but nearly doubled response time.",
-        stages: [
-          {
-            head: "1. Grading // Citations + Judge",
-            body: "Checked every [file p.X] tag against retrieved chunks and scored answers for faithfulness and accuracy.",
-            metrics: [["Faithfulness", "5.0 / 5.0", "text-emerald-400"], ["Correctness", "5.0 / 5.0", "text-teal-300"]]
-          },
-          {
-            head: "2. Trade-Off // Latency",
-            body: "Going from 4 to 8 chunks fixed a multi-PDF question, but median generation rose from 2.0s to 3.9s.",
-            metrics: [["k=4 Median", "2.0 s", "text-teal-300"], ["k=8 Median", "3.9 s", "text-amber-300"]]
-          },
-          {
-            head: "3. Reliability // Rate Limits",
-            body: "Added pacing, retry delays, and checkpoints so 60+ eval calls survive free-tier 429s.",
-            metrics: [["Pace", "<= 14 RPM", "text-purple-400"], ["Resumable", "Yes", "text-emerald-400"]]
-          }
-        ]
-      }
-    ],
+        { num: "01", tokens: [{ t: "# Search NASA ARSET PDFs by meaning and exact keywords", c: "text-slate-400" }] },
+        { num: "02", tokens: [{ t: "dense_hits = ", c: "text-white" }, { t: "chroma.query", c: "text-teal-300" }, { t: "(question, n_results=", c: "text-white" }, { t: "24", c: "text-amber-300" }, { t: ")", c: "text-white" }] },
+        { num: "03", tokens: [{ t: "bm25_hits  = ", c: "text-white" }, { t: "bm25_rank", c: "text-teal-300" }, { t: "(question, top_k=", c: "text-white" }, { t: "24", c: "text-amber-300" }, { t: ")", c: "text-white" }] },
+        { num: "04", tokens: [{ t: "context    = ", c: "text-white" }, { t: "rrf_merge", c: "text-teal-300" }, { t: "(dense_hits, bm25_hits, k=", c: "text-white" }, { t: "60", c: "text-amber-300" }, { t: ")[:", c: "text-white" }, { t: "8", c: "text-amber-300" }, { t: "]", c: "text-white" }] },
+        { num: "05", tokens: [{ t: "# Refuse if the course notes don't back the answer", c: "text-slate-400" }] },
+        { num: "06", tokens: [{ t: "if not ", c: "text-purple-400 font-semibold" }, { t: "has_matching_citation(answer, context):", c: "text-white" }] },
+        { num: "07", tokens: [{ t: "    return ", c: "text-purple-400 font-semibold" }, { t: "REFUSAL_MESSAGE", c: "text-amber-300" }] }
+      ],
     pulsar: [
         { num: "01", tokens: [{ t: "const ", c: "text-purple-400 font-semibold" }, { t: "curSpan = ", c: "text-white" }, { t: "Math.hypot", c: "text-teal-300" }, { t: "(R.x - L.x, R.y - L.y);", c: "text-white" }] },
         { num: "02", tokens: [{ t: "// Velocity + 2-to-1 hand-merge clap detection", c: "text-slate-400" }] },
@@ -4104,6 +3977,74 @@
 
 <script>
   const ARCH_PIPELINES = {
+    vera: [
+      {
+        badge: "SYS.DIAG_01",
+        title: "Hybrid Search (Meaning + Keywords)",
+        snippet: "Combining vector similarity with keyword matching catches exact sensor names like ABI and TROPOMI.",
+        stages: [
+          {
+            head: "1. What Broke // Missed Acronyms",
+            body: "Vector-only search sometimes ranked general climate chunks ahead of exact instrument names from the slides.",
+            metrics: [["Baseline MRR", "0.926", "text-amber-300"], ["IN-08 Notes", "4/5 Partial", "text-purple-400"]]
+          },
+          {
+            head: "2. Fix // Rank Fusion",
+            body: "Merged ChromaDB vector matches with BM25 keyword ranks so both concepts and exact terms surface.",
+            metrics: [["Hybrid MRR", "0.944", "text-emerald-400"], ["Local Lookup", "16.6 ms", "text-teal-300"]]
+          },
+          {
+            head: "3. Check // 0-API Ablation",
+            body: "Tested Dense, BM25, and Hybrid locally across 18 questions before spending API calls on generation.",
+            metrics: [["Recall@3 / @8", "100%", "text-emerald-400"], ["Citations OK", "100%", "text-teal-300"]]
+          }
+        ]
+      },
+      {
+        badge: "SYS.DIAG_02",
+        title: "Index Cleanup & Abstention Tests",
+        snippet: "Found duplicate PDF chunks in SQLite and added off-topic questions to catch confident guesses.",
+        stages: [
+          {
+            head: "1. Bug // Duplicate Chunks",
+            body: "ChromaDB had two copies of Course Notes 3 under different path names (72 chunks for 6 pages).",
+            metrics: [["Chunks", "346 -> 306", "text-amber-300"], ["Cause", "Path Drift", "text-purple-400"]]
+          },
+          {
+            head: "2. Fix // Clean Rebuild",
+            body: "Normalized filenames on ingest and reset the collection cleanly on rebuilds.",
+            metrics: [["PDFs", "3 Verified", "text-emerald-400"], ["CI Tests", "Passing", "text-teal-300"]]
+          },
+          {
+            head: "3. Test // Out-of-Scope Traps",
+            body: "Asked about Mars rovers, JWST, and recipes not in the notes to verify it refuses instead of guessing.",
+            metrics: [["Near-Domain", "6/6 Refused", "text-emerald-400"], ["Off-Topic", "6/6 Refused", "text-teal-300"]]
+          }
+        ]
+      },
+      {
+        badge: "SYS.DIAG_03",
+        title: "Eval Suite & Speed Trade-Off",
+        snippet: "More retrieved chunks improved multi-slide answers, but nearly doubled response time.",
+        stages: [
+          {
+            head: "1. Grading // Citations + Judge",
+            body: "Checked every [file p.X] tag against retrieved chunks and scored answers for faithfulness and accuracy.",
+            metrics: [["Faithfulness", "5.0 / 5.0", "text-emerald-400"], ["Correctness", "5.0 / 5.0", "text-teal-300"]]
+          },
+          {
+            head: "2. Trade-Off // Latency",
+            body: "Going from 4 to 8 chunks fixed a multi-PDF question, but median generation rose from 2.0s to 3.9s.",
+            metrics: [["k=4 Median", "2.0 s", "text-teal-300"], ["k=8 Median", "3.9 s", "text-amber-300"]]
+          },
+          {
+            head: "3. Reliability // Rate Limits",
+            body: "Added pacing, retry delays, and checkpoints so 60+ eval calls survive free-tier 429s.",
+            metrics: [["Pace", "<= 14 RPM", "text-purple-400"], ["Resumable", "Yes", "text-emerald-400"]]
+          }
+        ]
+      }
+    ],
     nova: [
       {
         badge: "SYS.DIAG_01",
