@@ -1518,7 +1518,7 @@
                     <h1 id="wave-title" class="terminal-header text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight" aria-label="Daniel Perez">
                         <span class="wave-char">d</span><span class="wave-char">a</span><span class="wave-char">n</span><span class="wave-char">i</span><span class="wave-char">e</span><span class="wave-char">l</span><span class="wave-char">p</span><span class="wave-char">e</span><span class="wave-char">r</span><span class="wave-char">e</span><span class="wave-char">z</span>
                     </h1>
-                    <a href="https://github.com/0DataDan" target="_blank" rel="noopener noreferrer" class="interactive mag-link font-mono text-xs sm:text-sm text-slate-400 hover:text-teal-400 transition-colors">@0DataDan</a>
+                    <span class="inline-flex items-center gap-2.5"><a href="https://github.com/0DataDan" target="_blank" rel="noopener noreferrer" class="interactive mag-link font-mono text-xs sm:text-sm text-slate-400 hover:text-teal-400 transition-colors">@0DataDan</a><span class="text-slate-600 select-none" aria-hidden="true">&middot;</span><a href="assets/Daniel_Perez_Resume.pdf" target="_blank" rel="noopener noreferrer" class="interactive mag-link font-mono text-xs sm:text-sm text-teal-400 hover:text-teal-300 transition-colors">Resume &#8599;</a></span>
                 </div>
 
                 <button type="button" onclick="window.openCommandPalette && window.openCommandPalette()" class="interactive mag-link font-mono text-[11px] text-slate-400 hover:text-teal-400 transition flex items-center gap-1.5 shrink-0 cta-secondary-link" title="Open Command Palette (⌘K / Ctrl+K)">
@@ -2711,9 +2711,12 @@
 
             <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-slate-400">
                 <span>Prefer direct email?</span>
-                <button type="button" onclick="window.revealAndCopyEmail && window.revealAndCopyEmail(this)" class="interactive mag-link px-3 py-1.5 rounded border border-slate-800 bg-slate-900/50 text-slate-300 hover:text-teal-400 hover:border-teal-500/40 transition-colors">
+                <span class="inline-flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="window.revealAndCopyEmail && window.revealAndCopyEmail(this)" class="interactive mag-link px-3 py-1.5 rounded border border-slate-800 bg-slate-900/50 text-slate-300 hover:text-teal-400 hover:border-teal-500/40 transition-colors">
                     [ Reveal &amp; Copy Email ]
                 </button>
+                    <a href="assets/Daniel_Perez_Resume.pdf" target="_blank" rel="noopener noreferrer" class="interactive mag-link px-3 py-1.5 rounded border border-teal-500/40 bg-teal-500/10 text-teal-300 hover:text-teal-200 hover:border-teal-400/70 transition-colors">[ Resume &#8599; ]</a>
+                </span>
             </div>
         </section>
         <!-- === STOP: 03 // CONTACT TERMINAL SECTION === -->
@@ -2727,6 +2730,7 @@
                 <button type="button" onclick="window.revealAndCopyEmail && window.revealAndCopyEmail(this)" class="interactive mag-link text-slate-400 hover:text-teal-400">
                     [ Email ]
                 </button>
+                <a href="assets/Daniel_Perez_Resume.pdf" target="_blank" rel="noopener noreferrer" class="interactive mag-link text-teal-400 hover:text-teal-300">Resume ↗</a>
                 <a href="https://github.com/0DataDan" target="_blank" rel="noopener noreferrer" class="interactive mag-link hover:text-teal-400">GitHub ↗</a>
                 <a href="https://www.linkedin.com/in/daniel-perez1/" target="_blank" rel="noopener noreferrer" class="interactive mag-link hover:text-teal-400">LinkedIn ↗</a>
             </div>
@@ -4690,6 +4694,7 @@
           document.getElementById('constellation-canvas').scrollIntoView({ behavior: 'smooth', block: 'center' });
       }},
       { id: 'contact', cmd: './send-message', desc: 'Initialize Contact Terminal Uplink', action: focusContactTerminal },
+      { id: 'resume', cmd: 'open resume', desc: 'Open Daniel_Perez_Resume.pdf ↗', action: () => window.open('assets/Daniel_Perez_Resume.pdf', '_blank') },
       { id: 'github', cmd: 'ssh github', desc: 'Launch github.com/0DataDan ↗', action: () => window.open('https://github.com/0DataDan', '_blank') },
       { id: 'linkedin', cmd: 'ssh linkedin', desc: 'Launch linkedin.com/in/daniel-perez1 ↗', action: () => window.open('https://www.linkedin.com/in/daniel-perez1/', '_blank') }
     ];
