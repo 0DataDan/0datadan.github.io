@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio — 3D Paper Relief</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0d0e11;
+      color: #e8e6e1;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .hud {
+      position: fixed;
+      left: 28px;
+      right: 28px;
+      bottom: 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .hud-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .hud-title {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(232, 230, 225, 0.92);
+    }
+    .hud-hint {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(232, 230, 225, 0.45);
+    }
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      pointer-events: auto;
+    }
+    .piece-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    button {
+      pointer-events: auto;
+      background: none;
+      color: rgba(232, 230, 225, 0.55);
+      border: none;
+      border-bottom: 1px solid transparent;
+      padding: 4px 0;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    button:focus {
+      outline: none;
+    }
+    button:focus-visible {
+      outline: 1px solid rgba(232, 230, 225, 0.45);
+      outline-offset: 4px;
+    }
+    button:hover {
+      color: #ffffff;
+      border-bottom-color: rgba(255, 255, 255, 0.65);
+    }
+    button.is-active {
+      color: #ffffff;
+      border-bottom-color: rgba(255, 255, 255, 0.85);
+    }
+    #explodeBtn {
+      color: rgba(232, 230, 225, 0.78);
+      border-bottom-color: rgba(232, 230, 225, 0.3);
+    }
+    #explodeBtn:hover {
+      color: #ffffff;
+      border-bottom-color: rgba(255, 255, 255, 0.85);
+    }
+    .divider {
+      width: 1px;
+      height: 12px;
+      background: rgba(232, 230, 225, 0.22);
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="hud">
+    <div class="hud-meta">
+      <div class="hud-title"><strong><em id="pieceTitle">Beholder</em></strong></div>
+      <div class="hud-hint">Move cursor to shift light · Space to inspect layers · ← / → switch</div>
+    </div>
+    <div class="hud-controls">
+      <div class="piece-nav" id="pieceNav"></div>
+      <span class="divider"></span>
+      <button id="explodeBtn" type="button">Explode Layers</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const PIECES = [
+      {
+        id: 'beholder',
+        title: 'Beholder',
+        cameraZ: 9.4,
+        matPad: 0.44,
+        layers: [
+          { src: './beholder/layers/01-bg-text.png', restZ: 0.000, explodedZ: 0.00 },
+          { src: './beholder/layers/02-portrait.png', restZ: 0.085, explodedZ: 0.42 },
+          {
+            src: './beholder/layers/03-beauty-strip.png',
+            restZ: 0.085,
+            explodedZ: 0.78,
+            curve: { noseX: 0.06, spread: 0.44, tuck: -0.032, flare: 0.082 }
+          }
+        ]
+      },
+      {
+        id: 'soul',
+        title: 'Soul',
+        cameraZ: 9.4,
+        matPad: 0.44,
+        layers: [
+          { src: './soul/layers/01-blue-panel.png', restZ: 0.000, explodedZ: 0.00 },
+          { src: './soul/layers/02-starfield.png',  restZ: 0.020, explodedZ: 0.24 },
+          { src: './soul/layers/03-halo.png',       restZ: 0.040, explodedZ: 0.48 },
+          { src: './soul/layers/04-soul-bg.png',    restZ: 0.060, explodedZ: 0.72 },
+          { src: './soul/layers/05-figure.png',     restZ: 0.095, explodedZ: 1.02 },
+          { src: './soul/layers/06-pendant.png',    restZ: 0.115, explodedZ: 1.24 }
+        ]
+      }
+    ];
+
+    // --- Renderer & Scene ---
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0d0e11);
+
+    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 8.2);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.04;
+    document.body.appendChild(renderer.domElement);
+
+    // --- Lights ---
+    scene.add(new THREE.AmbientLight(0xffffff, 0.62));
+
+    const keyLight = new THREE.DirectionalLight(0xfff7ec, 1.35);
+    keyLight.position.set(2.2, 2.6, 5.5);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 16;
+    const d = 3.8;
+    keyLight.shadow.camera.left = -d;
+    keyLight.shadow.camera.right = d;
+    keyLight.shadow.camera.top = d;
+    keyLight.shadow.camera.bottom = -d;
+    keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.normalBias = 0.012;
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xdbe8ff, 0.35);
+    rimLight.position.set(-3, -1.5, 3);
+    scene.add(rimLight);
+
+    // --- Procedural Paper Grain Bump Map ---
+    function createPaperBump() {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext('2d');
+      const img = ctx.createImageData(256, 256);
+      for (let i = 0; i < img.data.length; i += 4) {
+        const v = 120 + Math.random() * 28;
+        img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+        img.data[i + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(4, 4);
+      return tex;
+    }
+    const paperBump = createPaperBump();
+
+    // --- State ---
+    const cardGroup = new THREE.Group();
+    cardGroup.visible = false;
+    scene.add(cardGroup);
+
+    const loader = new THREE.TextureLoader();
+    const alphaMasks = new WeakMap();
+    const raycaster = new THREE.Raycaster();
+    const pointerNDC = new THREE.Vector2();
+    const pointer = { x: 0, y: 0 };
+
+    let layers = [];
+    let exploded = false;
+    let explodeProgress = 0;
+    let overCanvas = false;
+    let activeIdx = 0;
+    let loadToken = 0;
+
+    function buildAlphaMask(img) {
+      const maxDim = 256;
+      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+      const w = Math.max(1, Math.round(img.width * scale));
+      const h = Math.max(1, Math.round(img.height * scale));
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, w, h);
+      return { w, h, data: ctx.getImageData(0, 0, w, h).data };
+    }
+
+    function isOverArtwork() {
+      if (!overCanvas || !cardGroup.visible) return false;
+      pointerNDC.set(pointer.x, pointer.y);
+      raycaster.setFromCamera(pointerNDC, camera);
+      const hits = raycaster.intersectObjects(cardGroup.children, false);
+      for (const hit of hits) {
+        const map = hit.object.material && hit.object.material.map;
+        if (!map) return true;
+        const mask = alphaMasks.get(map);
+        if (!mask || !hit.uv) continue;
+        const x = Math.min(mask.w - 1, Math.max(0, Math.floor(hit.uv.x * mask.w)));
+        const y = Math.min(mask.h - 1, Math.max(0, Math.floor((1 - hit.uv.y) * mask.h)));
+        if (mask.data[(y * mask.w + x) * 4 + 3] > 127) return true;
+      }
+      return false;
+    }
+
+    function updateCursor() {
+      renderer.domElement.style.cursor = isOverArtwork() ? 'none' : '';
+    }
+
+    function clearCard() {
+      for (const item of layers) {
+        cardGroup.remove(item.mesh);
+        item.mesh.geometry.dispose();
+        if (item.mesh.material.map) item.mesh.material.map.dispose();
+        item.mesh.material.dispose();
+      }
+      layers = [];
+    }
+
+    // --- UI ---
+    const titleEl = document.getElementById('pieceTitle');
+    const navEl = document.getElementById('pieceNav');
+    const explodeBtn = document.getElementById('explodeBtn');
+
+    function setExploded(next) {
+      exploded = next;
+      explodeBtn.textContent = exploded ? 'Collapse Layers' : 'Explode Layers';
+    }
+
+    const navButtons = PIECES.map((piece, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = piece.title;
+      btn.addEventListener('click', () => loadPiece(idx));
+      navEl.appendChild(btn);
+      return btn;
+    });
+
+    async function loadPiece(idx) {
+      const token = ++loadToken;
+      activeIdx = (idx + PIECES.length) % PIECES.length;
+      const piece = PIECES[activeIdx];
+
+      renderer.domElement.style.opacity = '0';
+      cardGroup.visible = false;
+      setExploded(false);
+      explodeProgress = 0;
+
+      titleEl.textContent = piece.title;
+      document.title = `${piece.title} — Studio`;
+      navButtons.forEach((b, i) => b.classList.toggle('is-active', i === activeIdx));
+
+      const url = new URL(window.location.href);
+      url.searchParams.set('piece', piece.id);
+      window.history.replaceState({}, '', url);
+
+      try {
+        const textures = await Promise.all(piece.layers.map((l) => loader.loadAsync(l.src)));
+        if (token !== loadToken) {
+          textures.forEach((t) => t.dispose());
+          return;
+        }
+
+        clearCard();
+        camera.position.z = piece.cameraZ || 9.4;
+
+        const baseImg = textures[0].image;
+        const aspect = baseImg.height / baseImg.width;
+        const cardW = 3.2;
+        const cardH = cardW * aspect;
+        const pad = piece.matPad ?? 0.44;
+
+        // Matte off-white gallery mount
+        const matMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(cardW + pad, cardH + pad, 0.03),
+          new THREE.MeshStandardMaterial({
+            color: 0xf4f3ef,
+            bumpMap: paperBump,
+            bumpScale: 0.004,
+            roughness: 0.94,
+            metalness: 0.0
+          })
+        );
+        matMesh.position.z = -0.025;
+        matMesh.castShadow = true;
+        matMesh.receiveShadow = true;
+        cardGroup.add(matMesh);
+        layers.push({ mesh: matMesh, cfg: { restZ: -0.025, explodedZ: -0.24 } });
+
+        // Artwork PNG layers
+        piece.layers.forEach((cfg, i) => {
+          const tex = textures[i];
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+          if (tex.image) alphaMasks.set(tex, buildAlphaMask(tex.image));
+
+          const segX = cfg.curve ? 48 : 1;
+          const segY = cfg.curve ? 4 : 1;
+          const geo = new THREE.PlaneGeometry(cardW, cardH, segX, segY);
+
+          if (cfg.curve) {
+            const pos = geo.attributes.position;
+            const { noseX, spread, tuck, flare } = cfg.curve;
+            for (let v = 0; v < pos.count; v++) {
+              const dx = Math.abs(pos.getX(v) - noseX);
+              const t = Math.min(dx / spread, 1);
+              const arch = 0.5 - 0.5 * Math.cos(t * Math.PI);
+              pos.setZ(v, tuck + arch * (flare - tuck));
+            }
+            geo.computeVertexNormals();
+          }
+
+          const mat = new THREE.MeshStandardMaterial({
+            map: tex,
+            alphaTest: 0.5,
+            transparent: false,
+            side: THREE.DoubleSide,
+            bumpMap: paperBump,
+            bumpScale: 0.005,
+            roughness: 0.88,
+            metalness: 0.0
+          });
+
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.z = cfg.restZ;
+          mesh.castShadow = true;
+          mesh.receiveShadow = true;
+          cardGroup.add(mesh);
+          layers.push({ mesh, cfg });
+        });
+
+        const totalW = cardW + pad;
+        const totalH = cardH + pad;
+        const fitScale = Math.min(3.55 / totalH, 3.6 / totalW);
+        cardGroup.scale.setScalar(fitScale);
+        cardGroup.position.y = 0.14;
+
+        cardGroup.visible = true;
+        requestAnimationFrame(() => {
+          if (token === loadToken) renderer.domElement.style.opacity = '1';
+        });
+      } catch (err) {
+        console.error('Failed to load piece layers:', err);
+      }
+    }
+
+    // --- Interactions ---
+    explodeBtn.addEventListener('click', () => setExploded(!exploded));
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        setExploded(!exploded);
+      } else if (e.code === 'ArrowRight') {
+        loadPiece(activeIdx + 1);
+      } else if (e.code === 'ArrowLeft') {
+        loadPiece(activeIdx - 1);
+      }
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      overCanvas = e.target === renderer.domElement;
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -((e.clientY / window.innerHeight) * 2 - 1);
+      updateCursor();
+    });
+
+    document.documentElement.addEventListener('pointerleave', () => {
+      overCanvas = false;
+      updateCursor();
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // --- Render Loop ---
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const targetExplode = exploded ? 1 : 0;
+      explodeProgress += (targetExplode - explodeProgress) * 0.09;
+
+      for (const item of layers) {
+        const { restZ, explodedZ } = item.cfg;
+        item.mesh.position.z = restZ + (explodedZ - restZ) * explodeProgress;
+      }
+
+      const maxTiltY = exploded ? 0.62 : 0.24;
+      const maxTiltX = exploded ? 0.22 : 0.14;
+      const baseRotY = exploded ? 0.36 : 0;
+
+      const targetRotY = baseRotY + pointer.x * maxTiltY;
+      const targetRotX = -pointer.y * maxTiltX;
+
+      cardGroup.rotation.y += (targetRotY - cardGroup.rotation.y) * 0.08;
+      cardGroup.rotation.x += (targetRotX - cardGroup.rotation.x) * 0.08;
+
+      keyLight.position.x += (2.2 + pointer.x * 2.8 - keyLight.position.x) * 0.08;
+      keyLight.position.y += (2.6 + pointer.y * 2.4 - keyLight.position.y) * 0.08;
+
+      renderer.render(scene, camera);
+      updateCursor();
+    }
+    animate();
+
+    // Load piece from ?piece=... or default to Beholder
+    const initialParam = new URLSearchParams(window.location.search).get('piece');
+    const initialIdx = PIECES.findIndex((p) => p.id === initialParam);
+    loadPiece(initialIdx >= 0 ? initialIdx : 0);
+  </script>
+</body>
+</html>
