@@ -133,8 +133,9 @@
       {
         id: 'beholder',
         title: 'Beholder',
+        cardW: 2.4,
         cameraZ: 9.4,
-        matPad: 0.44,
+        matPad: 0.33,
         layers: [
           { src: './beholder/layers/01-bg-text.png', restZ: 0.000, explodedZ: 0.00 },
           { src: './beholder/layers/02-portrait.png', restZ: 0.085, explodedZ: 0.44 },
@@ -331,7 +332,7 @@
 
         const baseImg = textures[0].image;
         const aspect = baseImg.height / baseImg.width;
-        const cardW = 3.2;
+        const cardW = piece.cardW || 3.2;
         const cardH = cardW * aspect;
         const pad = piece.matPad ?? 0.44;
 
