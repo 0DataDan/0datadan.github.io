@@ -1616,6 +1616,9 @@
                         <button type="button" role="tab" aria-selected="false" data-tab-target="4" class="terminal-tab-btn interactive">
                             <span class="tab-idx">05 //</span><span>VERA</span>
                         </button>
+                        <button type="button" role="tab" aria-selected="false" data-tab-target="5" class="terminal-tab-btn interactive">
+                            <span class="tab-idx">06 //</span><span>BEHOLDER</span>
+                        </button>
                     </div>
                     <div class="terminal-mode-toggle" aria-label="Card View Mode">
                         <button type="button" data-view-mode="preview" class="terminal-mode-btn interactive is-active">Preview</button>
@@ -2503,6 +2506,181 @@
                         </div>
                     </article>
 
+<article data-slide-index="5" data-tilt="0.22" data-card-id="beholder" class="deck-slide hud-card flippable-card group rounded-2xl">
+                        <div class="glass-content">
+                            <div class="card-flipper">
+
+                                <!-- FRONT OF BEHOLDER CARD -->
+                                <div class="card-front">
+                                    <div data-folder-tab="beholder" class="project-folder-tab flex items-center justify-between px-5 h-[44px] border-b border-slate-800/90 bg-slate-950/95 font-mono text-[11px] tracking-wider select-none">
+                                        <span class="flex items-center gap-2.5">
+                                            <span class="text-teal-400 font-bold">06 //</span>
+                                            <span class="text-slate-100 font-semibold italic">BEHOLDER</span>
+                                        </span>
+                                        <span class="text-slate-400 text-[11px] hidden sm:inline">THREE.JS · PROCEDURAL GEOMETRY · MIXED MEDIA</span>
+                                    </div>
+                                    <div class="hud-corner hud-tl"></div>
+                                    <div class="hud-corner hud-tr"></div>
+                                    <div class="hud-corner hud-bl"></div>
+                                    <div class="hud-corner hud-br"></div>
+
+                                    <div class="relative z-10 w-full bg-black border-b border-slate-800/80 aspect-video sm:aspect-[21/9] grid grid-cols-2 gap-1 p-1 overflow-hidden">
+                                        <div class="hud-scanline"></div>
+
+                                        <div class="hud-telemetry-bar absolute top-3 left-4 right-4 z-20 flex items-center justify-between pointer-events-none font-mono text-[11px] text-teal-300 bg-slate-950/92 border border-teal-500/30 px-3 py-1 rounded">
+                                            <span class="flex items-center gap-1.5">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-ping"></span>
+                                                THREE.JS · CANVAS BUMP MAP · SOFT SHADOWS · GITHUB PAGES
+                                            </span>
+                                            <span class="text-slate-400 hidden sm:inline">COLLAPSED RELIEF · EXPLODED LAYERS</span>
+                                        </div>
+
+                                        <img src="assets/beholder-collapsed.jpg" alt="Beholder 3D paper relief in collapsed shadow-box view" loading="lazy" class="w-full h-full object-contain bg-black rounded-lg pointer-events-none" />
+                                        <img src="assets/beholder-exploded.jpg" alt="Beholder 3D paper relief in exploded layer view" loading="lazy" class="w-full h-full object-contain bg-black rounded-lg pointer-events-none" />
+                                    </div>
+
+                                    <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow">
+                                        <div class="flex items-baseline justify-between gap-4 mb-3">
+                                            <h2 class="text-2xl font-bold text-white tracking-tight italic">Beholder</h2>
+                                            <span class="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-teal-500/10 border border-teal-400/35 text-teal-300 whitespace-nowrap">Interactive 3D Relief</span>
+                                        </div>
+
+                                        <p class="text-sm text-slate-300 leading-relaxed mb-3 max-w-3xl">
+                                            Physical magazine collage rebuilt as an interactive 3D paper relief in Three.js. Separates the original piece into layered cutouts, bends the &ldquo;Beauty&rdquo; strip along a cosine arch through open eye sockets, and pairs shadow-box lighting with cursor tilt and an exploded view.
+                                        </p>
+                                        <p class="text-[11px] font-mono text-slate-400 leading-relaxed mb-6 max-w-3xl">
+                                            3 PNG layers + matte backing board &middot; 48&times;4 curved plane &middot; 2048px PCF soft shadows &middot; zero-build single HTML file.
+                                        </p>
+
+                                        <div class="project-card-footer">
+                                            <div class="project-typewriter-slot">
+                                                <span class="text-slate-400 select-none">&gt;</span>
+                                                <span class="typewriter-fx text-teal-300" data-phrases='["Physical Collage to 3D Paper Relief", "Cosine-Arch Strip Threaded Behind Nose Bridge", "Three.js · Procedural Bump Map · Soft Shadows"]'></span>
+                                                <span class="w-1 h-3 bg-teal-400 animate-pulse inline-block"></span>
+                                            </div>
+
+                                            <div class="project-footer-actions">
+                                                <a href="https://danielperez.app/beholder/" target="_blank" rel="noopener noreferrer" class="interactive mag-link text-slate-300 hover:text-teal-400 cta-live-pill">
+                                                    Live Piece <span>↗</span>
+                                                </a>
+                                                <button type="button" onclick="event.stopPropagation(); this.closest('.flippable-card').dispatchEvent(new MouseEvent('click', { bubbles: false }));" class="interactive mag-link text-slate-400 hover:text-teal-400 transition-colors">
+                                                    &lt;/&gt; Inspect Code
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- BACK OF BEHOLDER CARD -->
+                                <div class="card-back">
+                                    <div class="hud-corner hud-tl"></div>
+                                    <div class="hud-corner hud-tr"></div>
+                                    <div class="hud-corner hud-bl"></div>
+                                    <div class="hud-corner hud-br"></div>
+
+                                    <div id="viewport-beholder" class="code-viewport-split relative z-10 w-full bg-slate-950 border-b border-slate-800/80 aspect-video sm:aspect-[21/9] font-mono text-[11px] sm:text-xs leading-relaxed overflow-hidden">
+
+                                        <div class="code-stream-pane p-5 sm:p-7 flex flex-col justify-start transition-all duration-500">
+                                            <div id="code-stream-beholder" class="space-y-1.5 text-left w-full"></div>
+                                        </div>
+
+                                        <div onclick="event.stopPropagation();" class="telemetry-sidebar hidden sm:flex flex-col justify-between border-l border-slate-800/70 bg-slate-900/25 p-4 text-left transition-all duration-500">
+                                            <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-slate-800/60 pb-2">
+                                                <span>SYS.TELEMETRY</span>
+                                                <span class="text-teal-400">● LIVE</span>
+                                            </div>
+
+                                            <div class="space-y-2 my-auto">
+                                                <button type="button" onclick="event.stopPropagation(); toggleArchDrawer('beholder', null, 0);" class="interactive w-full text-left transition flex items-center justify-between group bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
+                                                    <span class="text-[11px] text-slate-300 group-hover:text-teal-300">SYS.DIAG_01</span>
+                                                    <span class="text-[11px] text-emerald-400">Cosine Arch</span>
+                                                </button>
+                                                <button type="button" onclick="event.stopPropagation(); toggleArchDrawer('beholder', null, 1);" class="interactive w-full text-left transition flex items-center justify-between group bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
+                                                    <span class="text-[11px] text-slate-300 group-hover:text-teal-300">SYS.DIAG_02</span>
+                                                    <span class="text-[11px] text-teal-400">Z-Threading</span>
+                                                </button>
+                                                <button type="button" onclick="event.stopPropagation(); toggleArchDrawer('beholder', null, 2);" class="interactive w-full text-left transition flex items-center justify-between group bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
+                                                    <span class="text-[11px] text-slate-300 group-hover:text-teal-300">SYS.DIAG_03</span>
+                                                    <span class="text-[11px] text-purple-400">Load Gate</span>
+                                                </button>
+                                            </div>
+
+                                            <div class="text-[11px] text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800/60">
+                                                <span>Select node</span>
+                                                <span class="text-teal-400">&larr;</span>
+                                            </div>
+                                        </div>
+
+                                        <div id="arch-drawer-beholder" onclick="event.stopPropagation(); toggleArchDrawer('beholder');" class="arch-drawer-slide absolute inset-0 w-full bg-slate-950/98 p-4 sm:p-5 flex flex-col justify-center z-20 font-sans shadow-2xl">
+                                            <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2" onclick="event.stopPropagation();">
+                                                <div class="flex items-center gap-2">
+                                                    <span id="arch-badge-beholder" class="text-teal-400 font-mono text-[11px] uppercase tracking-widest px-2 py-0.5 bg-teal-500/10 border border-teal-500/20 rounded">SYS.DIAG_01</span>
+                                                    <h3 id="arch-title-beholder" class="text-white text-xs sm:text-sm font-semibold tracking-tight">Cosine-Arch Paper Strip Geometry</h3>
+                                                </div>
+                                                <div class="flex items-center gap-1.5">
+                                                    <button type="button" onclick="selectArchNode('beholder', 0)" data-diag-tab="0" class="diag-tab-btn diag-tab-active interactive">01 Arch</button>
+                                                    <button type="button" onclick="selectArchNode('beholder', 1)" data-diag-tab="1" class="diag-tab-btn interactive">02 Z-Order</button>
+                                                    <button type="button" onclick="selectArchNode('beholder', 2)" data-diag-tab="2" class="diag-tab-btn interactive">03 Load</button>
+                                                    <button type="button" onclick="toggleArchDrawer('beholder');" aria-label="Close Architecture Drawer" class="interactive ml-1 text-xs font-mono text-slate-400 hover:text-teal-300 transition bg-transparent border-0 p-0 hover:text-teal-400">
+                                                        [ &times; ]
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div id="flow-grid-beholder" class="flowchart-grid text-center" onclick="event.stopPropagation();"></div>
+
+                                            <div class="flow-inspector-bar" onclick="event.stopPropagation();">
+                                                <span id="flow-snippet-beholder" class="text-teal-300 truncate"></span>
+                                                <span class="text-slate-400 text-[11px] shrink-0 hidden sm:inline">switch tabs above · click backdrop to close</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow justify-between">
+                                        <div>
+                                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                                <div class="flex items-baseline gap-3">
+                                                    <h2 class="text-2xl font-bold text-white tracking-tight italic">Beholder</h2>
+                                                    <span class="text-xs font-mono text-teal-400/80">/ under the hood</span>
+                                                </div>
+                                                <div class="flex items-center gap-3">
+                                                    <button id="arch-btn-beholder" type="button" onclick="event.stopPropagation(); toggleArchDrawer('beholder', this)" class="interactive text-[11px] font-mono text-teal-300 transition-all bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
+                                                        [ + Arch ]
+                                                    </button>
+                                                    <span class="text-xs font-mono text-slate-400">Three.js · Procedural Canvas · GitHub Pages</span>
+                                                </div>
+                                            </div>
+                                            <p class="text-sm text-slate-300 leading-relaxed mb-6 max-w-3xl">
+                                                Driven by a declarative <code class="text-teal-300/90">LAYER_CONFIG</code> array so additional collages reuse the same viewer. Deforms vertices with <code class="text-teal-300/90">0.5 - 0.5 * Math.cos(t * Math.PI)</code> to tuck the strip behind the nose bridge without hard creases.
+                                            </p>
+                                        </div>
+
+                                        <div class="flex flex-wrap items-center justify-between gap-4 text-xs font-mono mt-auto pt-4 border-t border-slate-800/80">
+                                            <div class="flex items-center gap-3 text-[11px] text-slate-300">
+                                                <span><strong class="text-teal-400">3</strong> Cut PNG Layers + Matte Box</span>
+                                                <span class="text-slate-400">·</span>
+                                                <span><strong class="text-emerald-400">2048²</strong> Soft Shadow Map</span>
+                                            </div>
+
+                                            <div class="flex flex-wrap items-center gap-4 ml-auto">
+                                                <a href="https://github.com/0DataDan/0datadan.github.io/blob/main/beholder/index.html" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-400 hover:text-teal-400">
+                                                    index.html <span>↗</span>
+                                                </a>
+                                                <a href="https://danielperez.app/beholder/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-400 hover:text-teal-400">
+                                                    Live Piece <span>↗</span>
+                                                </a>
+                                                <a href="https://github.com/0DataDan/0datadan.github.io/tree/main/beholder" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-300 hover:text-teal-400">
+                                                    GitHub <span>↗</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </article>
+
                 </div>
                             
             </section>
@@ -3041,6 +3219,17 @@
 
     // Grounded, Easy-to-Read Code Lines for Backside Viewports
     const rollingCodeLines = {
+      beholder: [
+        { num: "01", tokens: [{ t: "// Bend paper strip along a smooth cosine arch behind nose bridge", c: "text-slate-400" }] },
+        { num: "02", tokens: [{ t: "const ", c: "text-purple-400 font-semibold" }, { t: "pos = ", c: "text-white" }, { t: "geo.attributes.position;", c: "text-teal-300" }] },
+        { num: "03", tokens: [{ t: "for ", c: "text-purple-400 font-semibold" }, { t: "(let i = 0; i < pos.count; i++) {", c: "text-white" }] },
+        { num: "04", tokens: [{ t: "  const ", c: "text-purple-400 font-semibold" }, { t: "dx = ", c: "text-white" }, { t: "Math.abs", c: "text-teal-300" }, { t: "(pos.getX(i) - curve.noseX);", c: "text-white" }] },
+        { num: "05", tokens: [{ t: "  const ", c: "text-purple-400 font-semibold" }, { t: "t = ", c: "text-white" }, { t: "Math.min", c: "text-teal-300" }, { t: "(dx / curve.spread, ", c: "text-white" }, { t: "1", c: "text-amber-300" }, { t: ");", c: "text-white" }] },
+        { num: "06", tokens: [{ t: "  const ", c: "text-purple-400 font-semibold" }, { t: "arch = ", c: "text-white" }, { t: "0.5 - 0.5 * Math.cos(t * Math.PI);", c: "text-emerald-400" }] },
+        { num: "07", tokens: [{ t: "  pos.setZ(i, curve.tuck + arch * (curve.flare - curve.tuck));", c: "text-white" }] },
+        { num: "08", tokens: [{ t: "}", c: "text-white" }] },
+        { num: "09", tokens: [{ t: "geo.computeVertexNormals();", c: "text-teal-300" }] }
+      ],
       nova: [
         { num: "01", tokens: [{ t: "// 100% static zero-backend Vite + Three.js observatory on Vercel", c: "text-slate-400" }] },
         { num: "02", tokens: [{ t: "const ", c: "text-purple-400 font-semibold" }, { t: "catalog = ", c: "text-white" }, { t: "await ", c: "text-purple-400" }, { t: "fetch", c: "text-teal-300" }, { t: "('./catalog.json').then(r => r.json());", c: "text-emerald-400" }] },
@@ -3740,7 +3929,7 @@
       if (projBtn) {
         if (node.projectSlide !== null && node.projectSlide !== undefined) {
           projBtn.classList.remove('hidden');
-          const labels = ['View NOVA ↑', 'View THERMA ↑', 'View MORPH ↑', 'View PULSAR ↑', 'View VERA ↑'];
+          const labels = ['View NOVA ↑', 'View THERMA ↑', 'View MORPH ↑', 'View PULSAR ↑', 'View VERA ↑', 'View BEHOLDER ↑'];
           projBtn.textContent = labels[node.projectSlide] || 'View Project ↑';
           projBtn.dataset.targetSlide = node.projectSlide;
         } else {
@@ -4039,6 +4228,74 @@
             head: "3. Reliability // Rate Limits",
             body: "Added pacing, retry delays, and checkpoints so 60+ eval calls survive free-tier 429s.",
             metrics: [["Pace", "<= 14 RPM", "text-purple-400"], ["Resumable", "Yes", "text-emerald-400"]]
+          }
+        ]
+      }
+    ],
+    beholder: [
+      {
+        badge: "SYS.DIAG_01",
+        title: "Cosine-Arch Paper Strip Geometry",
+        snippet: "const zOffset = curve.tuck + (0.5 - 0.5 * Math.cos(t * Math.PI)) * (curve.flare - curve.tuck);",
+        stages: [
+          {
+            head: "1. Issue // Hard V-Crease",
+            body: "A power curve pinched sharply across the center bridge when exploded at three-quarter angles.",
+            metrics: [["Earlier Curve", "Math.pow(t, 1.55)", "text-purple-400"], ["Artifact", "Center Fold", "text-amber-300"]]
+          },
+          {
+            head: "2. Fix // Cosine Arch",
+            body: "Switched to a 48x4 segmented plane driven by a half-cosine ease so edges taper smoothly like magazine paper.",
+            metrics: [["Segments", "48 x 4", "text-teal-300"], ["Normals", "Recomputed", "text-emerald-400"]]
+          },
+          {
+            head: "3. Result // Tactile Depth",
+            body: "Center tucks behind the nose bridge while outer ends flare cleanly over the cheekbones.",
+            metrics: [["Tuck Z", "-0.032", "text-emerald-400"], ["Flare Z", "+0.082", "text-teal-300"]]
+          }
+        ]
+      },
+      {
+        badge: "SYS.DIAG_02",
+        title: "Threaded Layer Z-Order & Shadows",
+        snippet: "restZ: 0.085 (anchored to portrait plane so curve dips negative behind nose bridge)",
+        stages: [
+          {
+            head: "1. Backing // Matte Board",
+            body: "BoxGeometry backing mount catches torn newsprint shadows without altering the source PNG.",
+            metrics: [["Board Depth", "0.03", "text-teal-300"], ["BG Rest Z", "0.000", "text-emerald-400"]]
+          },
+          {
+            head: "2. Mid // Hollow Portrait",
+            body: "Re-opened eye sockets with a solid nose bridge let the single strip physically thread through.",
+            metrics: [["Portrait Z", "0.085", "text-teal-300"], ["Alpha Cut", "alphaTest 0.5", "text-purple-400"]]
+          },
+          {
+            head: "3. Light // Shadow Map",
+            body: "Cursor-driven DirectionalLight casts soft shadows across layers in both collapsed and exploded views.",
+            metrics: [["Shadow Map", "2048 x 2048", "text-emerald-400"], ["Filter", "PCFSoft", "text-teal-300"]]
+          }
+        ]
+      },
+      {
+        badge: "SYS.DIAG_03",
+        title: "Texture Load Gate & Aspect Lock",
+        snippet: "const manager = new THREE.LoadingManager(() => { cardGroup.visible = true; canvas.style.opacity = '1'; });",
+        stages: [
+          {
+            head: "1. Flash // Untextured Board",
+            body: "The matte board needed no texture, so it rendered briefly at the wrong height before PNGs arrived.",
+            metrics: [["Symptom", "White Flash", "text-amber-300"], ["Trigger", "Async Load", "text-purple-400"]]
+          },
+          {
+            head: "2. Gate // LoadingManager",
+            body: "Hides cardGroup until all three textures decode and cardGroup.scale.y locks to 01-bg-text.",
+            metrics: [["Textures", "3 PNGs", "text-teal-300"], ["Fade-In", "0.35s Ease", "text-emerald-400"]]
+          },
+          {
+            head: "3. Reuse // Declarative Stack",
+            body: "All Z positions and curves live in LAYER_CONFIG so future collages plug into the same file.",
+            metrics: [["Backend", "None", "text-emerald-400"], ["Build Step", "Zero", "text-teal-300"]]
           }
         ]
       }
@@ -4375,7 +4632,7 @@
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      ['nova', 'morph', 'pulsar', 'heat', 'vera'].forEach(key => {
+      ['nova', 'morph', 'pulsar', 'heat', 'vera', 'beholder'].forEach(key => {
         const vp = document.getElementById(`viewport-${key}`);
         if (vp && vp.classList.contains('arch-expanded')) {
           window.toggleArchDrawer(key);
@@ -4683,6 +4940,10 @@
       { id: 'vera', cmd: 'open vera', desc: 'Open VERA RAG & 30-Case LLM Eval Harness ↗', action: () => {
           if (window.switchProjectSlide) window.switchProjectSlide(4);
           window.open('https://nasa-rag-engine-ve4ys5nveaqyg7qndebrzl.streamlit.app/', '_blank');
+      }},
+      { id: 'beholder', cmd: 'open beholder', desc: 'Launch Beholder 3D Paper Relief ↗', action: () => {
+          if (window.switchProjectSlide) window.switchProjectSlide(5);
+          window.open('https://danielperez.app/beholder/', '_blank');
       }},
       { id: 'skills', cmd: 'cat skills.md', desc: 'Inspect Skills & Credentials Matrix', action: () => {
           document.getElementById('constellation-canvas').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -5056,8 +5317,9 @@
         { id: "morph", label: "03 MORPH", el: deckStage || findByText("03 //"), slideIdx: 2 },
         { id: "pulsar", label: "04 PULSAR", el: deckStage || findByText("04 //"), slideIdx: 3 },
         { id: "vera", label: "05 VERA", el: deckStage || findByText("05 //"), slideIdx: 4 },
-        { id: "skills", label: "06 SKILLS", el: findByText("Core Stack") || findByText("Skills") },
-        { id: "contact", label: "07 CONTACT", el: document.getElementById("contact-dedicated-section") || document.getElementById("contact-terminal") }
+        { id: "beholder", label: "06 BEHOLDER", el: deckStage || findByText("06 //"), slideIdx: 5 },
+        { id: "skills", label: "07 SKILLS", el: findByText("Core Stack") || findByText("Skills") },
+        { id: "contact", label: "08 CONTACT", el: document.getElementById("contact-dedicated-section") || document.getElementById("contact-terminal") }
       ].filter((t) => t.el);
 
       function getActiveProjectSlideIdx() {
