@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beholder — 3D Paper Relief</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0d0e11;
+      color: #e8e6e1;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    }
+    canvas { display: block; width: 100%; height: 100%; }
+
+    .hud {
+      position: fixed;
+      inset: auto 24px 24px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+    .meta {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(232, 230, 225, 0.55);
+      line-height: 1.6;
+    }
+    .meta strong {
+      display: block;
+      color: #e8e6e1;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+    }
+    button {
+      pointer-events: auto;
+      background: none;
+      color: rgba(232, 230, 225, 0.72);
+      border: none;
+      border-bottom: 1px solid rgba(232, 230, 225, 0.28);
+      padding: 4px 0;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    button:hover {
+      color: #ffffff;
+      border-bottom-color: rgba(255, 255, 255, 0.85);
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="hud">
+    <div class="meta">
+      <strong><em>Beholder</em></strong>
+      Move cursor to shift light &bull; Space to inspect layers
+    </div>
+    <button id="toggle-explode" type="button">Explode Layers</button>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    // -------------------------------------------------------------------------
+    // 1. Layer Configuration (3 layers: bg, hollow-eyed portrait, threaded strip)
+    // -------------------------------------------------------------------------
+    const CARD_WIDTH = 2.4;
+    const CARD_HEIGHT = 3.1;
+
+    const LAYER_CONFIG = [
+      {
+        id: 'bg',
+        src: './layers/01-bg-text.png',
+        restZ: 0.0,
+        explodedZ: 0.0,
+        curve: null,
+        receiveShadow: true,
+        castShadow: true
+      },
+      {
+        id: 'portrait',
+        src: './layers/02-portrait.png',
+        restZ: 0.085,
+        explodedZ: 0.44,
+        curve: null,
+        receiveShadow: true,
+        castShadow: true
+      },
+      {
+        id: 'beauty-strip',
+        src: './layers/03-beauty-strip.png',
+        // Anchored to the portrait plane: center tucks BEHIND the nose bridge,
+        // outer edges flare FORWARD through the eye sockets over the cheeks
+        restZ: 0.085,
+        explodedZ: 0.88,
+        curve: {
+          noseX: 0.12,    // Horizontal position of nose bridge
+          tuck: -0.032,   // Depth behind nose bridge (keep > -0.08 so it clears bg)
+          flare: 0.082,   // Forward curve over the cheekbones
+          spread: 0.55    // Distance from nose to max flare
+        },
+        receiveShadow: true,
+        castShadow: true
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 2. Renderer, Scene & Camera
+    // -------------------------------------------------------------------------
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#0d0e11');
+
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 30);
+    camera.position.set(0, 0, 7.6);
+
+    // -------------------------------------------------------------------------
+    // 3. Lighting
+    // -------------------------------------------------------------------------
+    scene.add(new THREE.AmbientLight(0xf6f3ee, 0.55));
+
+    const fillLight = new THREE.DirectionalLight(0xc9d6ff, 0.35);
+    fillLight.position.set(-3, -2, 3);
+    scene.add(fillLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfff4e4, 1.85);
+    keyLight.position.set(1.8, 2.2, 4.2);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.left = -2.4;
+    keyLight.shadow.camera.right = 2.4;
+    keyLight.shadow.camera.top = 2.4;
+    keyLight.shadow.camera.bottom = -2.4;
+    keyLight.shadow.camera.near = 0.5;
+    keyLight.shadow.camera.far = 12;
+    keyLight.shadow.bias = -0.0004;
+    keyLight.shadow.normalBias = 0.012;
+    scene.add(keyLight);
+
+    const backdrop = new THREE.Mesh(
+      new THREE.PlaneGeometry(14, 14),
+      new THREE.MeshStandardMaterial({ color: 0x101216, roughness: 0.96, metalness: 0.0 })
+    );
+    backdrop.position.z = -0.6;
+    backdrop.receiveShadow = true;
+    scene.add(backdrop);
+
+    // -------------------------------------------------------------------------
+    // 4. Procedural Paper Bump Texture
+    // -------------------------------------------------------------------------
+    function createPaperBumpTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext('2d');
+      const img = ctx.createImageData(256, 256);
+      for (let i = 0; i < img.data.length; i += 4) {
+        const v = 118 + Math.random() * 28;
+        img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+        img.data[i + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(4, 4);
+      return tex;
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. Build Layered Card Group
+    // -------------------------------------------------------------------------
+    const cardGroup = new THREE.Group();
+    scene.add(cardGroup);
+
+    const paperBump = createPaperBumpTexture();
+    const loader = new THREE.TextureLoader();
+    const layers = [];
+
+    const matMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(CARD_WIDTH + 0.44, CARD_HEIGHT + 0.44, 0.03),
+      new THREE.MeshStandardMaterial({
+        color: 0xf4f3ef,
+        bumpMap: paperBump,
+        bumpScale: 0.004,
+        roughness: 0.94,
+        metalness: 0.0
+      })
+    );
+    matMesh.position.z = -0.025;
+    matMesh.castShadow = true;
+    matMesh.receiveShadow = true;
+    cardGroup.add(matMesh);
+    layers.push({ mesh: matMesh, cfg: { restZ: -0.025, explodedZ: -0.24 } });
+
+    function buildGeometry(curve) {
+      const segX = curve ? 48 : 1;
+      const segY = curve ? 4 : 1;
+      const geo = new THREE.PlaneGeometry(CARD_WIDTH, CARD_HEIGHT, segX, segY);
+
+      if (curve) {
+        const pos = geo.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i);
+          const dx = Math.abs(x - curve.noseX);
+          const t = Math.min(dx / curve.spread, 1);
+          const zOffset = curve.tuck + (0.5 - 0.5 * Math.cos(t * Math.PI)) * (curve.flare - curve.tuck);
+          pos.setZ(i, zOffset);
+        }
+        geo.computeVertexNormals();
+      }
+      return geo;
+    }
+
+    LAYER_CONFIG.forEach((cfg) => {
+      const texture = loader.load(cfg.src, (t) => {
+        t.colorSpace = THREE.SRGBColorSpace;
+        if (cfg.id === 'bg' && t.image) {
+          const aspect = t.image.height / t.image.width;
+          cardGroup.scale.y = (CARD_WIDTH * aspect) / CARD_HEIGHT;
+        }
+      });
+
+      const material = new THREE.MeshStandardMaterial({
+        map: texture,
+        bumpMap: paperBump,
+        bumpScale: 0.008,
+        roughness: 0.9,
+        metalness: 0.0,
+        alphaTest: 0.5,
+        transparent: false,
+        side: THREE.DoubleSide
+      });
+
+      const mesh = new THREE.Mesh(buildGeometry(cfg.curve), material);
+      mesh.position.z = cfg.restZ;
+      mesh.castShadow = cfg.castShadow;
+      mesh.receiveShadow = cfg.receiveShadow;
+
+      cardGroup.add(mesh);
+      layers.push({ mesh, cfg });
+    });
+
+    // -------------------------------------------------------------------------
+    // 6. Interaction State (Cursor Tilt + Explode Layers Toggle)
+    // -------------------------------------------------------------------------
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pointer = { x: 0, y: 0 };
+    let isExploded = false;
+    let explodeProgress = 0;
+
+    const toggleBtn = document.getElementById('toggle-explode');
+    function toggleExplode() {
+      isExploded = !isExploded;
+      toggleBtn.textContent = isExploded ? 'Collapse Layers' : 'Explode Layers';
+    }
+    toggleBtn.addEventListener('click', toggleExplode);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        toggleExplode();
+      }
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -((e.clientY / window.innerHeight) * 2 - 1);
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // -------------------------------------------------------------------------
+    // 7. Animation Loop
+    // -------------------------------------------------------------------------
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const targetExplode = isExploded ? 1 : 0;
+      explodeProgress += (targetExplode - explodeProgress) * (prefersReducedMotion ? 1 : 0.08);
+
+      const tiltScale = prefersReducedMotion ? 0.06 : 1.0;
+      const targetRotY = explodeProgress * 0.72 + pointer.x * 0.28 * tiltScale;
+      const targetRotX = -pointer.y * 0.20 * tiltScale;
+
+      cardGroup.rotation.y += (targetRotY - cardGroup.rotation.y) * 0.08;
+      cardGroup.rotation.x += (targetRotX - cardGroup.rotation.x) * 0.08;
+
+      for (const { mesh, cfg } of layers) {
+        mesh.position.z = THREE.MathUtils.lerp(cfg.restZ, cfg.explodedZ, explodeProgress);
+      }
+
+      const targetLightX = 1.6 + pointer.x * 2.2 * tiltScale;
+      const targetLightY = 1.8 + pointer.y * 1.6 * tiltScale;
+      keyLight.position.x += (targetLightX - keyLight.position.x) * 0.07;
+      keyLight.position.y += (targetLightY - keyLight.position.y) * 0.07;
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
