@@ -14,7 +14,7 @@
       color: #e8e6e1;
       font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
     }
-    canvas { display: block; width: 100%; height: 100%; }
+    canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.35s ease; }
 
     .hud {
       position: fixed;
@@ -193,10 +193,15 @@
     // 5. Build Layered Card Group
     // -------------------------------------------------------------------------
     const cardGroup = new THREE.Group();
+    cardGroup.visible = false;
     scene.add(cardGroup);
 
     const paperBump = createPaperBumpTexture();
-    const loader = new THREE.TextureLoader();
+    const manager = new THREE.LoadingManager(() => {
+      cardGroup.visible = true;
+      renderer.domElement.style.opacity = '1';
+    });
+    const loader = new THREE.TextureLoader(manager);
     const layers = [];
 
     const matMesh = new THREE.Mesh(
