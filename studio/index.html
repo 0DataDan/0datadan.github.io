@@ -231,6 +231,67 @@
         right: 18px;
       }
     }
+    .cursor-dot {
+      display: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      html, body, canvas, button, a {
+        cursor: none !important;
+      }
+      .cursor-dot {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        border: 1px solid transparent;
+        pointer-events: none;
+        z-index: 100;
+        opacity: 0;
+        transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+        transition:
+          width 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+          height 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.2s ease,
+          opacity 0.18s ease;
+      }
+      .cursor-dot::before,
+      .cursor-dot::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        background: rgba(244, 243, 239, 0.72);
+        transform: translate(-50%, -50%);
+        transition: opacity 0.16s ease, transform 0.2s ease;
+      }
+      .cursor-dot::before {
+        width: 11px;
+        height: 1px;
+      }
+      .cursor-dot::after {
+        width: 1px;
+        height: 11px;
+      }
+      .cursor-dot.is-visible {
+        opacity: 1;
+      }
+      .cursor-dot.is-hidden {
+        opacity: 0;
+      }
+      .cursor-dot.is-interactive {
+        width: 22px;
+        height: 22px;
+        border-color: rgba(244, 243, 239, 0.75);
+      }
+      .cursor-dot.is-interactive::before,
+      .cursor-dot.is-interactive::after {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.35);
+      }
+    }
   </style>
   <script type="importmap">
     {
@@ -241,6 +302,7 @@
   </script>
 </head>
 <body>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="top-bar">
     <a class="back-link" href="https://danielperez.app">← danielperez.app</a>
     <button id="infoBtn" type="button" aria-expanded="false">Info</button>
@@ -418,8 +480,16 @@
       return false;
     }
 
+    const cursorDot = document.getElementById('cursorDot');
+    let pointerInside = false;
+
     function updateCursor() {
-      renderer.domElement.style.cursor = isOverArtwork() ? 'none' : '';
+      const overArt = isOverArtwork();
+      renderer.domElement.style.cursor = overArt ? 'none' : '';
+      if (cursorDot) {
+        cursorDot.classList.toggle('is-visible', pointerInside);
+        cursorDot.classList.toggle('is-hidden', !pointerInside || overArt);
+      }
     }
 
     function clearCard() {
@@ -611,6 +681,12 @@
       overCanvas = e.target === renderer.domElement;
       pointer.x = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth) * 2 - 1));
       pointer.y = Math.max(-1, Math.min(1, -((e.clientY / window.innerHeight) * 2 - 1)));
+      if (cursorDot && e.pointerType !== 'touch') {
+        pointerInside = true;
+        cursorDot.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+        const interactive = Boolean(e.target && e.target.closest && e.target.closest('button, a'));
+        cursorDot.classList.toggle('is-interactive', interactive);
+      }
       updateCursor();
     }
 
@@ -621,6 +697,7 @@
 
     document.documentElement.addEventListener('pointerleave', () => {
       overCanvas = false;
+      pointerInside = false;
       updateCursor();
     });
 
