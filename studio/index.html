@@ -173,7 +173,7 @@
     <div class="hud-controls">
       <div class="piece-nav" id="pieceNav"></div>
       <span class="divider"></span>
-      <button id="explodeBtn" type="button">Separate</button>
+      <button id="explodeBtn" type="button">Articulate</button>
     </div>
   </div>
 
@@ -355,7 +355,7 @@
 
     function setExploded(next) {
       exploded = next;
-      explodeBtn.textContent = exploded ? 'Flatten' : 'Separate';
+      explodeBtn.textContent = exploded ? 'Flatten' : 'Articulate';
     }
 
     const navButtons = PIECES.map((piece, idx) => {
