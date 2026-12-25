@@ -157,6 +157,80 @@
         padding: 6px 0;
       }
     }
+    .top-bar {
+      position: fixed;
+      top: 24px;
+      left: 28px;
+      right: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .back-link {
+      pointer-events: auto;
+      color: rgba(232, 230, 225, 0.42);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+    }
+    .back-link:hover {
+      color: rgba(232, 230, 225, 0.92);
+    }
+    #infoBtn {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: rgba(232, 230, 225, 0.42);
+    }
+    #infoBtn:hover,
+    #infoBtn.is-active {
+      color: rgba(232, 230, 225, 0.92);
+    }
+    .info-panel {
+      position: fixed;
+      top: 56px;
+      right: 28px;
+      width: min(272px, calc(100vw - 36px));
+      padding: 14px 16px;
+      background: rgba(13, 14, 17, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(232, 230, 225, 0.12);
+      color: rgba(232, 230, 225, 0.82);
+      font-size: 12px;
+      line-height: 1.55;
+      letter-spacing: 0.01em;
+      opacity: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 20;
+    }
+    .info-panel.is-open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .info-panel p + p {
+      margin-top: 8px;
+      color: rgba(232, 230, 225, 0.48);
+      font-size: 11px;
+    }
+    @media (max-width: 768px) {
+      .top-bar {
+        top: max(18px, env(safe-area-inset-top));
+        left: 18px;
+        right: 18px;
+      }
+      .info-panel {
+        top: calc(max(18px, env(safe-area-inset-top)) + 32px);
+        right: 18px;
+      }
+    }
   </style>
   <script type="importmap">
     {
@@ -167,6 +241,14 @@
   </script>
 </head>
 <body>
+  <div class="top-bar">
+    <a class="back-link" href="https://danielperez.app">← danielperez.app</a>
+    <button id="infoBtn" type="button" aria-expanded="false">Info</button>
+  </div>
+  <div class="info-panel" id="infoPanel" role="dialog" aria-label="About Studio">
+    <p>Physical paper collages, cut by hand and reconstructed layer by layer as interactive 3D reliefs.</p>
+    <p>Each piece is photographed, separated into planes, and lit in real time.</p>
+  </div>
   <div class="hud">
     <div class="hud-meta">
       <div class="hud-title"><strong><em id="pieceTitle">Soul</em></strong></div>
@@ -578,6 +660,28 @@
       updateCursor();
     }
     animate();
+
+    // --- Info Panel ---
+    const infoBtn = document.getElementById('infoBtn');
+    const infoPanel = document.getElementById('infoPanel');
+    function setInfoOpen(open) {
+      infoPanel.classList.toggle('is-open', open);
+      infoBtn.classList.toggle('is-active', open);
+      infoBtn.setAttribute('aria-expanded', String(open));
+    }
+    infoBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setInfoOpen(!infoPanel.classList.contains('is-open'));
+      infoBtn.blur();
+    });
+    window.addEventListener('pointerdown', (e) => {
+      if (infoPanel.classList.contains('is-open') && !infoPanel.contains(e.target) && e.target !== infoBtn) {
+        setInfoOpen(false);
+      }
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Escape' && infoPanel.classList.contains('is-open')) setInfoOpen(false);
+    });
 
     // Load piece from ?piece=... or default to Beholder
     const initialParam = new URLSearchParams(window.location.search).get('piece');
