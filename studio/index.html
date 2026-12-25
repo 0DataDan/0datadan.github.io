@@ -167,7 +167,7 @@
 <body>
   <div class="hud">
     <div class="hud-meta">
-      <div class="hud-title"><strong><em id="pieceTitle">Beholder</em></strong></div>
+      <div class="hud-title"><strong><em id="pieceTitle">Soul</em></strong></div>
       <div class="hud-hint">Move cursor to shift light · Space to inspect layers · ← / → switch</div>
     </div>
     <div class="hud-controls">
@@ -181,6 +181,20 @@
     import * as THREE from 'three';
 
     const PIECES = [
+      {
+        id: 'soul',
+        title: 'Soul',
+        cameraZ: 9.4,
+        matPad: 0.44,
+        layers: [
+          { src: './soul/layers/01-blue-panel.png', restZ: 0.000, explodedZ: 0.00 },
+          { src: './soul/layers/02-starfield.png',  restZ: 0.020, explodedZ: 0.24 },
+          { src: './soul/layers/03-halo.png',       restZ: 0.040, explodedZ: 0.48 },
+          { src: './soul/layers/04-soul-bg.png',    restZ: 0.060, explodedZ: 0.72 },
+          { src: './soul/layers/05-figure.png',     restZ: 0.095, explodedZ: 1.02 },
+          { src: './soul/layers/06-pendant.png',    restZ: 0.115, explodedZ: 1.24 }
+        ]
+      },
       {
         id: 'beholder',
         title: 'Beholder',
@@ -196,20 +210,6 @@
             explodedZ: 0.88,
             curve: { noseX: 0.12, spread: 0.55, tuck: -0.032, flare: 0.082 }
           }
-        ]
-      },
-      {
-        id: 'soul',
-        title: 'Soul',
-        cameraZ: 9.4,
-        matPad: 0.44,
-        layers: [
-          { src: './soul/layers/01-blue-panel.png', restZ: 0.000, explodedZ: 0.00 },
-          { src: './soul/layers/02-starfield.png',  restZ: 0.020, explodedZ: 0.24 },
-          { src: './soul/layers/03-halo.png',       restZ: 0.040, explodedZ: 0.48 },
-          { src: './soul/layers/04-soul-bg.png',    restZ: 0.060, explodedZ: 0.72 },
-          { src: './soul/layers/05-figure.png',     restZ: 0.095, explodedZ: 1.02 },
-          { src: './soul/layers/06-pendant.png',    restZ: 0.115, explodedZ: 1.24 }
         ]
       },
       {
