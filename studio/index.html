@@ -220,12 +220,12 @@
         cameraZ: 9.4,
         matPad: 0.44,
         layers: [
-          { src: './perspective/layers/01-backdrop-portrait.png', restZ: 0.000, explodedZ: 0.00 },
-          { src: './perspective/layers/02-gold-text.png',         restZ: 0.020, explodedZ: 0.24 },
-          { src: './perspective/layers/03-typography.png',        restZ: 0.042, explodedZ: 0.48 },
-          { src: './perspective/layers/04-legs.png',              restZ: 0.065, explodedZ: 0.72 },
-          { src: './perspective/layers/05-jacket-hands.png',      restZ: 0.090, explodedZ: 0.98 },
-          { src: './perspective/layers/06-barcode.png',           restZ: 0.115, explodedZ: 1.24 }
+          { src: './perspective/layers/01-backdrop-portrait.png', restZ: 0.000, explodedZ: 0.00, roughness: 0.45 },
+          { src: './perspective/layers/02-gold-text.png',         restZ: 0.020, explodedZ: 0.26 },
+          { src: './perspective/layers/03-typography.png',        restZ: 0.048, explodedZ: 0.58, roughness: 0.96, paperEdge: 0.014, curve: { noseX: -0.45, spread: 1.4, tuck: 0.0, flare: 0.028 } },
+          { src: './perspective/layers/04-legs.png',              restZ: 0.072, explodedZ: 0.82 },
+          { src: './perspective/layers/05-jacket-hands.png',      restZ: 0.096, explodedZ: 1.08 },
+          { src: './perspective/layers/06-barcode.png',           restZ: 0.120, explodedZ: 1.32 }
         ]
       }
     ];
@@ -450,8 +450,8 @@
             side: THREE.DoubleSide,
             bumpMap: paperBump,
             bumpScale: 0.005,
-            roughness: 0.88,
-            metalness: 0.0
+            roughness: cfg.roughness ?? 0.88,
+            metalness: cfg.metalness ?? 0.0
           });
 
           const mesh = new THREE.Mesh(geo, mat);
@@ -460,6 +460,40 @@
           mesh.receiveShadow = true;
           cardGroup.add(mesh);
           layers.push({ mesh, cfg });
+
+          if (cfg.paperEdge) {
+            const thickness = typeof cfg.paperEdge === 'number' ? cfg.paperEdge : 0.012;
+            const edgeMat = new THREE.MeshStandardMaterial({
+              color: 0xd8d4cb,
+              alphaMap: tex,
+              alphaTest: 0.5,
+              transparent: false,
+              side: THREE.DoubleSide,
+              roughness: 0.95,
+              metalness: 0.0
+            });
+            // Use texture alpha directly via a tiny custom shader hook so RGB becomes paper-core color
+            edgeMat.map = tex;
+            edgeMat.alphaMap = null;
+            edgeMat.onBeforeCompile = (shader) => {
+              shader.fragmentShader = shader.fragmentShader.replace(
+                '#include <map_fragment>',
+                `#ifdef USE_MAP
+                  vec4 sampledDiffuseColor = texture2D( map, vMapUv );
+                  diffuseColor.a *= sampledDiffuseColor.a;
+                #endif`
+              );
+            };
+            const edgeMesh = new THREE.Mesh(geo.clone(), edgeMat);
+            edgeMesh.position.z = cfg.restZ - thickness;
+            edgeMesh.castShadow = false;
+            edgeMesh.receiveShadow = true;
+            cardGroup.add(edgeMesh);
+            layers.push({
+              mesh: edgeMesh,
+              cfg: { restZ: cfg.restZ - thickness, explodedZ: cfg.explodedZ - thickness }
+            });
+          }
         });
 
         const totalW = cardW + pad;
