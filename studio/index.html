@@ -23,6 +23,7 @@
       height: 100%;
       opacity: 0;
       transition: opacity 0.35s ease;
+      touch-action: none;
     }
     .hud {
       position: fixed;
@@ -490,12 +491,17 @@
       }
     });
 
-    window.addEventListener('pointermove', (e) => {
+    function updatePointer(e) {
       overCanvas = e.target === renderer.domElement;
-      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
-      pointer.y = -((e.clientY / window.innerHeight) * 2 - 1);
+      pointer.x = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth) * 2 - 1));
+      pointer.y = Math.max(-1, Math.min(1, -((e.clientY / window.innerHeight) * 2 - 1)));
       updateCursor();
+    }
+
+    window.addEventListener('pointerdown', (e) => {
+      if (e.target === renderer.domElement) updatePointer(e);
     });
+    window.addEventListener('pointermove', updatePointer);
 
     document.documentElement.addEventListener('pointerleave', () => {
       overCanvas = false;
@@ -520,8 +526,9 @@
         item.mesh.position.z = restZ + (explodedZ - restZ) * explodeProgress;
       }
 
-      const maxTiltY = exploded ? 0.62 : 0.24;
-      const maxTiltX = exploded ? 0.22 : 0.14;
+      const isTouch = window.matchMedia('(pointer: coarse)').matches;
+      const maxTiltY = exploded ? 0.62 : (isTouch ? 0.40 : 0.24);
+      const maxTiltX = exploded ? 0.22 : (isTouch ? 0.24 : 0.14);
       const baseRotY = exploded ? 0.36 : 0;
 
       const targetRotY = baseRotY + pointer.x * maxTiltY;
