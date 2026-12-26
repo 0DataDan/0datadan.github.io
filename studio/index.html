@@ -371,6 +371,18 @@
           { src: './perspective/layers/05-jacket-hands.png',      restZ: 0.096, explodedZ: 1.08 },
           { src: './perspective/layers/06-barcode.png',           restZ: 0.120, explodedZ: 1.32 }
         ]
+      },
+      {
+        id: 'balance',
+        title: 'Balance',
+        cardW: 3.2,
+        matPad: 0.44,
+        layers: [
+          { src: './balance/layers/01-foil.png',       restZ: 0.000, explodedZ: 0.00, roughness: 0.30, metalness: 0.38, useTexAsBump: true, bumpScale: 0.032 },
+          { src: './balance/layers/02-card.png',       restZ: 0.028, explodedZ: 0.36, roughness: 0.28, metalness: 0.16, bumpScale: 0.002, paperEdge: 0.020 },
+          { src: './balance/layers/03-crescent.png',   restZ: 0.054, explodedZ: 0.68, roughness: 0.42, metalness: 0.04, bumpScale: 0.012, paperEdge: 0.018, sheen: 0.65, sheenRoughness: 0.55, sheenColor: 0x526075 },
+          { src: './balance/layers/04-silhouette.png', restZ: 0.082, explodedZ: 1.04, roughness: 0.96, paperEdge: 0.014, sheen: 0.35, sheenRoughness: 0.80, sheenColor: 0x3a3f4a }
+        ]
       }
     ];
 
@@ -595,13 +607,19 @@
             geo.computeVertexNormals();
           }
 
-          const mat = new THREE.MeshStandardMaterial({
+          const MatClass = cfg.sheen ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;
+          const mat = new MatClass({
+            ...(cfg.sheen ? {
+              sheen: cfg.sheen,
+              sheenRoughness: cfg.sheenRoughness ?? 0.6,
+              sheenColor: new THREE.Color(cfg.sheenColor ?? 0x4a5260)
+            } : {}),
             map: tex,
             alphaTest: 0.5,
             transparent: false,
             side: THREE.DoubleSide,
-            bumpMap: paperBump,
-            bumpScale: 0.005,
+            bumpMap: cfg.useTexAsBump ? tex : paperBump,
+            bumpScale: cfg.bumpScale ?? 0.005,
             roughness: cfg.roughness ?? 0.88,
             metalness: cfg.metalness ?? 0.0
           });
@@ -639,7 +657,7 @@
             const edgeMesh = new THREE.Mesh(geo.clone(), edgeMat);
             edgeMesh.position.z = cfg.restZ - thickness;
             edgeMesh.castShadow = false;
-            edgeMesh.receiveShadow = true;
+            edgeMesh.receiveShadow = false;
             cardGroup.add(edgeMesh);
             layers.push({
               mesh: edgeMesh,
