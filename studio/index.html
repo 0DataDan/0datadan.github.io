@@ -485,6 +485,22 @@
           { src: './balance/layers/02-card.png',       restZ: 0.032, explodedZ: 0.42, roughness: 0.28, metalness: 0.16, bumpScale: 0.002, paperEdge: 0.020 },
           { src: './balance/layers/04-silhouette.png', restZ: 0.068, explodedZ: 0.88, roughness: 0.96, paperEdge: 0.014, sheen: 0.35, sheenRoughness: 0.80, sheenColor: 0x3a3f4a }
         ]
+      },
+      {
+        id: 'passage',
+        lightX: -1.8,
+        year: '2026',
+        medium: 'Magazine cutouts',
+        size: '2.5 × 3.5 in',
+        title: 'Passage',
+        cardW: 3.2,
+        matPad: 0.44,
+        layers: [
+          { src: './passage/layers/01-white-base.png', restZ: 0.004, explodedZ: 0.02, roughness: 0.88, paperEdge: 0.014 },
+          { src: './passage/layers/02-blue-text.png',  restZ: 0.024, explodedZ: 0.26, roughness: 0.86, paperEdge: 0.014 },
+          { src: './passage/layers/03-portrait.png',   restZ: 0.048, explodedZ: 0.54, roughness: 0.84, paperEdge: 0.016 },
+          { src: './passage/layers/04-eye-strips.png', restZ: 0.048, explodedZ: 0.92, roughness: 0.86, paperEdge: 0.014, ramp: { x0: -0.25, x1: 0.35, leftZ: -0.016, rightZ: 0.032 } }
+        ]
       }
     ];
 
@@ -519,7 +535,7 @@
     keyLight.shadow.camera.top = d;
     keyLight.shadow.camera.bottom = -d;
     keyLight.shadow.bias = -0.0005;
-    keyLight.shadow.normalBias = 0.012;
+    keyLight.shadow.normalBias = 0.005;
     scene.add(keyLight);
 
     const rimLight = new THREE.DirectionalLight(0xdbe8ff, 0.35);
@@ -673,6 +689,7 @@
     let explodeProgress = 0;
     let overCanvas = false;
     let activeIdx = 0;
+    let baseLightX = 2.2;
     let loadToken = 0;
 
     function buildAlphaMask(img) {
@@ -798,6 +815,7 @@
 
         clearCard();
         camera.position.z = piece.cameraZ || 9.4;
+        baseLightX = piece.lightX ?? 2.2;
 
         const baseImg = textures[0].image;
         const aspect = baseImg.height / baseImg.width;
@@ -849,8 +867,8 @@
           tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
           if (tex.image) alphaMasks.set(tex, buildAlphaMask(tex.image));
 
-          const segX = cfg.curve ? 48 : 1;
-          const segY = cfg.curve ? 4 : 1;
+          const segX = (cfg.curve || cfg.ramp) ? 48 : 1;
+          const segY = (cfg.curve || cfg.ramp) ? 4 : 1;
           const geo = new THREE.PlaneGeometry(cardW, cardH, segX, segY);
 
           if (cfg.curve) {
@@ -861,6 +879,17 @@
               const t = Math.min(dx / spread, 1);
               const arch = 0.5 - 0.5 * Math.cos(t * Math.PI);
               pos.setZ(v, tuck + arch * (flare - tuck));
+            }
+            geo.computeVertexNormals();
+          }
+
+          if (cfg.ramp) {
+            const pos = geo.attributes.position;
+            const { x0, x1, leftZ, rightZ } = cfg.ramp;
+            for (let v = 0; v < pos.count; v++) {
+              const t = Math.max(0, Math.min(1, (pos.getX(v) - x0) / (x1 - x0)));
+              const smooth = t * t * (3 - 2 * t);
+              pos.setZ(v, leftZ + smooth * (rightZ - leftZ));
             }
             geo.computeVertexNormals();
           }
@@ -1071,7 +1100,7 @@
       cardGroup.rotation.y += (targetRotY - cardGroup.rotation.y) * lerpRate;
       cardGroup.rotation.x += (targetRotX - cardGroup.rotation.x) * lerpRate;
 
-      keyLight.position.x += (2.2 + pointer.x * 2.8 - keyLight.position.x) * 0.08;
+      keyLight.position.x += (baseLightX + pointer.x * 2.8 - keyLight.position.x) * 0.08;
       keyLight.position.y += (2.6 + pointer.y * 2.4 - keyLight.position.y) * 0.08;
 
       renderer.render(scene, camera);
