@@ -377,6 +377,164 @@
       }
     }
     /* End HUD Typography Hierarchy */
+
+    /* Stepper & Index Drawer */
+    .piece-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      pointer-events: auto;
+    }
+    #prevBtn, #nextBtn {
+      border: none;
+      background: transparent;
+      color: rgba(244, 243, 239, 0.45);
+      font-size: 13px;
+      line-height: 1;
+      padding: 4px 2px;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    #prevBtn:hover, #nextBtn:hover {
+      color: #f4f3ef;
+    }
+    #prevBtn:hover { transform: translateX(-2px); }
+    #nextBtn:hover { transform: translateX(2px); }
+    #indexBtn {
+      border: none;
+      border-bottom: 1px solid rgba(244, 243, 239, 0.22);
+      background: transparent;
+      color: rgba(244, 243, 239, 0.78);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      font-variant-numeric: tabular-nums;
+      padding: 3px 0;
+      white-space: nowrap;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    #indexBtn:hover,
+    #indexBtn.is-active {
+      color: #f4f3ef;
+      border-bottom-color: rgba(244, 243, 239, 0.78);
+    }
+    .index-panel {
+      position: fixed;
+      right: 28px;
+      bottom: 78px;
+      width: 280px;
+      max-height: min(62vh, 420px);
+      display: flex;
+      flex-direction: column;
+      background: rgba(14, 15, 19, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(244, 243, 239, 0.12);
+      border-radius: 6px;
+      padding: 14px 16px;
+      z-index: 30;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .index-panel.is-open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .index-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid rgba(244, 243, 239, 0.08);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(244, 243, 239, 0.45);
+    }
+    #indexCloseBtn {
+      border: none;
+      background: transparent;
+      color: rgba(244, 243, 239, 0.45);
+      font-size: 12px;
+      padding: 2px 4px;
+      line-height: 1;
+      transition: color 0.2s ease;
+    }
+    #indexCloseBtn:hover {
+      color: #f4f3ef;
+    }
+    .index-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      scrollbar-width: thin;
+    }
+    .index-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      display: grid;
+      grid-template-columns: 26px 1fr auto;
+      align-items: baseline;
+      gap: 8px;
+      text-align: left;
+      padding: 8px 6px;
+      border-radius: 4px;
+      color: rgba(244, 243, 239, 0.62);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .index-item:hover {
+      background: rgba(244, 243, 239, 0.05);
+      color: #f4f3ef;
+    }
+    .index-item.is-active {
+      background: rgba(244, 243, 239, 0.08);
+      color: #f4f3ef;
+    }
+    .index-num {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      font-variant-numeric: tabular-nums;
+      color: rgba(244, 243, 239, 0.36);
+    }
+    .index-item.is-active .index-num {
+      color: rgba(244, 243, 239, 0.72);
+    }
+    .index-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 15px;
+      letter-spacing: 0.01em;
+      text-transform: none;
+    }
+    .index-size {
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: rgba(244, 243, 239, 0.32);
+      text-transform: none;
+    }
+    @media (max-width: 768px) {
+      .piece-stepper {
+        grid-area: nav;
+        width: 100%;
+        justify-content: space-between;
+        border-top: 1px solid rgba(244, 243, 239, 0.08);
+        padding-top: 10px;
+      }
+      #prevBtn, #nextBtn {
+        padding: 4px 8px;
+      }
+      .index-panel {
+        left: 18px;
+        right: 18px;
+        width: auto;
+        bottom: calc(max(18px, env(safe-area-inset-bottom)) + 86px);
+      }
+    }
+    /* End Stepper & Index Drawer */
   </style>
   <script type="importmap">
     {
@@ -396,13 +554,24 @@
     <p>Physical paper collages, cut by hand and reconstructed layer by layer as interactive 3D reliefs.</p>
     <p>Each piece is photographed, separated into planes, and lit in real time.</p>
   </div>
+  <div class="index-panel" id="indexPanel" role="dialog" aria-label="Archive Index">
+    <div class="index-header">
+      <span>Archive Index</span>
+      <button id="indexCloseBtn" type="button" aria-label="Close archive index">✕</button>
+    </div>
+    <div class="index-list" id="indexList"></div>
+  </div>
   <div class="hud">
     <div class="hud-meta">
       <div class="hud-title"><strong><em id="pieceTitle">Soul</em></strong></div>
       <div class="hud-hint">Drag to rotate · Space to inspect layers · F to flip · ← / → switch</div>
     </div>
     <div class="hud-controls">
-      <div class="piece-nav" id="pieceNav"></div>
+      <div class="piece-stepper" id="pieceStepper">
+        <button id="prevBtn" type="button" aria-label="Previous piece">←</button>
+        <button id="indexBtn" type="button" aria-expanded="false" aria-controls="indexPanel" title="Open archive index">01 / 05</button>
+        <button id="nextBtn" type="button" aria-label="Next piece">→</button>
+      </div>
       <span class="divider"></span>
       <div class="hud-actions">
       <button id="flipBtn" type="button"><svg class="hud-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 0 1 9.4-3.9L13.5 5.5M13.5 2.5v3h-3M13.5 8a5.5 5.5 0 0 1-9.4 3.9L2.5 10.5M2.5 13.5v-3h3"/></svg><span class="btn-label">Flip</span></button>
@@ -746,7 +915,12 @@
 
     // --- UI ---
     const titleEl = document.getElementById('pieceTitle');
-    const navEl = document.getElementById('pieceNav');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const indexBtn = document.getElementById('indexBtn');
+    const indexPanel = document.getElementById('indexPanel');
+    const indexList = document.getElementById('indexList');
+    const indexCloseBtn = document.getElementById('indexCloseBtn');
     const explodeBtn = document.getElementById('explodeBtn');
     const flipBtn = document.getElementById('flipBtn');
 
@@ -779,13 +953,49 @@
       if (exploded && flipped) setFlipped(false);
     }
 
-    const navButtons = PIECES.map((piece, idx) => {
+    let indexOpen = false;
+    function setIndexOpen(next) {
+      indexOpen = next;
+      indexPanel.classList.toggle('is-open', indexOpen);
+      indexBtn.classList.toggle('is-active', indexOpen);
+      indexBtn.setAttribute('aria-expanded', String(indexOpen));
+      if (indexOpen) {
+        const ip = document.getElementById('infoPanel');
+        const ib = document.getElementById('infoBtn');
+        if (ip && ip.classList.contains('is-open')) {
+          ip.classList.remove('is-open');
+          if (ib) ib.classList.remove('is-active');
+        }
+      }
+    }
+
+    const indexButtons = PIECES.map((piece, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.textContent = piece.title;
-      btn.addEventListener('click', () => loadPiece(idx));
-      navEl.appendChild(btn);
+      btn.className = 'index-item';
+      btn.innerHTML = `<span class="index-num">${String(idx + 1).padStart(2, '0')}</span><span class="index-name">${piece.title}</span><span class="index-size">${piece.size || ''}</span>`;
+      btn.addEventListener('click', () => {
+        setIndexOpen(false);
+        loadPiece(idx);
+      });
+      indexList.appendChild(btn);
       return btn;
+    });
+
+    prevBtn.addEventListener('click', () => loadPiece(activeIdx - 1));
+    nextBtn.addEventListener('click', () => loadPiece(activeIdx + 1));
+    indexBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setIndexOpen(!indexOpen);
+    });
+    indexCloseBtn.addEventListener('click', () => setIndexOpen(false));
+    window.addEventListener('click', (e) => {
+      if (indexOpen && !indexPanel.contains(e.target) && !indexBtn.contains(e.target)) {
+        setIndexOpen(false);
+      }
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Escape' && indexOpen) setIndexOpen(false);
     });
 
     async function loadPiece(idx) {
@@ -800,7 +1010,8 @@
 
       titleEl.textContent = piece.title;
       document.title = `${piece.title} — Studio`;
-      navButtons.forEach((b, i) => b.classList.toggle('is-active', i === activeIdx));
+      indexBtn.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(PIECES.length).padStart(2, '0')}`;
+      indexButtons.forEach((b, i) => b.classList.toggle('is-active', i === activeIdx));
 
       const url = new URL(window.location.href);
       url.searchParams.set('piece', piece.id);
