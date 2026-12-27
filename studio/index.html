@@ -292,6 +292,38 @@
         transform: translate(-50%, -50%) scale(0.35);
       }
     }
+
+    #flipBtn, #explodeBtn {
+      border: none;
+      border-bottom: none;
+      background: transparent;
+      padding: 4px 0;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: rgba(244, 243, 239, 0.58);
+      transition: color 0.2s ease;
+    }
+    #flipBtn::after, #explodeBtn::after {
+      display: none;
+    }
+    #flipBtn:hover, #explodeBtn:hover,
+    #flipBtn.is-active, #explodeBtn.is-active {
+      color: #f4f3ef;
+      border-color: transparent;
+    }
+    .hud-icon {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
   </style>
   <script type="importmap">
     {
@@ -319,8 +351,8 @@
     <div class="hud-controls">
       <div class="piece-nav" id="pieceNav"></div>
       <span class="divider"></span>
-      <button id="flipBtn" type="button">Flip</button>
-      <button id="explodeBtn" type="button">Articulate</button>
+      <button id="flipBtn" type="button"><svg class="hud-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 0 1 9.4-3.9L13.5 5.5M13.5 2.5v3h-3M13.5 8a5.5 5.5 0 0 1-9.4 3.9L2.5 10.5M2.5 13.5v-3h3"/></svg><span class="btn-label">Flip</span></button>
+      <button id="explodeBtn" type="button"><svg class="hud-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2 14 5.5 8 8.8 2 5.5 8 2.2Z"/><path d="M2 8.2 8 11.5 14 8.2"/><path d="M2 10.9 8 14.2 14 10.9"/></svg><span class="btn-label">Articulate</span></button>
     </div>
   </div>
 
@@ -367,6 +399,8 @@
       },
       {
         id: 'perspective',
+        matW: 3.414,
+        offsetX: 0.113,
         year: '2026',
         medium: 'Magazine cutouts, book barcode',
         size: '8 × 11 in',
@@ -374,12 +408,13 @@
         cameraZ: 9.4,
         matPad: 0.44,
         layers: [
-          { src: './perspective/layers/01-backdrop-portrait.png', restZ: 0.000, explodedZ: 0.00, roughness: 0.45 },
-          { src: './perspective/layers/02-gold-text.png',         restZ: 0.020, explodedZ: 0.26 },
-          { src: './perspective/layers/03-typography.png',        restZ: 0.048, explodedZ: 0.58, roughness: 0.96, paperEdge: 0.014, curve: { noseX: -0.45, spread: 1.4, tuck: 0.0, flare: 0.028 } },
-          { src: './perspective/layers/04-legs.png',              restZ: 0.072, explodedZ: 0.82 },
-          { src: './perspective/layers/05-jacket-hands.png',      restZ: 0.096, explodedZ: 1.08 },
-          { src: './perspective/layers/06-barcode.png',           restZ: 0.120, explodedZ: 1.32 }
+          { src: './perspective/layers/00-white-base.png',        restZ: 0.004, explodedZ: 0.02, roughness: 0.88, paperEdge: 0.014 },
+          { src: './perspective/layers/01-backdrop-portrait.png', restZ: 0.024, explodedZ: 0.22, roughness: 0.45 },
+          { src: './perspective/layers/02-gold-text.png',         restZ: 0.042, explodedZ: 0.42 },
+          { src: './perspective/layers/03-typography.png',        restZ: 0.062, explodedZ: 0.62, roughness: 0.96, paperEdge: 0.014, curve: { noseX: -0.45, spread: 1.4, tuck: 0.0, flare: 0.028 } },
+          { src: './perspective/layers/04-legs.png',              restZ: 0.082, explodedZ: 0.82 },
+          { src: './perspective/layers/05-jacket-hands.png',      restZ: 0.104, explodedZ: 1.04 },
+          { src: './perspective/layers/06-barcode.png',           restZ: 0.126, explodedZ: 1.26 }
         ]
       },
       {
@@ -635,15 +670,20 @@
     const explodeBtn = document.getElementById('explodeBtn');
     const flipBtn = document.getElementById('flipBtn');
 
+    const flipLabel = flipBtn.querySelector('.btn-label');
+    const explodeLabel = explodeBtn.querySelector('.btn-label');
+
     function setFlipped(next) {
       flipped = next;
-      flipBtn.textContent = flipped ? 'Front' : 'Flip';
+      flipLabel.textContent = flipped ? 'Front' : 'Flip';
+      flipBtn.classList.toggle('is-active', flipped);
       if (flipped && exploded) setExploded(false);
     }
 
     function setExploded(next) {
       exploded = next;
-      explodeBtn.textContent = exploded ? 'Flatten' : 'Articulate';
+      explodeLabel.textContent = exploded ? 'Flatten' : 'Articulate';
+      explodeBtn.classList.toggle('is-active', exploded);
       if (exploded && flipped) setFlipped(false);
     }
 
@@ -689,10 +729,12 @@
         const cardW = piece.cardW || 3.2;
         const cardH = cardW * aspect;
         const pad = piece.matPad ?? 0.44;
+        const matW = piece.matW || (cardW + pad);
+        const offsetX = piece.offsetX || 0;
 
         // Matte off-white gallery mount
         const matMesh = new THREE.Mesh(
-          new THREE.BoxGeometry(cardW + pad, cardH + pad, 0.03),
+          new THREE.BoxGeometry(matW, cardH + pad, 0.03),
           new THREE.MeshStandardMaterial({
             color: 0xf4f3ef,
             bumpMap: paperBump,
@@ -708,9 +750,9 @@
         layers.push({ mesh: matMesh, cfg: { restZ: -0.025, explodedZ: -0.24 } });
 
         // Archival back label flush against rear of matte board
-        const versoTex = createVersoTexture(piece, activeIdx, cardW + pad, cardH + pad);
+        const versoTex = createVersoTexture(piece, activeIdx, matW, cardH + pad);
         const versoMesh = new THREE.Mesh(
-          new THREE.PlaneGeometry(cardW + pad, cardH + pad),
+          new THREE.PlaneGeometry(matW, cardH + pad),
           new THREE.MeshStandardMaterial({
             map: versoTex,
             bumpMap: paperBump,
@@ -767,6 +809,7 @@
 
           const mesh = new THREE.Mesh(geo, mat);
           mesh.position.z = cfg.restZ;
+          mesh.position.x = offsetX;
           mesh.castShadow = true;
           mesh.receiveShadow = true;
           cardGroup.add(mesh);
@@ -799,6 +842,7 @@
             edgeMesh.position.z = cfg.restZ - thickness;
             edgeMesh.castShadow = false;
             edgeMesh.receiveShadow = false;
+            edgeMesh.position.x = offsetX;
             cardGroup.add(edgeMesh);
             layers.push({
               mesh: edgeMesh,
