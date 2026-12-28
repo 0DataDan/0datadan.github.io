@@ -657,20 +657,6 @@
         ]
       },
       {
-        id: 'balance',
-        year: '2026',
-        medium: 'Credit card PVC, magazine cutouts, foil',
-        size: '2.5 × 3.5 in',
-        title: 'Balance',
-        cardW: 3.2,
-        matPad: 0.44,
-        layers: [
-          { src: './balance/layers/01-foil.png',       restZ: 0.000, explodedZ: 0.00, roughness: 0.30, metalness: 0.38, useTexAsBump: true, bumpScale: 0.032 },
-          { src: './balance/layers/02-card.png',       restZ: 0.032, explodedZ: 0.42, roughness: 0.28, metalness: 0.16, bumpScale: 0.002, paperEdge: 0.020 },
-          { src: './balance/layers/04-silhouette.png', restZ: 0.068, explodedZ: 0.88, roughness: 0.96, paperEdge: 0.014, sheen: 0.35, sheenRoughness: 0.80, sheenColor: 0x3a3f4a }
-        ]
-      },
-      {
         id: 'passage',
         lightX: -1.8,
         year: '2026',
@@ -792,7 +778,7 @@
         ['YEAR', piece.year || '2026'],
         ['MATERIALS', piece.medium || 'Magazine cutouts'],
         ['ACTUAL SIZE', piece.size || '2.5 × 3.5 in'],
-        ['STRUCTURE', `${piece.layers.length}-layer 3D paper relief`],
+        ['STRUCTURE', `${piece.layers.length}-layer 3D paper relief`]
       ];
 
       y += 48;
