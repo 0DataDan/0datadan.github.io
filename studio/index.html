@@ -602,6 +602,21 @@
         ]
       },
       {
+        id: 'observer',
+        year: '2027',
+        medium: 'Magazine cutouts, eyeglass lens',
+        size: '2.5 × 3.5 in',
+        title: 'Observer',
+        cardW: 3.2,
+        matPad: 0.44,
+        layers: [
+          { src: './observer/layers/01-stars.png',       restZ: 0.004, explodedZ: 0.02, roughness: 0.88, paperEdge: 0.014 },
+          { src: './observer/layers/02-silhouette.png',  restZ: 0.028, explodedZ: 0.34, roughness: 0.96, paperEdge: 0.014 },
+          { src: './observer/layers/03-watch-bezel.png', restZ: 0.054, explodedZ: 0.68, roughness: 0.42, metalness: 0.18, paperEdge: 0.016 },
+          { type: 'lens', x: -0.0012, y: 0.6379, radius: 1.0881, domeHeight: 0.065, edgeThickness: 0.018, restZ: 0.060, explodedZ: 1.08 }
+        ]
+      },
+      {
         id: 'beholder',
         year: '2026',
         medium: 'Magazine cutouts',
@@ -669,21 +684,6 @@
           { src: './passage/layers/02-blue-text.png',  restZ: 0.024, explodedZ: 0.26, roughness: 0.86, paperEdge: 0.014 },
           { src: './passage/layers/03-portrait.png',   restZ: 0.048, explodedZ: 0.54, roughness: 0.84, paperEdge: 0.016 },
           { src: './passage/layers/04-eye-strips.png', restZ: 0.048, explodedZ: 0.92, roughness: 0.86, paperEdge: 0.014, ramp: { x0: -0.25, x1: 0.35, leftZ: -0.016, rightZ: 0.032 } }
-        ]
-      },
-      {
-        id: 'observer',
-        year: '2027',
-        medium: 'Magazine cutouts, eyeglass lens',
-        size: '2.5 × 3.5 in',
-        title: 'Observer',
-        cardW: 3.2,
-        matPad: 0.44,
-        layers: [
-          { src: './observer/layers/01-stars.png',       restZ: 0.004, explodedZ: 0.02, roughness: 0.88, paperEdge: 0.014 },
-          { src: './observer/layers/02-silhouette.png',  restZ: 0.028, explodedZ: 0.34, roughness: 0.96, paperEdge: 0.014 },
-          { src: './observer/layers/03-watch-bezel.png', restZ: 0.054, explodedZ: 0.68, roughness: 0.42, metalness: 0.18, paperEdge: 0.016 },
-          { type: 'lens', x: -0.0012, y: 0.6379, radius: 1.0881, domeHeight: 0.065, edgeThickness: 0.018, restZ: 0.060, explodedZ: 1.08 }
         ]
       }
     ];
@@ -853,9 +853,10 @@
 
       // Subtle overhead & side gallery softboxes so the curved lens catches moving reflections
       const panels = [
-        { pos: [4, 5, 5],   rot: [-0.5, 0.5, 0],  size: [5.5, 2.2], color: 0xfff8ee },
-        { pos: [-5, 3, 4],  rot: [-0.3, -0.7, 0], size: [3.2, 4.0], color: 0xb8c8ff },
-        { pos: [0, -4, 4],  rot: [0.7, 0, 0],     size: [4.0, 1.5], color: 0x5c4b8a }
+        { pos: [3.2, 4.2, 5.2],  rot: [-0.42, 0.38, 0],  size: [6.4, 2.5], color: 0xfffaf2 },
+        { pos: [-4.2, 2.6, 4.6], rot: [-0.26, -0.58, 0], size: [3.8, 4.4], color: 0xc8d6ff },
+        { pos: [1.6, 1.8, 6.2],  rot: [-0.18, 0.22, 0],  size: [2.4, 0.55], color: 0xe6ecff },
+        { pos: [0, -3.6, 4.4],   rot: [0.62, 0, 0],      size: [4.4, 1.6], color: 0x6f5ea3 }
       ];
       panels.forEach(({ pos, rot, size, color }) => {
         const m = new THREE.Mesh(
@@ -1149,13 +1150,13 @@
               metalness: 0.0,
               clearcoat: 1.0,
               clearcoatRoughness: 0.04,
-              iridescence: 0.65,
-              iridescenceIOR: 1.32,
-              iridescenceThicknessRange: [180, 420],
+              iridescence: 0.78,
+              iridescenceIOR: 1.33,
+              iridescenceThicknessRange: [190, 440],
               attenuationColor: new THREE.Color(0xdbe4ff),
               attenuationDistance: 4.5,
               envMap: lensEnvMap,
-              envMapIntensity: 1.35
+              envMapIntensity: 1.68
             });
 
             const lensMesh = new THREE.Mesh(lensGeo, lensMat);
@@ -1163,21 +1164,25 @@
             lensMesh.castShadow = false;
             lensMesh.receiveShadow = false;
 
-            // Ground-glass edge rim glint
-            const rimGeo = new THREE.TorusGeometry(r, 0.0065, 16, 72);
+            // Ground-glass edge rim glint (responds early to subtle cursor tilts)
+            const rimGeo = new THREE.TorusGeometry(r, 0.0085, 16, 72);
             const rimMat = new THREE.MeshStandardMaterial({
-              color: 0xdce4f5,
-              roughness: 0.25,
-              metalness: 0.15,
+              color: 0xe6eeff,
+              emissive: new THREE.Color(0xb8c8ff),
+              emissiveIntensity: 0.08,
+              roughness: 0.14,
+              metalness: 0.45,
+              envMap: lensEnvMap,
+              envMapIntensity: 2.1,
               transparent: true,
-              opacity: 0.36
+              opacity: 0.46
             });
             const rimMesh = new THREE.Mesh(rimGeo, rimMat);
             rimMesh.position.z = edgeT * 0.55;
             lensMesh.add(rimMesh);
 
             cardGroup.add(lensMesh);
-            layers.push({ mesh: lensMesh, cfg });
+            layers.push({ mesh: lensMesh, cfg, rimMat });
             return;
           }
 
@@ -1421,6 +1426,16 @@
 
       keyLight.position.x += (baseLightX + pointer.x * 2.8 - keyLight.position.x) * 0.08;
       keyLight.position.y += (2.6 + pointer.y * 2.4 - keyLight.position.y) * 0.08;
+
+      // Subtle early rim sheen on the Observer lens for small cursor movements
+      const pointerMag = Math.min(1, Math.hypot(pointer.x, pointer.y) * 1.45);
+      for (const layer of layers) {
+        if (!layer.rimMat) continue;
+        const targetOpacity = 0.42 + pointerMag * 0.24;
+        const targetEmissive = 0.06 + pointerMag * 0.20;
+        layer.rimMat.opacity += (targetOpacity - layer.rimMat.opacity) * 0.12;
+        layer.rimMat.emissiveIntensity += (targetEmissive - layer.rimMat.emissiveIntensity) * 0.12;
+      }
 
       renderer.render(scene, camera);
       updateCursor();
