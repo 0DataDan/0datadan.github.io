@@ -21,3 +21,8 @@ data/processed/
 apply-portfolio-patch.sh
 *.bak
 apply-*.sh
+
+# Raw design sources
+*.xcf
+*.psd
+*.mov
