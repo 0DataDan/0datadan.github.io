@@ -1605,19 +1605,10 @@
                             <span class="tab-idx">01 //</span><span>NOVA</span>
                         </button>
                         <button type="button" role="tab" aria-selected="false" data-tab-target="1" class="terminal-tab-btn interactive">
-                            <span class="tab-idx">02 //</span><span>THERMA</span>
+                            <span class="tab-idx">02 //</span><span>VERA</span>
                         </button>
                         <button type="button" role="tab" aria-selected="false" data-tab-target="2" class="terminal-tab-btn interactive">
-                            <span class="tab-idx">03 //</span><span>MORPH</span>
-                        </button>
-                        <button type="button" role="tab" aria-selected="false" data-tab-target="3" class="terminal-tab-btn interactive">
-                            <span class="tab-idx">04 //</span><span>PULSAR</span>
-                        </button>
-                        <button type="button" role="tab" aria-selected="false" data-tab-target="4" class="terminal-tab-btn interactive">
-                            <span class="tab-idx">05 //</span><span>VERA</span>
-                        </button>
-                        <button type="button" role="tab" aria-selected="false" data-tab-target="5" class="terminal-tab-btn interactive">
-                            <span class="tab-idx">06 //</span><span>STUDIO</span>
+                            <span class="tab-idx">03 //</span><span>STUDIO</span>
                         </button>
                     </div>
                     <div class="terminal-mode-toggle" aria-label="Card View Mode">
@@ -1807,532 +1798,8 @@
                         </div>
                     </article>
 
-<article data-slide-index="1" data-tilt="0.22" data-card-id="heat" class="deck-slide hud-card flippable-card group rounded-2xl">
-                        <div class="glass-content">
-                            <div class="card-flipper">
-
-                                <!-- FRONT OF URBAN HEAT CARD -->
-                                <div class="card-front">
-                                    <div data-folder-tab="heat" class="project-folder-tab flex items-center justify-between px-5 h-[44px] border-b border-slate-800/90 bg-slate-950/95 font-mono text-[11px] tracking-wider select-none">
-                                        <span class="flex items-center gap-2.5">
-                                            <span class="text-teal-400 font-bold">02 //</span>
-                                            <span class="text-slate-100 font-semibold">THERMA THERMAL EXPLORER</span>
-                                        </span>
-                                        <span class="text-slate-400 text-[11px] hidden sm:inline">LANDSAT · RASTERIO · FOLIUM</span>
-                                    </div>
-                                    <div class="hud-corner hud-tl"></div>
-                                    <div class="hud-corner hud-tr"></div>
-                                    <div class="hud-corner hud-bl"></div>
-                                    <div class="hud-corner hud-br"></div>
-
-                                    <div class="relative z-10 w-full bg-slate-950 border-b border-slate-800/80 aspect-video sm:aspect-[21/9] overflow-hidden flex items-center justify-center">
-                                        <div class="hud-scanline"></div>
-
-                                        <div class="hud-telemetry-bar absolute top-3 left-4 right-4 z-20 flex items-center justify-between pointer-events-none font-mono text-[11px] text-teal-300 bg-slate-950/92 border border-teal-500/30 px-3 py-1 rounded">
-                                            <span class="flex items-center gap-1.5">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-ping"></span>
-                                                LANDSAT 8/9 SATELLITE
-                                            </span>
-                                            <span class="text-slate-300">LST · 100m THERMAL (30m RESAMPLED)</span>
-                                        </div>
-
-                                        <img loading="lazy" decoding="async" src="urban-heat-demo.gif" alt="Urban Heat Explorer" class="w-full h-full object-cover object-top pointer-events-none" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'text-slate-400 font-mono text-xs p-6 text-center\'>urban-heat-demo.gif</div>';">
-                                    </div>
-
-                                    <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow">
-                                        <div class="flex items-baseline justify-between gap-4 mb-3">
-                                            <h2 class="text-2xl font-bold text-white tracking-tight">THERMA</h2>
-                                        </div>
-
-                                        <p class="text-sm text-slate-300 leading-relaxed mb-6 max-w-3xl">
-                                            Maps urban heat islands and vegetation cover from Landsat 8/9 Collection 2 imagery using Rasterio and Folium. Applies USGS radiometric calibration to thermal infrared bands (100m native, resampled to 30m) to derive Land Surface Temperature (LST) and compare canopy cooling across city zones.
-                                        </p>
-
-                                        <div class="project-card-footer">
-                                            <div class="project-typewriter-slot">
-                                                <span class="text-slate-400 select-none">&gt;</span>
-                                                <span class="typewriter-fx text-teal-300" data-phrases='["Satellite Thermal Mapping App", "Surface Temperature & Green Space"]'></span>
-                                                <span class="w-1 h-3 bg-teal-400 animate-pulse inline-block"></span>
-                                            </div>
-
-                                            <div class="project-footer-actions">
-<a href="https://urban-heat-explorer-wup4fayw6cabmthbvsfawx.streamlit.app/" target="_blank" rel="noopener noreferrer" class="interactive mag-link text-slate-300 hover:text-teal-400 cta-live-pill">
-                                                    Live Demo <span>↗</span>
-                                                </a>
-                                                                                                <button type="button" onclick="event.stopPropagation(); this.closest('.flippable-card').dispatchEvent(new MouseEvent('click', { bubbles: false }));" class="interactive mag-link text-slate-400 hover:text-teal-400 transition-colors">
-                                                    &lt;/&gt; Inspect Code
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- BACK OF URBAN HEAT CARD -->
-                                <div class="card-back">
-                                    <div class="hud-corner hud-tl"></div>
-                                    <div class="hud-corner hud-tr"></div>
-                                    <div class="hud-corner hud-bl"></div>
-                                    <div class="hud-corner hud-br"></div>
-
-                                    <div id="viewport-heat" class="code-viewport-split relative z-10 w-full bg-slate-950 border-b border-slate-800/80 aspect-video sm:aspect-[21/9] font-mono text-[11px] sm:text-xs leading-relaxed overflow-hidden">
-                                        
-                                        <div class="code-stream-pane p-5 sm:p-7 flex flex-col justify-start transition-all duration-500">
-                                            <div id="code-stream-heat" class="space-y-1.5 text-left w-full"></div>
-                                        </div>
-
-                                        <div onclick="event.stopPropagation();" class="telemetry-sidebar hidden sm:flex flex-col justify-between border-l border-slate-800/70 bg-slate-900/25 p-4 text-left transition-all duration-500">
-                                            <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-slate-800/60 pb-2">
-                                                <span>GIS.TELEMETRY</span>
-                                                <span class="text-teal-400">● LIVE</span>
-                                            </div>
-
-                                            <div class="space-y-2 my-auto">
-                                                <button type="button" onclick="event.stopPropagation(); toggleArchDrawer('heat', null, 0);" class="interactive w-full text-left transition flex items-center justify-between group bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
-                                                    <span class="text-[11px] text-slate-300 group-hover:text-teal-300">SYS.DIAG_01</span>
-                                                    <span class="text-[11px] text-emerald-400">Raster Math</span>
-                                                </button>
-                                                <button type="button" onclick="event.stopPropagation(); toggleArchDrawer('heat', null, 1);" class="interactive w-full text-left transition flex items-center justify-between group bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
-                                                    <span class="text-[11px] text-slate-300 group-hover:text-teal-300">SYS.DIAG_02</span>
-                                                    <span class="text-[11px] text-teal-400">CRS Sync</span>
-                                                </button>
-                                                <button type="button" onclick="event.stopPropagation(); toggleArchDrawer('heat', null, 2);" class="interactive w-full text-left transition flex items-center justify-between group bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
-                                                    <span class="text-[11px] text-slate-300 group-hover:text-teal-300">SYS.DIAG_03</span>
-                                                    <span class="text-[11px] text-purple-400">Coast Mask</span>
-                                                </button>
-                                            </div>
-
-                                            <div class="text-[11px] text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800/60">
-                                                <span>Select node</span>
-                                                <span class="text-teal-400">&larr;</span>
-                                            </div>
-                                        </div>
-
-                                        <div id="arch-drawer-heat" onclick="event.stopPropagation(); toggleArchDrawer('heat');" class="arch-drawer-slide absolute inset-0 w-full bg-slate-950/98 p-4 sm:p-5 flex flex-col justify-center z-20 font-sans shadow-2xl">
-                                            <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2" onclick="event.stopPropagation();">
-                                                <div class="flex items-center gap-2">
-                                                    <span id="arch-badge-heat" class="text-teal-400 font-mono text-[11px] uppercase tracking-widest px-2 py-0.5 bg-teal-500/10 border border-teal-500/20 rounded">SYS.DIAG_01</span>
-                                                    <h3 id="arch-title-heat" class="text-white text-xs sm:text-sm font-semibold tracking-tight">Landsat 8/9 Radiometric Calibration</h3>
-                                                </div>
-                                                <div class="flex items-center gap-1.5">
-                                                    <button type="button" onclick="selectArchNode('heat', 0)" data-diag-tab="0" class="diag-tab-btn diag-tab-active interactive">01 Raster</button>
-                                                    <button type="button" onclick="selectArchNode('heat', 1)" data-diag-tab="1" class="diag-tab-btn interactive">02 CRS</button>
-                                                    <button type="button" onclick="selectArchNode('heat', 2)" data-diag-tab="2" class="diag-tab-btn interactive">03 Mask</button>
-                                                    <button type="button" onclick="toggleArchDrawer('heat');" aria-label="Close Architecture Drawer" class="interactive ml-1 text-xs font-mono text-slate-400 hover:text-teal-300 transition bg-transparent border-0 p-0 hover:text-teal-400">
-                                                        [ &times; ]
-                                                    </button>
-                                                </div>
-                                            </div>
-
-                                            <div id="flow-grid-heat" class="flowchart-grid text-center" onclick="event.stopPropagation();"></div>
-
-                                            <div class="flow-inspector-bar" onclick="event.stopPropagation();">
-                                                <span id="flow-snippet-heat" class="text-teal-300 truncate"></span>
-                                                <span class="text-slate-400 text-[11px] shrink-0 hidden sm:inline">switch tabs above · click backdrop to close</span>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow justify-between">
-                                        <div>
-                                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                                <div class="flex items-baseline gap-3">
-                                                    <h2 class="text-2xl font-bold text-white tracking-tight">THERMA</h2>
-                                                    <span class="text-xs font-mono text-teal-400/80">/ under the hood</span>
-                                                </div>
-                                                <div class="flex items-center gap-3">
-                                                    <button id="arch-btn-heat" type="button" onclick="event.stopPropagation(); toggleArchDrawer('heat', this)" class="interactive text-[11px] font-mono text-teal-300 transition-all bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
-                                                        [ + Arch ]
-                                                    </button>
-                                                    <span class="text-xs font-mono text-purple-400">30m GeoTIFF</span>
-                                                </div>
-                                            </div>
-                                            <p class="text-sm text-slate-400 leading-relaxed mb-6 max-w-3xl">
-                                                Processes multispectral satellite rasters in Python with Rasterio to calculate land surface temperatures and render interactive microclimate heat overlays.
-                                            </p>
-                                        </div>
-
-                                        <div class="flex flex-wrap items-center justify-between gap-4 text-xs font-mono mt-auto pt-4 border-t border-slate-800/80">
-                                            <div class="flex items-center gap-3 text-[11px] text-slate-400">
-                                                <span><strong class="text-purple-400">Landsat 8/9</strong> Thermal Bands</span>
-                                                <span class="text-slate-400">·</span>
-                                                <span><strong class="text-emerald-400">Folium</strong> GIS Layers</span>
-                                            </div>
-
-                                            <div class="project-footer-actions">
-                                                <a href="https://github.com/0DataDan/urban-heat-explorer" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-400 hover:text-purple-400">
-                                                    GitHub Repo <span>&rarr;</span>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </article>
-
-<article data-slide-index="2" data-tilt="0.22" data-card-id="morph" class="deck-slide hud-card flippable-card group rounded-2xl">
-                        <div class="glass-content">
-                            <div class="card-flipper">
-
-                                <!-- FRONT OF MORPH CARD -->
-                                <div class="card-front">
-                                    <div data-folder-tab="morph" class="project-folder-tab flex items-center justify-between px-5 h-[44px] border-b border-slate-800/90 bg-slate-950/95 font-mono text-[11px] tracking-wider select-none">
-                                        <span class="flex items-center gap-2.5">
-                                            <span class="text-teal-400 font-bold">03 //</span>
-                                            <span class="text-slate-100 font-semibold">MORPH PATHFINDING LAB</span>
-                                        </span>
-                                        <span class="text-slate-400 text-[11px] hidden sm:inline">A* MESH ROUTER · DEM</span>
-                                    </div>
-                                    <div class="hud-corner hud-tl"></div>
-                                    <div class="hud-corner hud-tr"></div>
-                                    <div class="hud-corner hud-bl"></div>
-                                    <div class="hud-corner hud-br"></div>
-
-                                    <div class="relative z-10 w-full bg-slate-950 border-b border-slate-800/80 aspect-video sm:aspect-[21/9] grid grid-cols-2 gap-1 p-1 overflow-hidden">
-                                        <div class="hud-scanline"></div>
-
-                                        <div class="hud-telemetry-bar absolute top-3 left-4 right-4 z-20 flex items-center justify-between pointer-events-none font-mono text-[11px] text-teal-300 bg-slate-950/92 border border-teal-500/30 px-3 py-1 rounded">
-                                            <span class="flex items-center gap-1.5">
-                                                <span class="w-1.5 h-1.5 rounded-sm bg-teal-400 animate-pulse"></span>
-                                                THREE.JS r170 · MIN-HEAP A*
-                                            </span>
-                                            <span class="text-slate-400 hidden sm:inline">10,000 INSTANCED DEM VOXELS</span>
-                                        </div>
-
-                                        <video autoplay muted loop playsinline preload="metadata" poster="assets/morph-demo-poster.jpg" class="w-full h-full object-cover rounded-lg pointer-events-none">
-                                                <track kind="captions" srclang="en" label="No audio (visual demo)" src="data:text/vtt;charset=utf-8,WEBVTT%0A">
-                                            <source src="morph-demo.mp4" type="video/mp4">
-                                        </video>
-                                        <video autoplay muted loop playsinline preload="metadata" poster="assets/morph-demo2-poster.jpg" class="w-full h-full object-cover rounded-lg pointer-events-none">
-                                                <track kind="captions" srclang="en" label="No audio (visual demo)" src="data:text/vtt;charset=utf-8,WEBVTT%0A">
-                                            <source src="morph-demo2.mp4" type="video/mp4">
-                                        </video>
-                                    </div>
-
-                                    <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow">
-                                        <div class="flex items-baseline justify-between gap-4 mb-3">
-                                            <h2 class="text-2xl font-bold text-white tracking-tight">MORPH</h2>
-                                        </div>
-
-                                        <p class="text-sm text-slate-400 leading-relaxed mb-3 max-w-3xl">
-                                            Interactive 3D WebGL spatial mesh router with real-time elevation-weighted A* failover, cellular signal propagation, and switchable procedural elevation profiles.
-                                        </p>
-                                        <p class="text-[11px] font-mono text-slate-400 leading-relaxed mb-6 max-w-3xl">
-                                            Benchmarked (100&times;100 grid, 4 terrains): 0.03&ndash;1.13 ms median solve &middot; 2.8&times;&ndash;3.7&times; faster than linear-scan A* &middot; 25%&ndash;95% fewer expansions than Dijkstra.
-                                        </p>
-
-                                        <div class="project-card-footer">
-                                            <div class="project-typewriter-slot">
-                                                <span class="text-slate-400 select-none">&gt;</span>
-                                                <span class="typewriter-fx text-teal-300" data-phrases='["3D WebGL Spatial Mesh Router", "O(log N) Min-Heap A* &amp; 10k InstancedMesh"]'></span>
-                                                <span class="w-1 h-3 bg-teal-400 animate-pulse inline-block"></span>
-                                            </div>
-
-                                            <div class="flex items-center gap-6 ml-auto">
-                                                <a href="https://danielperez.app/morph/" target="_blank" rel="noopener noreferrer" class="interactive mag-link text-slate-300 hover:text-teal-400 cta-live-pill">
-                                                    Live App <span>↗</span>
-                                                </a>
-                                                <a href="https://github.com/0DataDan/morph" target="_blank" rel="noopener noreferrer" class="interactive mag-link text-slate-400 hover:text-teal-400">
-                                                    GitHub Repo <span>&rarr;</span>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- BACK OF MORPH CARD -->
-                                <div class="card-back">
-                                    <div class="hud-corner hud-tl"></div>
-                                    <div class="hud-corner hud-tr"></div>
-                                    <div class="hud-corner hud-bl"></div>
-                                    <div class="hud-corner hud-br"></div>
-
-                                    <div id="viewport-morph" class="code-viewport-split relative z-10 w-full bg-slate-950 border-b border-slate-800/80 aspect-video sm:aspect-[21/9] font-mono text-[11px] sm:text-xs leading-relaxed overflow-hidden">
-                                        
-                                        <div class="code-stream-pane p-5 sm:p-7 flex flex-col justify-start transition-all duration-500">
-                                            <div id="code-stream-morph" class="space-y-1.5 text-left w-full"></div>
-                                        </div>
-
-                                        <div onclick="event.stopPropagation();" class="telemetry-sidebar hidden sm:flex flex-col justify-between border-l border-slate-800/70 bg-slate-900/25 p-4 text-left transition-all duration-500">
-                                            <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-slate-800/60 pb-2">
-                                                <span>MESH.TELEMETRY</span>
-                                                <span class="text-teal-400">● LIVE</span>
-                                            </div>
-
-                                            <div class="space-y-2 my-auto">
-                                                <button type="button" onclick="event.stopPropagation(); toggleArchDrawer('morph', null, 0);" class="interactive w-full text-left transition flex items-center justify-between group bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
-                                                    <span class="text-[11px] text-slate-300 group-hover:text-teal-300">SYS.DIAG_01</span>
-                                                    <span class="text-[11px] text-teal-400">Instancing</span>
-                                                </button>
-                                                <button type="button" onclick="event.stopPropagation(); toggleArchDrawer('morph', null, 1);" class="interactive w-full text-left transition flex items-center justify-between group bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
-                                                    <span class="text-[11px] text-slate-300 group-hover:text-teal-300">SYS.DIAG_02</span>
-                                                    <span class="text-[11px] text-purple-400">Min-Heap A*</span>
-                                                </button>
-                                                <button type="button" onclick="event.stopPropagation(); toggleArchDrawer('morph', null, 2);" class="interactive w-full text-left transition flex items-center justify-between group bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
-                                                    <span class="text-[11px] text-slate-300 group-hover:text-teal-300">SYS.DIAG_03</span>
-                                                    <span class="text-[11px] text-rose-400">Failover</span>
-                                                </button>
-                                            </div>
-
-                                            <div class="text-[11px] text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800/60">
-                                                <span>Select node</span>
-                                                <span class="text-teal-400">&larr;</span>
-                                            </div>
-                                        </div>
-
-                                        <div id="arch-drawer-morph" onclick="event.stopPropagation(); toggleArchDrawer('morph');" class="arch-drawer-slide absolute inset-0 w-full bg-slate-950/98 p-4 sm:p-5 flex flex-col justify-center z-20 font-sans shadow-2xl">
-                                            <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2" onclick="event.stopPropagation();">
-                                                <div class="flex items-center gap-2">
-                                                    <span id="arch-badge-morph" class="text-teal-400 font-mono text-[11px] uppercase tracking-widest px-2 py-0.5 bg-teal-500/10 border border-teal-500/20 rounded">SYS.DIAG_01</span>
-                                                    <h3 id="arch-title-morph" class="text-white text-xs sm:text-sm font-semibold tracking-tight">Single-Draw-Call GPU Voxel Instancing</h3>
-                                                </div>
-                                                <div class="flex items-center gap-1.5">
-                                                    <button type="button" onclick="selectArchNode('morph', 0)" data-diag-tab="0" class="diag-tab-btn diag-tab-active interactive">01 GPU</button>
-                                                    <button type="button" onclick="selectArchNode('morph', 1)" data-diag-tab="1" class="diag-tab-btn interactive">02 Heap</button>
-                                                    <button type="button" onclick="selectArchNode('morph', 2)" data-diag-tab="2" class="diag-tab-btn interactive">03 Failover</button>
-                                                    <button type="button" onclick="toggleArchDrawer('morph');" aria-label="Close Architecture Drawer" class="interactive ml-1 text-xs font-mono text-slate-400 hover:text-teal-300 transition bg-transparent border-0 p-0 hover:text-teal-400">
-                                                        [ &times; ]
-                                                    </button>
-                                                </div>
-                                            </div>
-
-                                            <div id="flow-grid-morph" class="flowchart-grid text-center" onclick="event.stopPropagation();"></div>
-
-                                            <div class="flow-inspector-bar" onclick="event.stopPropagation();">
-                                                <span id="flow-snippet-morph" class="text-teal-300 truncate"></span>
-                                                <span class="text-slate-400 text-[11px] shrink-0 hidden sm:inline">switch tabs above · click backdrop to close</span>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow justify-between">
-                                        <div>
-                                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                                <div class="flex items-baseline gap-3">
-                                                    <h2 class="text-2xl font-bold text-white tracking-tight">MORPH</h2>
-                                                    <span class="text-xs font-mono text-teal-400/80">/ under the hood</span>
-                                                </div>
-                                                <div class="flex items-center gap-3">
-                                                    <button id="arch-btn-morph" type="button" onclick="event.stopPropagation(); toggleArchDrawer('morph', this)" class="interactive text-[11px] font-mono text-teal-300 transition-all bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
-                                                        [ + Arch ]
-                                                    </button>
-                                                    <span class="text-xs font-mono text-purple-400">1 Draw Call</span>
-                                                </div>
-                                            </div>
-                                            <p class="text-sm text-slate-400 leading-relaxed mb-6 max-w-3xl">
-                                                Modular ES6 Three.js engine pairing a pre-allocated typed-array Binary Min-Heap A* solver with Wireworld cellular automata, damped Z-up OrbitControls, and real-time procedural elevation morphing.
-                                            </p>
-                                        </div>
-
-                                        <div class="flex flex-wrap items-center justify-between gap-4 text-xs font-mono mt-auto pt-4 border-t border-slate-800/80">
-                                            <div class="flex items-center gap-3 text-[11px] text-slate-400">
-                                                <span><strong class="text-teal-400">10,000</strong> Instanced Voxels</span>
-                                                <span class="text-slate-400">·</span>
-                                                <span><strong class="text-purple-400">0.03–1.13 ms</strong> Global A*</span>
-                                            </div>
-
-                                            <div class="flex flex-wrap items-center gap-4 ml-auto">
-                                                <a href="https://github.com/0DataDan/morph/blob/main/src/minHeap.js" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-400 hover:text-teal-400">
-                                                    minHeap.js <span>↗</span>
-                                                </a>
-                                                <a href="https://github.com/0DataDan/morph/blob/main/src/astar.js" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-400 hover:text-teal-400">
-                                                    astar.js <span>↗</span>
-                                                </a>
-                                                <a href="https://github.com/0DataDan/morph/blob/main/benchmark.html" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-400 hover:text-teal-400">
-                                                    benchmark.html <span>↗</span>
-                                                </a>
-                                                <a href="https://github.com/0DataDan/morph" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-300 hover:text-teal-400">
-                                                    GitHub Repo <span>&rarr;</span>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </article>
-
-<article data-slide-index="3" data-tilt="0.22" data-card-id="pulsar" class="deck-slide hud-card flippable-card group rounded-2xl">
-                        <div class="glass-content">
-                            <div class="card-flipper">
-
-                                <!-- FRONT OF PULSAR CARD -->
-                                <div class="card-front">
-                                    <div data-folder-tab="pulsar" class="project-folder-tab flex items-center justify-between px-5 h-[44px] border-b border-slate-800/90 bg-slate-950/95 font-mono text-[11px] tracking-wider select-none">
-                                        <span class="flex items-center gap-2.5">
-                                            <span class="text-teal-400 font-bold">04 //</span>
-                                            <span class="text-slate-100 font-semibold">PULSAR GESTURE RHYTHM</span>
-                                        </span>
-                                        <span class="text-slate-400 text-[11px] hidden sm:inline">WEBCAM CV · WEB AUDIO</span>
-                                    </div>
-                                    <div class="hud-corner hud-tl"></div>
-                                    <div class="hud-corner hud-tr"></div>
-                                    <div class="hud-corner hud-bl"></div>
-                                    <div class="hud-corner hud-br"></div>
-
-                                    <div class="relative z-10 w-full bg-black border-b border-slate-800/80 aspect-video sm:aspect-[21/9] pt-11 px-1 pb-1 overflow-hidden">
-                                        <div class="hud-scanline"></div>
-
-                                        <div class="hud-telemetry-bar absolute top-3 left-4 right-4 z-20 flex items-center justify-between pointer-events-none font-mono text-[11px] text-teal-300 bg-slate-950/92 border border-teal-500/30 px-3 py-1 rounded">
-                                            <span class="flex items-center gap-1.5">
-                                                <span class="w-1.5 h-1.5 rounded-sm bg-teal-400 animate-pulse"></span>
-                                                THREE.JS r170 · MEDIAPIPE CV
-                                            </span>
-                                            <span class="text-slate-400 hidden sm:inline">ON-DEVICE HAND TRACKING</span>
-                                        </div>
-
-                                        <video autoplay muted loop playsinline preload="metadata" poster="assets/pulsar-demo-poster.jpg" class="w-full h-full object-contain rounded-lg pointer-events-none">
-                                                <track kind="captions" srclang="en" label="No audio (visual demo)" src="data:text/vtt;charset=utf-8,WEBVTT%0A">
-                                            <source src="pulsar-demo.mp4" type="video/mp4">
-                                        </video>
-                                    </div>
-
-                                    <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow">
-                                        <div class="flex items-baseline justify-between gap-4 mb-3">
-                                            <h2 class="text-2xl font-bold text-white tracking-tight">PULSAR</h2>
-                                        </div>
-
-                                        <p class="text-sm text-slate-400 leading-relaxed mb-3 max-w-3xl">
-                                            Browser-native, hand-tracked 3D rhythm engine built with MediaPipe computer vision, Three.js shaders, and Web Audio DSP. Tilt a bimanual plasma tether to slice Pulse Gates and clap on beat drops to shatter Gravity Cores.
-                                        </p>
-                                        <p class="text-[11px] font-mono text-slate-400 leading-relaxed mb-6 max-w-3xl">
-                                            100% on-device MediaPipe HandLandmarker &middot; One-Euro adaptive filtering &middot; 9 phase-locked tracks &middot; Full mouse/trackpad fallback.
-                                        </p>
-
-                                        <div class="project-card-footer">
-                                            <div class="project-typewriter-slot">
-                                                <span class="text-slate-400 select-none">&gt;</span>
-                                                <span class="typewriter-fx text-teal-300" data-phrases='["Hand-Tracked 3D Rhythm Engine", "On-Device MediaPipe CV &amp; Web Audio DSP"]'></span>
-                                                <span class="w-1 h-3 bg-teal-400 animate-pulse inline-block"></span>
-                                            </div>
-
-                                            <div class="flex items-center gap-6 ml-auto">
-                                                <a href="https://danielperez.app/pulsar/" target="_blank" rel="noopener noreferrer" class="interactive mag-link text-slate-300 hover:text-teal-400 cta-live-pill">
-                                                    Live App <span>↗</span>
-                                                </a>
-                                                <a href="https://github.com/0DataDan/pulsar" target="_blank" rel="noopener noreferrer" class="interactive mag-link text-slate-400 hover:text-teal-400">
-                                                    GitHub Repo <span>&rarr;</span>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- BACK OF PULSAR CARD -->
-                                <div class="card-back">
-                                    <div class="hud-corner hud-tl"></div>
-                                    <div class="hud-corner hud-tr"></div>
-                                    <div class="hud-corner hud-bl"></div>
-                                    <div class="hud-corner hud-br"></div>
-
-                                    <div id="viewport-pulsar" class="code-viewport-split relative z-10 w-full bg-slate-950 border-b border-slate-800/80 aspect-video sm:aspect-[21/9] font-mono text-[11px] sm:text-xs leading-relaxed overflow-hidden">
-                                        
-                                        <div class="code-stream-pane p-5 sm:p-7 flex flex-col justify-start transition-all duration-500">
-                                            <div id="code-stream-pulsar" class="space-y-1.5 text-left w-full"></div>
-                                        </div>
-
-                                        <div onclick="event.stopPropagation();" class="telemetry-sidebar hidden sm:flex flex-col justify-between border-l border-slate-800/70 bg-slate-900/25 p-4 text-left transition-all duration-500">
-                                            <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-slate-800/60 pb-2">
-                                                <span>PULSAR.TELEMETRY</span>
-                                                <span class="text-teal-400">● LIVE</span>
-                                            </div>
-
-                                            <div class="space-y-2 my-auto">
-                                                <button type="button" onclick="event.stopPropagation(); toggleArchDrawer('pulsar', null, 0);" class="interactive w-full text-left transition flex items-center justify-between group bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
-                                                    <span class="text-[11px] text-slate-300 group-hover:text-teal-300">SYS.DIAG_01</span>
-                                                    <span class="text-[11px] text-teal-400">CV Tether</span>
-                                                </button>
-                                                <button type="button" onclick="event.stopPropagation(); toggleArchDrawer('pulsar', null, 1);" class="interactive w-full text-left transition flex items-center justify-between group bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
-                                                    <span class="text-[11px] text-slate-300 group-hover:text-teal-300">SYS.DIAG_02</span>
-                                                    <span class="text-[11px] text-purple-400">Clap DSP</span>
-                                                </button>
-                                                <button type="button" onclick="event.stopPropagation(); toggleArchDrawer('pulsar', null, 2);" class="interactive w-full text-left transition flex items-center justify-between group bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
-                                                    <span class="text-[11px] text-slate-300 group-hover:text-teal-300">SYS.DIAG_03</span>
-                                                    <span class="text-[11px] text-rose-400">Web Audio</span>
-                                                </button>
-                                            </div>
-
-                                            <div class="text-[11px] text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800/60">
-                                                <span>Select node</span>
-                                                <span class="text-teal-400">&larr;</span>
-                                            </div>
-                                        </div>
-
-                                        <div id="arch-drawer-pulsar" onclick="event.stopPropagation(); toggleArchDrawer('pulsar');" class="arch-drawer-slide absolute inset-0 w-full bg-slate-950/98 p-4 sm:p-5 flex flex-col justify-center z-20 font-sans shadow-2xl">
-                                            <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2" onclick="event.stopPropagation();">
-                                                <div class="flex items-center gap-2">
-                                                    <span id="arch-badge-pulsar" class="text-teal-400 font-mono text-[11px] uppercase tracking-widest px-2 py-0.5 bg-teal-500/10 border border-teal-500/20 rounded">SYS.DIAG_01</span>
-                                                    <h3 id="arch-title-pulsar" class="text-white text-xs sm:text-sm font-semibold tracking-tight">Bimanual One-Euro CV Filtering</h3>
-                                                </div>
-                                                <div class="flex items-center gap-1.5">
-                                                    <button type="button" onclick="selectArchNode('pulsar', 0)" data-diag-tab="0" class="diag-tab-btn diag-tab-active interactive">01 CV</button>
-                                                    <button type="button" onclick="selectArchNode('pulsar', 1)" data-diag-tab="1" class="diag-tab-btn interactive">02 Clap</button>
-                                                    <button type="button" onclick="selectArchNode('pulsar', 2)" data-diag-tab="2" class="diag-tab-btn interactive">03 Audio</button>
-                                                    <button type="button" onclick="toggleArchDrawer('pulsar');" aria-label="Close Architecture Drawer" class="interactive ml-1 text-xs font-mono text-slate-400 hover:text-teal-300 transition bg-transparent border-0 p-0 hover:text-teal-400">
-                                                        [ &times; ]
-                                                    </button>
-                                                </div>
-                                            </div>
-
-                                            <div id="flow-grid-pulsar" class="flowchart-grid text-center" onclick="event.stopPropagation();"></div>
-
-                                            <div class="flow-inspector-bar" onclick="event.stopPropagation();">
-                                                <span id="flow-snippet-pulsar" class="text-teal-300 truncate"></span>
-                                                <span class="text-slate-400 text-[11px] shrink-0 hidden sm:inline">switch tabs above · click backdrop to close</span>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow justify-between">
-                                        <div>
-                                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                                <div class="flex items-baseline gap-3">
-                                                    <h2 class="text-2xl font-bold text-white tracking-tight">PULSAR</h2>
-                                                    <span class="text-xs font-mono text-teal-400/80">/ under the hood</span>
-                                                </div>
-                                                <div class="flex items-center gap-3">
-                                                    <button id="arch-btn-pulsar" type="button" onclick="event.stopPropagation(); toggleArchDrawer('pulsar', this)" class="interactive text-[11px] font-mono text-teal-300 transition-all bg-transparent border-0 p-0 text-slate-400 hover:text-teal-400">
-                                                        [ + Arch ]
-                                                    </button>
-                                                    <span class="text-xs font-mono text-purple-400">0 Video Stored</span>
-                                                </div>
-                                            </div>
-                                            <p class="text-sm text-slate-400 leading-relaxed mb-6 max-w-3xl">
-                                                Zero-backend ES6 engine combining on-device MediaPipe HandLandmarker, velocity-based clap &amp; occlusion recovery, dual-band FFT beat-chart generation, and procedural Three.js bloom/particle shaders.
-                                            </p>
-                                        </div>
-
-                                        <div class="flex flex-wrap items-center justify-between gap-4 text-xs font-mono mt-auto pt-4 border-t border-slate-800/80">
-                                            <div class="flex items-center gap-3 text-[11px] text-slate-400">
-                                                <span><strong class="text-purple-400">100% Local</strong> WASM/WebGL CV</span>
-                                            </div>
-
-                                            <div class="flex flex-wrap items-center gap-4 ml-auto">
-                                                <a href="https://github.com/0DataDan/pulsar/blob/main/src/handTracker.js" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-400 hover:text-teal-400">
-                                                    handTracker.js <span>↗</span>
-                                                </a>
-                                                <a href="https://github.com/0DataDan/pulsar/blob/main/src/chartRunner.js" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-400 hover:text-teal-400">
-                                                    chartRunner.js <span>↗</span>
-                                                </a>
-                                                <a href="https://github.com/0DataDan/pulsar/blob/main/src/audioEngine.js" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-400 hover:text-teal-400">
-                                                    audioEngine.js <span>↗</span>
-                                                </a>
-                                                <a href="https://github.com/0DataDan/pulsar" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="interactive mag-link text-slate-300 hover:text-teal-400">
-                                                    GitHub Repo <span>&rarr;</span>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </article>
-
                     <!-- SLIDE 5: VERA (NASA ARSET RAG & EVAL HARNESS) -->
-                    <article data-slide-index="4" data-tilt="0.22" data-card-id="vera" class="deck-slide hud-card flippable-card group rounded-2xl">
+                    <article data-slide-index="1" data-tilt="0.22" data-card-id="vera" class="deck-slide hud-card flippable-card group rounded-2xl">
                         <div class="glass-content">
                             <div class="card-flipper">
 
@@ -2506,7 +1973,7 @@
                         </div>
                     </article>
 
-<article data-slide-index="5" data-tilt="0.22" data-card-id="beholder" class="deck-slide hud-card flippable-card group rounded-2xl">
+<article data-slide-index="2" data-tilt="0.22" data-card-id="beholder" class="deck-slide hud-card flippable-card group rounded-2xl">
                         <div class="glass-content">
                             <div class="card-flipper">
 
@@ -2682,6 +2149,135 @@
 
                 </div>
                             
+            </section>
+
+            
+            <!-- SECTION 1.5: 04 // SELECTED LABS (EXPANDABLE TELEMETRY LEDGER) -->
+            <section id="selected-labs" aria-label="Selected Labs" class="selected-labs-wrap">
+                <div class="labs-header">
+                    <div class="labs-kicker">
+                        <span class="labs-idx">04 //</span>
+                        <span class="labs-title">SELECTED LABS</span>
+                    </div>
+                    <span class="labs-sub">FOCUSED ENGINEERING BUILDS · CLICK ROW TO INSPECT</span>
+                </div>
+
+                <div class="labs-ledger" role="list">
+                    <!-- 04.1 THERMA -->
+                    <div class="lab-row" data-lab-id="therma" role="listitem">
+                        <div class="lab-row-trigger" role="button" tabindex="0" aria-expanded="false" aria-controls="lab-drawer-therma">
+                            <div class="lab-id-group">
+                                <span class="lab-num">04.1</span>
+                                <span class="lab-name">THERMA</span>
+                                <span class="lab-summary">Landsat 8/9 urban heat island &amp; thermal raster explorer</span>
+                            </div>
+                            <div class="lab-pills">
+                                <span>Python</span>
+                                <span>Rasterio</span>
+                                <span>Folium</span>
+                                <span>Streamlit</span>
+                            </div>
+                            <div class="lab-actions" onclick="event.stopPropagation();">
+                                <a href="https://urban-heat-explorer-wup4fayw6cabmthbvsfawx.streamlit.app/" target="_blank" rel="noopener noreferrer" class="lab-link interactive">Live ↗</a>
+                                <a href="https://github.com/0DataDan/urban-heat-explorer" target="_blank" rel="noopener noreferrer" class="lab-link lab-link-muted interactive">&lt;/&gt; Code</a>
+                                <span class="lab-chevron" aria-hidden="true">+</span>
+                            </div>
+                        </div>
+                        <div class="lab-drawer" id="lab-drawer-therma" hidden>
+                            <div class="lab-drawer-inner">
+                                <div class="lab-media">
+                                    <img src="urban-heat-demo.gif" alt="THERMA Landsat thermal explorer preview" loading="lazy" />
+                                </div>
+                                <div class="lab-details">
+                                    <div class="lab-meta-badge">LST · 100m THERMAL (30m RESAMPLED) · USGS COLLECTION 2</div>
+                                    <p>Maps urban heat islands and vegetation cover from Landsat 8/9 Collection 2 imagery using Rasterio and Folium. Applies USGS radiometric calibration to thermal infrared bands and reprojects rasters via <code>rasterio.warp</code> onto interactive microclimate street overlays.</p>
+                                    <div class="lab-drawer-links">
+                                        <a href="https://urban-heat-explorer-wup4fayw6cabmthbvsfawx.streamlit.app/" target="_blank" rel="noopener noreferrer" class="lab-cta interactive">Launch Live Demo ↗</a>
+                                        <a href="https://github.com/0DataDan/urban-heat-explorer" target="_blank" rel="noopener noreferrer" class="lab-sublink interactive">GitHub Repo ↗</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 04.2 MORPH -->
+                    <div class="lab-row" data-lab-id="morph" role="listitem">
+                        <div class="lab-row-trigger" role="button" tabindex="0" aria-expanded="false" aria-controls="lab-drawer-morph">
+                            <div class="lab-id-group">
+                                <span class="lab-num">04.2</span>
+                                <span class="lab-name">MORPH</span>
+                                <span class="lab-summary">3D WebGL spatial mesh router &amp; Binary Min-Heap A* lab</span>
+                            </div>
+                            <div class="lab-pills">
+                                <span>Three.js</span>
+                                <span>Binary Heap A*</span>
+                                <span>Wireworld</span>
+                                <span>ES6</span>
+                            </div>
+                            <div class="lab-actions" onclick="event.stopPropagation();">
+                                <a href="https://danielperez.app/morph/" target="_blank" rel="noopener noreferrer" class="lab-link interactive">Live ↗</a>
+                                <a href="https://github.com/0DataDan/morph" target="_blank" rel="noopener noreferrer" class="lab-link lab-link-muted interactive">&lt;/&gt; Code</a>
+                                <span class="lab-chevron" aria-hidden="true">+</span>
+                            </div>
+                        </div>
+                        <div class="lab-drawer" id="lab-drawer-morph" hidden>
+                            <div class="lab-drawer-inner">
+                                <div class="lab-media">
+                                    <video src="morph-demo.mp4" poster="assets/morph-demo-poster.jpg" muted loop playsinline preload="none"></video>
+                                </div>
+                                <div class="lab-details">
+                                    <div class="lab-meta-badge">0.03–1.13 ms MEDIAN SOLVE · 2.8×–3.7× FASTER THAN LINEAR A*</div>
+                                    <p>Interactive 3D WebGL spatial mesh router with real-time elevation-weighted A* failover, Wireworld cellular signal propagation, and switchable procedural terrain profiles built on a pre-allocated typed-array Binary Min-Heap solver.</p>
+                                    <div class="lab-drawer-links">
+                                        <a href="https://danielperez.app/morph/" target="_blank" rel="noopener noreferrer" class="lab-cta interactive">Launch Live App ↗</a>
+                                        <a href="https://github.com/0DataDan/morph/blob/main/src/astar.js" target="_blank" rel="noopener noreferrer" class="lab-sublink interactive">astar.js ↗</a>
+                                        <a href="https://github.com/0DataDan/morph/blob/main/src/minHeap.js" target="_blank" rel="noopener noreferrer" class="lab-sublink interactive">minHeap.js ↗</a>
+                                        <a href="https://github.com/0DataDan/morph/blob/main/benchmark.html" target="_blank" rel="noopener noreferrer" class="lab-sublink interactive">benchmark.html ↗</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 04.3 PULSAR -->
+                    <div class="lab-row" data-lab-id="pulsar" role="listitem">
+                        <div class="lab-row-trigger" role="button" tabindex="0" aria-expanded="false" aria-controls="lab-drawer-pulsar">
+                            <div class="lab-id-group">
+                                <span class="lab-num">04.3</span>
+                                <span class="lab-name">PULSAR</span>
+                                <span class="lab-summary">Hand-tracked 3D gesture rhythm engine with Web Audio DSP</span>
+                            </div>
+                            <div class="lab-pills">
+                                <span>MediaPipe</span>
+                                <span>Three.js</span>
+                                <span>Web Audio</span>
+                                <span>GLSL</span>
+                            </div>
+                            <div class="lab-actions" onclick="event.stopPropagation();">
+                                <a href="https://danielperez.app/pulsar/" target="_blank" rel="noopener noreferrer" class="lab-link interactive">Live ↗</a>
+                                <a href="https://github.com/0DataDan/pulsar" target="_blank" rel="noopener noreferrer" class="lab-link lab-link-muted interactive">&lt;/&gt; Code</a>
+                                <span class="lab-chevron" aria-hidden="true">+</span>
+                            </div>
+                        </div>
+                        <div class="lab-drawer" id="lab-drawer-pulsar" hidden>
+                            <div class="lab-drawer-inner">
+                                <div class="lab-media">
+                                    <video src="pulsar-demo.mp4" poster="assets/pulsar-demo-poster.jpg" muted loop playsinline preload="none"></video>
+                                </div>
+                                <div class="lab-details">
+                                    <div class="lab-meta-badge">ON-DEVICE MEDIAPIPE · ONE-EURO FILTER · 9 PHASE-LOCKED TRACKS</div>
+                                    <p>Browser-native, hand-tracked 3D rhythm engine combining on-device MediaPipe HandLandmarker, One-Euro adaptive filtering, velocity-based occlusion recovery, dual-band FFT beat-chart generation, and full mouse/trackpad fallback.</p>
+                                    <div class="lab-drawer-links">
+                                        <a href="https://danielperez.app/pulsar/" target="_blank" rel="noopener noreferrer" class="lab-cta interactive">Launch Live App ↗</a>
+                                        <a href="https://github.com/0DataDan/pulsar/blob/main/src/handTracker.js" target="_blank" rel="noopener noreferrer" class="lab-sublink interactive">handTracker.js ↗</a>
+                                        <a href="https://github.com/0DataDan/pulsar/blob/main/src/chartRunner.js" target="_blank" rel="noopener noreferrer" class="lab-sublink interactive">chartRunner.js ↗</a>
+                                        <a href="https://github.com/0DataDan/pulsar/blob/main/src/audioEngine.js" target="_blank" rel="noopener noreferrer" class="lab-sublink interactive">audioEngine.js ↗</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <!-- SECTION 2: SKILLS & CREDENTIALS -->
@@ -3888,13 +3484,13 @@
 
     const nodes = [
       { id: 'core', label: 'Daniel Perez', group: 'core', angle: 0, dist: 0, radius: 6.5, align: 'center', labelPos: 'top', metric: 'Core Stack', desc: 'AI evaluation, satellite remote sensing, and 3D web development.', projectSlide: null },
-      { id: 'qa_acc', label: 'LLM QA (4+ Yrs)', group: 'ai', angle: -Math.PI * 0.50, dist: 0.72, radius: 5, align: 'center', labelPos: 'top', metric: '4+ Yrs · Model Evals', desc: 'Over 4 years of multimodal dataset auditing, LLM-as-a-Judge harnesses, and model output validation.', projectSlide: 4 },
-      { id: 'nasa', label: 'NASA ARSET', group: 'geo', angle: -Math.PI * 0.80, dist: 0.78, radius: 5, align: 'left', labelPos: 'top', metric: 'Certification', desc: 'Satellite remote sensing fundamentals, thermal bands, and Earth observation.', projectSlide: 1 },
-      { id: 'google_ai', label: 'Google AI', group: 'ai', angle: -Math.PI * 0.20, dist: 0.78, radius: 5, align: 'right', labelPos: 'top', metric: 'Certification', desc: 'Prompt engineering, model evaluation, and AI Studio workflows.', projectSlide: 4 },
+      { id: 'qa_acc', label: 'LLM QA (4+ Yrs)', group: 'ai', angle: -Math.PI * 0.50, dist: 0.72, radius: 5, align: 'center', labelPos: 'top', metric: '4+ Yrs · Model Evals', desc: 'Over 4 years of multimodal dataset auditing, LLM-as-a-Judge harnesses, and model output validation.', projectSlide: 1 },
+      { id: 'nasa', label: 'NASA ARSET', group: 'geo', angle: -Math.PI * 0.80, dist: 0.78, radius: 5, align: 'left', labelPos: 'top', metric: 'Certification', desc: 'Satellite remote sensing fundamentals, thermal bands, and Earth observation.', projectSlide: null, projectLab: 'therma' },
+      { id: 'google_ai', label: 'Google AI', group: 'ai', angle: -Math.PI * 0.20, dist: 0.78, radius: 5, align: 'right', labelPos: 'top', metric: 'Certification', desc: 'Prompt engineering, model evaluation, and AI Studio workflows.', projectSlide: 1 },
       { id: 'webgl', label: 'Three.js · WebGL', group: 'webgl', angle: Math.PI * 0.14, dist: 0.74, radius: 5, align: 'center', labelPos: 'bottom', metric: '3D Graphics', desc: 'Interactive 3D starfields, instanced voxel terrains, and smooth camera tours.', projectSlide: 0 },
       { id: 'fastapi', label: 'FastAPI', group: 'webgl', angle: Math.PI * 0.36, dist: 0.75, radius: 4.8, align: 'center', labelPos: 'bottom', metric: 'Backend API', desc: 'Built initial Python REST API for NOVA before migrating catalog data to static JSON.', projectSlide: 0 },
-      { id: 'chromadb', label: 'ChromaDB', group: 'ai', angle: Math.PI * 0.64, dist: 0.75, radius: 4.8, align: 'center', labelPos: 'bottom', metric: 'Hybrid RRF · 0.944 MRR', desc: 'Deduplicated vector store fused with Okapi BM25 in VERA, evaluated across 30 golden queries.', projectSlide: 4 },
-      { id: 'rasterio', label: 'Rasterio · Folium', group: 'geo', angle: Math.PI * 0.86, dist: 0.74, radius: 5, align: 'center', labelPos: 'bottom', metric: 'Geospatial', desc: 'Processing Landsat thermal imagery into interactive city heat maps.', projectSlide: 1 }
+      { id: 'chromadb', label: 'ChromaDB', group: 'ai', angle: Math.PI * 0.64, dist: 0.75, radius: 4.8, align: 'center', labelPos: 'bottom', metric: 'Hybrid RRF · 0.944 MRR', desc: 'Deduplicated vector store fused with Okapi BM25 in VERA, evaluated across 30 golden queries.', projectSlide: 1 },
+      { id: 'rasterio', label: 'Rasterio · Folium', group: 'geo', angle: Math.PI * 0.86, dist: 0.74, radius: 5, align: 'center', labelPos: 'bottom', metric: 'Geospatial', desc: 'Processing Landsat thermal imagery into interactive city heat maps.', projectSlide: null, projectLab: 'therma' }
     ];
 
     const edges = [
@@ -3926,11 +3522,17 @@
 
       const projBtn = document.getElementById('inspector-project-btn');
       if (projBtn) {
-        if (node.projectSlide !== null && node.projectSlide !== undefined) {
+        if (node.projectLab) {
           projBtn.classList.remove('hidden');
-          const labels = ['View NOVA ↑', 'View THERMA ↑', 'View MORPH ↑', 'View PULSAR ↑', 'View VERA ↑', 'View STUDIO ↑'];
+          projBtn.textContent = `View ${node.projectLab.toUpperCase()} ↑`;
+          projBtn.dataset.targetLab = node.projectLab;
+          delete projBtn.dataset.targetSlide;
+        } else if (node.projectSlide !== null && node.projectSlide !== undefined) {
+          projBtn.classList.remove('hidden');
+          const labels = ['View NOVA ↑', 'View VERA ↑', 'View STUDIO ↑'];
           projBtn.textContent = labels[node.projectSlide] || 'View Project ↑';
           projBtn.dataset.targetSlide = node.projectSlide;
+          delete projBtn.dataset.targetLab;
         } else {
           projBtn.classList.add('hidden');
         }
@@ -3960,7 +3562,12 @@
 
     window.jumpToLinkedProject = function() {
       const projBtn = document.getElementById('inspector-project-btn');
-      if (!projBtn || projBtn.dataset.targetSlide === undefined) return;
+      if (!projBtn) return;
+      if (projBtn.dataset.targetLab && typeof window.openSelectedLab === 'function') {
+        window.openSelectedLab(projBtn.dataset.targetLab);
+        return;
+      }
+      if (projBtn.dataset.targetSlide === undefined) return;
       const slideIdx = parseInt(projBtn.dataset.targetSlide, 10);
       window.switchProjectSlide(slideIdx);
       document.querySelector('.project-deck-stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -5312,13 +4919,11 @@
       const targets = [
         { id: "hero", label: "00 HERO", el: document.getElementById("hero-proof-bar")?.closest("section, header, div") || document.body, isTop: true },
         { id: "nova", label: "01 NOVA", el: deckStage || findByText("01 //"), slideIdx: 0 },
-        { id: "heat", label: "02 THERMA", el: deckStage || findByText("02 //"), slideIdx: 1 },
-        { id: "morph", label: "03 MORPH", el: deckStage || findByText("03 //"), slideIdx: 2 },
-        { id: "pulsar", label: "04 PULSAR", el: deckStage || findByText("04 //"), slideIdx: 3 },
-        { id: "vera", label: "05 VERA", el: deckStage || findByText("05 //"), slideIdx: 4 },
-        { id: "beholder", label: "06 STUDIO", el: deckStage || findByText("06 //"), slideIdx: 5 },
-        { id: "skills", label: "07 SKILLS", el: findByText("Core Stack") || findByText("Skills") },
-        { id: "contact", label: "08 CONTACT", el: document.getElementById("contact-dedicated-section") || document.getElementById("contact-terminal") }
+        { id: "vera", label: "02 VERA", el: deckStage || findByText("02 //"), slideIdx: 1 },
+        { id: "studio", label: "03 STUDIO", el: deckStage || findByText("03 //"), slideIdx: 2 },
+        { id: "labs", label: "04 SELECTED LABS", el: document.getElementById("selected-labs") },
+        { id: "skills", label: "05 SKILLS", el: findByText("Core Stack") || findByText("Skills") },
+        { id: "contact", label: "06 CONTACT", el: document.getElementById("contact-dedicated-section") || document.getElementById("contact-terminal") }
       ].filter((t) => t.el);
 
       function getActiveProjectSlideIdx() {
@@ -5798,5 +5403,286 @@
         }
       };
     </script>
+
+<style id="selected-labs-styles">
+  .selected-labs-wrap {
+    margin: 28px 0 36px;
+    padding: 0;
+  }
+  .labs-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 0 4px 12px;
+    border-bottom: 1px solid rgba(45, 212, 191, 0.18);
+    margin-bottom: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  .labs-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+  }
+  .labs-idx { color: #2dd4bf; font-weight: 600; }
+  .labs-title { color: #f1f5f9; font-weight: 600; }
+  .labs-sub {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: rgba(148, 163, 184, 0.72);
+  }
+  .labs-ledger {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 14px;
+    background: rgba(7, 11, 20, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    overflow: hidden;
+  }
+  .lab-row + .lab-row {
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+  }
+  .lab-row-trigger {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) auto auto;
+    align-items: center;
+    gap: 16px;
+    padding: 15px 18px;
+    cursor: pointer;
+    transition: background 0.18s ease;
+  }
+  .lab-row-trigger:hover,
+  .lab-row.is-open .lab-row-trigger {
+    background: rgba(45, 212, 191, 0.05);
+  }
+  .lab-id-group {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    min-width: 0;
+  }
+  .lab-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    color: rgba(45, 212, 191, 0.78);
+    flex-shrink: 0;
+  }
+  .lab-name {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #f8fafc;
+    flex-shrink: 0;
+  }
+  .lab-summary {
+    font-size: 13px;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .lab-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .lab-pills span {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(203, 213, 225, 0.85);
+    border: 1px solid rgba(45, 212, 191, 0.22);
+    background: rgba(15, 23, 42, 0.65);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .lab-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .lab-link {
+    color: #2dd4bf;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .lab-link:hover { color: #99f6e4; }
+  .lab-link-muted { color: #94a3b8; }
+  .lab-link-muted:hover { color: #e2e8f0; }
+  .lab-chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1;
+    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .lab-row.is-open .lab-chevron {
+    transform: rotate(45deg);
+    border-color: rgba(45, 212, 191, 0.55);
+    color: #2dd4bf;
+  }
+  .lab-drawer {
+    border-top: 1px solid rgba(148, 163, 184, 0.10);
+    background: rgba(3, 7, 14, 0.65);
+  }
+  .lab-drawer-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+    gap: 20px;
+    padding: 18px;
+    align-items: center;
+  }
+  .lab-media {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: #020617;
+    aspect-ratio: 16 / 10;
+  }
+  .lab-media img,
+  .lab-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .lab-meta-badge {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: #5eead4;
+    border: 1px solid rgba(45, 212, 191, 0.28);
+    background: rgba(45, 212, 191, 0.07);
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .lab-details p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    margin: 0 0 14px;
+  }
+  .lab-details code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    color: #99f6e4;
+  }
+  .lab-drawer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+  }
+  .lab-cta {
+    color: #042f2e;
+    background: #2dd4bf;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.18s ease;
+  }
+  .lab-cta:hover { background: #5eead4; }
+  .lab-sublink {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .lab-sublink:hover { color: #2dd4bf; }
+
+  @media (max-width: 900px) {
+    .lab-row-trigger {
+      grid-template-columns: 1fr auto;
+      row-gap: 8px;
+    }
+    .lab-pills {
+      grid-column: 1 / -1;
+      justify-content: flex-start;
+    }
+    .lab-drawer-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .lab-id-group {
+      flex-wrap: wrap;
+      row-gap: 4px;
+    }
+    .lab-summary {
+      white-space: normal;
+      flex-basis: 100%;
+    }
+  }
+</style>
+<script id="selected-labs-controller">
+(function () {
+  const rows = Array.from(document.querySelectorAll('#selected-labs .lab-row'));
+  if (!rows.length) return;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function setRowState(row, open) {
+    const trigger = row.querySelector('.lab-row-trigger');
+    const drawer = row.querySelector('.lab-drawer');
+    row.classList.toggle('is-open', open);
+    if (trigger) trigger.setAttribute('aria-expanded', String(open));
+    if (drawer) drawer.hidden = !open;
+    const vid = row.querySelector('video');
+    if (vid) {
+      if (open && !reducedMotion) {
+        vid.play().catch(() => {});
+      } else {
+        vid.pause();
+      }
+    }
+  }
+
+  function toggleRow(targetRow, forceOpen) {
+    const willOpen = typeof forceOpen === 'boolean' ? forceOpen : !targetRow.classList.contains('is-open');
+    rows.forEach((r) => setRowState(r, r === targetRow ? willOpen : false));
+  }
+
+  rows.forEach((row) => {
+    const trigger = row.querySelector('.lab-row-trigger');
+    if (!trigger) return;
+    trigger.addEventListener('click', () => toggleRow(row));
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleRow(row);
+      }
+    });
+  });
+
+  window.openSelectedLab = function (labId) {
+    const target = rows.find((r) => r.dataset.labId === labId);
+    const sec = document.getElementById('selected-labs');
+    if (target) toggleRow(target, true);
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+})();
+</script>
 </body>
 </html>
