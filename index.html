@@ -20,11 +20,13 @@
     <meta name="twitter:image" content="https://danielperez.app/og-preview.jpg">
     <title>Daniel Perez | AI Evaluation & Spatial Web Engineering</title>
     
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <!-- Dynamic Blinking Terminal Favicon -->
     <script>
       (function initTerminalFavicon() {
-        const favicon = document.querySelector('link[rel="icon"]') || document.createElement('link');
+        const favicon = document.querySelector('link[rel="icon"][type="image/svg+xml"]') || document.createElement('link');
         favicon.rel = 'icon';
         favicon.type = 'image/svg+xml';
         document.head.appendChild(favicon);
