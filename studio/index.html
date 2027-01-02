@@ -674,19 +674,20 @@
         ]
       },
       {
-        id: 'passage',
-        lightX: -1.8,
-        year: '2026',
-        medium: 'Magazine cutouts',
-        size: '2.5 × 3.5 in',
-        title: 'Passage',
-        cardW: 3.2,
+        id: 'tether',
+        year: '2027',
+        medium: 'Magazine cutouts, paper',
+        size: '11 × 14 in',
+        title: 'Tether',
+        cameraZ: 9.4,
         matPad: 0.44,
         layers: [
-          { src: './passage/layers/01-white-base.png', restZ: 0.004, explodedZ: 0.02, roughness: 0.88, paperEdge: 0.014 },
-          { src: './passage/layers/02-blue-text.png',  restZ: 0.024, explodedZ: 0.26, roughness: 0.86, paperEdge: 0.014 },
-          { src: './passage/layers/03-portrait.png',   restZ: 0.048, explodedZ: 0.54, roughness: 0.84, paperEdge: 0.016 },
-          { src: './passage/layers/04-eye-strips.png', restZ: 0.048, explodedZ: 0.92, roughness: 0.86, paperEdge: 0.014, ramp: { x0: -0.25, x1: 0.35, leftZ: -0.016, rightZ: 0.032 } }
+          { src: './tether/layers/00-blue-strips-back.png',     restZ: 0.004, explodedZ: 0.02, roughness: 0.86, paperEdge: 0.014 },
+          { src: './tether/layers/01-blue-strips-front.png',    restZ: 0.024, explodedZ: 0.28, roughness: 0.86, paperEdge: 0.012 },
+          { src: './tether/layers/02-bg-magazine.png',          restZ: 0.046, explodedZ: 0.56, roughness: 0.88, paperEdge: 0.014 },
+          { src: './tether/layers/03-torso.png',                restZ: 0.068, explodedZ: 0.92, roughness: 0.84, paperEdge: 0.014 },
+          { src: './tether/layers/04-lamp.png',                 restZ: 0.092, explodedZ: 1.06, roughness: 0.78, paperEdge: 0.014 },
+          { src: './tether/layers/05-hand-strings-jewelry.png', restZ: 0.116, explodedZ: 1.09, roughness: 0.80, paperEdge: 0.012, explodedTiltX: 0.22, tiltPivotY: 0.08, tuckLine: { y0: 0.115, slope: -0.28, band: 0.035, dropZ: -0.058 } }
         ]
       }
     ];
@@ -1194,8 +1195,8 @@
           tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
           if (tex.image) alphaMasks.set(tex, buildAlphaMask(tex.image));
 
-          const segX = (cfg.curve || cfg.ramp) ? 48 : 1;
-          const segY = (cfg.curve || cfg.ramp) ? 4 : 1;
+          const segX = (cfg.curve || cfg.ramp || cfg.tuckLine) ? 48 : 1;
+          const segY = cfg.tuckLine ? 48 : ((cfg.curve || cfg.ramp) ? 4 : 1);
           const geo = new THREE.PlaneGeometry(cardW, cardH, segX, segY);
 
           if (cfg.curve) {
@@ -1217,6 +1218,20 @@
               const t = Math.max(0, Math.min(1, (pos.getX(v) - x0) / (x1 - x0)));
               const smooth = t * t * (3 - 2 * t);
               pos.setZ(v, leftZ + smooth * (rightZ - leftZ));
+            }
+            geo.computeVertexNormals();
+          }
+
+          if (cfg.tuckLine) {
+            const pos = geo.attributes.position;
+            const { y0, slope, band, dropZ } = cfg.tuckLine;
+            for (let v = 0; v < pos.count; v++) {
+              const nx = pos.getX(v) / cardW;
+              const ny = pos.getY(v) / cardH;
+              const cutY = y0 + slope * nx;
+              const t = Math.max(0, Math.min(1, (cutY - ny) / band));
+              const smooth = t * t * (3 - 2 * t);
+              pos.setZ(v, pos.getZ(v) + smooth * dropZ);
             }
             geo.computeVertexNormals();
           }
@@ -1243,8 +1258,9 @@
           mesh.position.x = offsetX;
           mesh.castShadow = true;
           mesh.receiveShadow = true;
+          const pivotY = (cfg.tiltPivotY ?? 0) * cardH;
           cardGroup.add(mesh);
-          layers.push({ mesh, cfg });
+          layers.push({ mesh, cfg: { ...cfg, pivotY } });
 
           if (cfg.paperEdge) {
             const thickness = typeof cfg.paperEdge === 'number' ? cfg.paperEdge : 0.012;
@@ -1277,7 +1293,12 @@
             cardGroup.add(edgeMesh);
             layers.push({
               mesh: edgeMesh,
-              cfg: { restZ: cfg.restZ - thickness, explodedZ: cfg.explodedZ - thickness }
+              cfg: {
+                restZ: cfg.restZ - thickness,
+                explodedZ: cfg.explodedZ - thickness,
+                explodedTiltX: cfg.explodedTiltX || 0,
+                pivotY
+              }
             });
           }
         });
@@ -1389,8 +1410,16 @@
       explodeProgress += (targetExplode - explodeProgress) * 0.09;
 
       for (const item of layers) {
-        const { restZ, explodedZ } = item.cfg;
-        item.mesh.position.z = restZ + (explodedZ - restZ) * explodeProgress;
+        const { restZ, explodedZ, explodedTiltX = 0, pivotY = 0 } = item.cfg;
+        const baseZ = restZ + (explodedZ - restZ) * explodeProgress;
+        if (explodedTiltX) {
+          const rx = explodedTiltX * explodeProgress;
+          item.mesh.rotation.x = rx;
+          item.mesh.position.y = pivotY * (1 - Math.cos(rx));
+          item.mesh.position.z = baseZ - pivotY * Math.sin(rx);
+        } else {
+          item.mesh.position.z = baseZ;
+        }
       }
 
       if (!isDragging) {
